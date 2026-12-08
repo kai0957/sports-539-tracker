@@ -3,8 +3,8 @@
   "target": "nhl",
   "league": "NHL",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-08T09:26:26+00:00",
-  "updated_at_taipei": "2026-12-08T17:26:26+08:00",
+  "updated_at_utc": "2026-12-08T09:42:11+00:00",
+  "updated_at_taipei": "2026-12-08T17:42:11+08:00",
   "target_date": "2026-12-08",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -41,20 +41,19 @@
       "nhl_club_stats_goalies"
     ],
     "odds_feed": {
-      "enabled": false,
-      "status": "disabled_no_api_key",
-      "note": "未設定 ODDS_API_KEY，略過盤口賠率抓取（設好 GitHub Secret 後即自動啟用）",
-      "matched_games": 0
+      "enabled": true,
+      "status": "ok",
+      "matched_events": 10,
+      "matched_games": 10
     },
     "games_found": 10
   },
   "data_status": "insufficient_data",
   "confidence_stars": 1,
   "stars_label": "★☆☆☆☆",
-  "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；當日 10 場賽事均缺少關鍵特徵欄位；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds",
+  "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；當日 10 場賽事均缺少關鍵特徵欄位；缺少關鍵欄位：starting_goalies",
   "missing_fields": [
-    "starting_goalies",
-    "market_odds"
+    "starting_goalies"
   ],
   "recommendation": "建議跳過",
   "evaluation_summary": {
@@ -84,7 +83,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.93,
+        "away_decimal_odds": 1.89,
+        "overround": 0.0472,
+        "fair_home_prob": 0.4948,
+        "fair_away_prob": 0.5052,
+        "model_edge": 0.0357
       },
       "features": {
         "starting_goalies": {
@@ -125,10 +129,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.77；近 10 場走勢差 -0.300",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.77；近 10 場走勢差 -0.300；相對去水市場機率具正向邊際 +3.6%",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -150,7 +153,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.53,
+        "away_decimal_odds": 2.6,
+        "overround": 0.0382,
+        "fair_home_prob": 0.6295,
+        "fair_away_prob": 0.3705,
+        "model_edge": -0.0253
       },
       "features": {
         "starting_goalies": {
@@ -191,10 +199,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.300",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.300",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -216,7 +223,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.67,
+        "away_decimal_odds": 2.26,
+        "overround": 0.0413,
+        "fair_home_prob": 0.5751,
+        "fair_away_prob": 0.4249,
+        "model_edge": -0.0383
       },
       "features": {
         "starting_goalies": {
@@ -257,10 +269,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.38；近 10 場走勢差 +0.250",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.38；近 10 場走勢差 +0.250",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -282,7 +293,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.31,
+        "away_decimal_odds": 3.6,
+        "overround": 0.0411,
+        "fair_home_prob": 0.7332,
+        "fair_away_prob": 0.2668,
+        "model_edge": -0.0093
       },
       "features": {
         "starting_goalies": {
@@ -323,10 +339,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.96；近 10 場走勢差 +0.400；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.96；近 10 場走勢差 +0.400；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -348,7 +363,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.74,
+        "away_decimal_odds": 2.15,
+        "overround": 0.0398,
+        "fair_home_prob": 0.5527,
+        "fair_away_prob": 0.4473,
+        "model_edge": 0.0374
       },
       "features": {
         "starting_goalies": {
@@ -389,10 +409,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.63；近 10 場走勢差 +0.100",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.63；近 10 場走勢差 +0.100；相對去水市場機率具正向邊際 +3.7%",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -414,7 +433,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.48,
+        "away_decimal_odds": 2.8,
+        "overround": 0.0328,
+        "fair_home_prob": 0.6542,
+        "fair_away_prob": 0.3458,
+        "model_edge": -0.0987
       },
       "features": {
         "starting_goalies": {
@@ -455,10 +479,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.69；近 10 場走勢差 -0.200",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.69；近 10 場走勢差 -0.200；低於去水市場機率 -9.9%，已保守降權",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -480,7 +503,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.95,
+        "away_decimal_odds": 1.87,
+        "overround": 0.0476,
+        "fair_home_prob": 0.4895,
+        "fair_away_prob": 0.5105,
+        "model_edge": 0.0062
       },
       "features": {
         "starting_goalies": {
@@ -521,10 +549,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.17；近 10 場走勢差 -0.150；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.17；近 10 場走勢差 -0.150；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -546,7 +573,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 2.2,
+        "away_decimal_odds": 1.7,
+        "overround": 0.0428,
+        "fair_home_prob": 0.4359,
+        "fair_away_prob": 0.5641,
+        "model_edge": -0.0148
       },
       "features": {
         "starting_goalies": {
@@ -587,10 +619,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.33；近 10 場走勢差 -0.150",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.33；近 10 場走勢差 -0.150",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -612,7 +643,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.63,
+        "away_decimal_odds": 2.36,
+        "overround": 0.0372,
+        "fair_home_prob": 0.5915,
+        "fair_away_prob": 0.4085,
+        "model_edge": -0.0159
       },
       "features": {
         "starting_goalies": {
@@ -653,10 +689,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.150",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.150",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -678,7 +713,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.75,
+        "away_decimal_odds": 2.1,
+        "overround": 0.0476,
+        "fair_home_prob": 0.5455,
+        "fair_away_prob": 0.4545,
+        "model_edge": 0.0859
       },
       "features": {
         "starting_goalies": {
@@ -719,10 +759,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.00；近 10 場走勢差 -0.200",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.00；近 10 場走勢差 -0.200；相對去水市場機率具正向邊際 +8.6%",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     }
@@ -746,7 +785,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.93,
+        "away_decimal_odds": 1.89,
+        "overround": 0.0472,
+        "fair_home_prob": 0.4948,
+        "fair_away_prob": 0.5052,
+        "model_edge": 0.0357
       },
       "features": {
         "starting_goalies": {
@@ -787,10 +831,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.77；近 10 場走勢差 -0.300",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.77；近 10 場走勢差 -0.300；相對去水市場機率具正向邊際 +3.6%",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -812,7 +855,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.53,
+        "away_decimal_odds": 2.6,
+        "overround": 0.0382,
+        "fair_home_prob": 0.6295,
+        "fair_away_prob": 0.3705,
+        "model_edge": -0.0253
       },
       "features": {
         "starting_goalies": {
@@ -853,10 +901,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.300",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.300",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -878,7 +925,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.67,
+        "away_decimal_odds": 2.26,
+        "overround": 0.0413,
+        "fair_home_prob": 0.5751,
+        "fair_away_prob": 0.4249,
+        "model_edge": -0.0383
       },
       "features": {
         "starting_goalies": {
@@ -919,10 +971,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.38；近 10 場走勢差 +0.250",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.38；近 10 場走勢差 +0.250",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -944,7 +995,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.48,
+        "away_decimal_odds": 2.8,
+        "overround": 0.0328,
+        "fair_home_prob": 0.6542,
+        "fair_away_prob": 0.3458,
+        "model_edge": -0.0987
       },
       "features": {
         "starting_goalies": {
@@ -985,10 +1041,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.69；近 10 場走勢差 -0.200",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.69；近 10 場走勢差 -0.200；低於去水市場機率 -9.9%，已保守降權",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -1010,7 +1065,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.31,
+        "away_decimal_odds": 3.6,
+        "overround": 0.0411,
+        "fair_home_prob": 0.7332,
+        "fair_away_prob": 0.2668,
+        "model_edge": -0.0093
       },
       "features": {
         "starting_goalies": {
@@ -1051,10 +1111,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.96；近 10 場走勢差 +0.400；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.96；近 10 場走勢差 +0.400；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -1076,7 +1135,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.95,
+        "away_decimal_odds": 1.87,
+        "overround": 0.0476,
+        "fair_home_prob": 0.4895,
+        "fair_away_prob": 0.5105,
+        "model_edge": 0.0062
       },
       "features": {
         "starting_goalies": {
@@ -1117,10 +1181,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.17；近 10 場走勢差 -0.150；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.17；近 10 場走勢差 -0.150；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -1142,7 +1205,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.74,
+        "away_decimal_odds": 2.15,
+        "overround": 0.0398,
+        "fair_home_prob": 0.5527,
+        "fair_away_prob": 0.4473,
+        "model_edge": 0.0374
       },
       "features": {
         "starting_goalies": {
@@ -1183,10 +1251,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.63；近 10 場走勢差 +0.100",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.63；近 10 場走勢差 +0.100；相對去水市場機率具正向邊際 +3.7%",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -1208,7 +1275,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 2.2,
+        "away_decimal_odds": 1.7,
+        "overround": 0.0428,
+        "fair_home_prob": 0.4359,
+        "fair_away_prob": 0.5641,
+        "model_edge": -0.0148
       },
       "features": {
         "starting_goalies": {
@@ -1249,10 +1321,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.33；近 10 場走勢差 -0.150",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.33；近 10 場走勢差 -0.150",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -1274,7 +1345,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.63,
+        "away_decimal_odds": 2.36,
+        "overround": 0.0372,
+        "fair_home_prob": 0.5915,
+        "fair_away_prob": 0.4085,
+        "model_edge": -0.0159
       },
       "features": {
         "starting_goalies": {
@@ -1315,10 +1391,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.150",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.38；近 10 場走勢差 +0.150",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     },
@@ -1340,7 +1415,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 1.75,
+        "away_decimal_odds": 2.1,
+        "overround": 0.0476,
+        "fair_home_prob": 0.5455,
+        "fair_away_prob": 0.4545,
+        "model_edge": 0.0859
       },
       "features": {
         "starting_goalies": {
@@ -1381,10 +1461,9 @@
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.00；近 10 場走勢差 -0.200",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.00；近 10 場走勢差 -0.200；相對去水市場機率具正向邊際 +8.6%",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
       "recommendation": "建議跳過"
     }

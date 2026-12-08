@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-08T09:26:07+00:00",
-  "updated_at_taipei": "2026-12-08T17:26:07+08:00",
+  "updated_at_utc": "2026-12-08T09:42:05+00:00",
+  "updated_at_taipei": "2026-12-08T17:42:05+08:00",
   "target_date": "2026-12-08",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -40,21 +40,19 @@
       "espn_nba_injuries"
     ],
     "odds_feed": {
-      "enabled": false,
-      "status": "disabled_no_api_key",
-      "note": "未設定 ODDS_API_KEY，略過盤口賠率抓取（設好 GitHub Secret 後即自動啟用）",
-      "matched_games": 0
+      "enabled": true,
+      "status": "ok",
+      "matched_events": 2,
+      "matched_games": 2
     },
     "games_found": 2
   },
-  "data_status": "partial",
+  "data_status": "ok",
   "confidence_stars": 1,
   "stars_label": "★☆☆☆☆",
-  "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 2 場（完整 0 場、部分缺漏 2 場、資料不足 0 場）",
-  "missing_fields": [
-    "market_odds"
-  ],
-  "recommendation": "建議跳過或極度保守參考",
+  "confidence_reason": "欄位完整（基準強度 0.30）；當日共 2 場賽事，所有關鍵與次要特徵齊全（平均星度 1.00）",
+  "missing_fields": [],
+  "recommendation": "訊號不足，建議跳過",
   "evaluation_summary": {
     "primary_kpi": "winner_accuracy",
     "total_evaluated": 0,
@@ -83,7 +81,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 2.7,
+        "away_decimal_odds": 1.49,
+        "overround": 0.0415,
+        "fair_home_prob": 0.3556,
+        "fair_away_prob": 0.6444,
+        "model_edge": -0.0535
       },
       "features": {
         "off_def_pace_ratings": {
@@ -116,14 +119,12 @@
           "logit_contribution": -0.0142
         }
       },
-      "data_status": "partial",
-      "confidence_stars": 2,
-      "stars_label": "★★☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -5.2（平均節奏 101.4）；體能/背靠背修正 +0.08（主休 3 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -8.0 分",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "建議跳過或極度保守參考"
+      "data_status": "ok",
+      "confidence_stars": 1,
+      "stars_label": "★☆☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.36）；攻防淨效率差 -5.2（平均節奏 101.4）；體能/背靠背修正 +0.08（主休 3 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -8.0 分；低於去水市場機率 -5.3%，已保守降權",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過"
     },
     {
       "game_id": "nba-401937080",
@@ -144,7 +145,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 3.75,
+        "away_decimal_odds": 1.29,
+        "overround": 0.0419,
+        "fair_home_prob": 0.256,
+        "fair_away_prob": 0.744,
+        "model_edge": -0.2067
       },
       "features": {
         "off_def_pace_ratings": {
@@ -177,14 +183,12 @@
           "logit_contribution": -0.1125
         }
       },
-      "data_status": "partial",
+      "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -3.0（平均節奏 100.6）；體能/背靠背修正 -0.08（主休 2 天 B2B=False vs 客休 3 天 B2B=False）；傷兵影響淨差 -3.6 分",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "建議跳過或極度保守參考"
+      "confidence_reason": "欄位完整（基準強度 0.22）；攻防淨效率差 -3.0（平均節奏 100.6）；體能/背靠背修正 -0.08（主休 2 天 B2B=False vs 客休 3 天 B2B=False）；傷兵影響淨差 -3.6 分；低於去水市場機率 -20.7%，已保守降權",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過"
     }
   ],
   "history": [
@@ -207,7 +211,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 2.7,
+        "away_decimal_odds": 1.49,
+        "overround": 0.0415,
+        "fair_home_prob": 0.3556,
+        "fair_away_prob": 0.6444,
+        "model_edge": -0.0535
       },
       "features": {
         "off_def_pace_ratings": {
@@ -240,14 +249,12 @@
           "logit_contribution": -0.0142
         }
       },
-      "data_status": "partial",
-      "confidence_stars": 2,
-      "stars_label": "★★☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -5.2（平均節奏 101.4）；體能/背靠背修正 +0.08（主休 3 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -8.0 分",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "建議跳過或極度保守參考"
+      "data_status": "ok",
+      "confidence_stars": 1,
+      "stars_label": "★☆☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.36）；攻防淨效率差 -5.2（平均節奏 101.4）；體能/背靠背修正 +0.08（主休 3 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -8.0 分；低於去水市場機率 -5.3%，已保守降權",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過"
     },
     {
       "game_id": "nba-401937080",
@@ -268,7 +275,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
+        "home_decimal_odds": 3.75,
+        "away_decimal_odds": 1.29,
+        "overround": 0.0419,
+        "fair_home_prob": 0.256,
+        "fair_away_prob": 0.744,
+        "model_edge": -0.2067
       },
       "features": {
         "off_def_pace_ratings": {
@@ -301,14 +313,12 @@
           "logit_contribution": -0.1125
         }
       },
-      "data_status": "partial",
+      "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -3.0（平均節奏 100.6）；體能/背靠背修正 -0.08（主休 2 天 B2B=False vs 客休 3 天 B2B=False）；傷兵影響淨差 -3.6 分",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "建議跳過或極度保守參考"
+      "confidence_reason": "欄位完整（基準強度 0.22）；攻防淨效率差 -3.0（平均節奏 100.6）；體能/背靠背修正 -0.08（主休 2 天 B2B=False vs 客休 3 天 B2B=False）；傷兵影響淨差 -3.6 分；低於去水市場機率 -20.7%，已保守降權",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過"
     }
   ]
 }
