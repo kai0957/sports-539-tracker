@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+eval_output.json
+# Keep example templates tracked, ignore personal local input overrides
+inputs/*.json
+!inputs/*.example.json

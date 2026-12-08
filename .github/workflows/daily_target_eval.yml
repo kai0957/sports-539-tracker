@@ -1,0 +1,112 @@
+name: Daily Target Evaluation (539 / MLB / NBA / NHL)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "選擇要執行的項目（未選中項目不執行抓取與計算）"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - "539"
+          - mlb
+          - nba
+          - nhl
+  schedule:
+    # 每日 01:00 UTC = 09:00 Asia/Taipei (UTC+8)：美東前日賽事結算與當日初盤基準更新
+    - cron: "0 1 * * *"
+    # 每日 11:30 UTC = 19:30 Asia/Taipei (UTC+8)：今彩539開獎前五維篩選與晚間資料更新
+    - cron: "30 11 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-target-eval-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run selected target evaluation
+        id: run_eval
+        env:
+          SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
+          # 選填：於 GitHub Repository Secrets 設定 ODDS_API_KEY 後將自動抓取三聯盟盤口賠率
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python run_target.py --target "${SELECTED_TARGET}" --json > eval_output.json
+          python - <<'PY'
+          import json, os
+
+          with open("eval_output.json", "r", encoding="utf-8") as fh:
+              report = json.load(fh)
+
+          lines = [
+              f"### Daily Target Evaluation (`{report['requested_target']}` / {report['target_date']})",
+              "",
+              "| Target | Status | Stars | Predictions | Missing Fields |",
+              "|--------|--------|-------|-------------|----------------|",
+          ]
+          for name in report.get("executed_targets", []):
+              res = report["results"][name]
+              missing = ", ".join(res.get("missing_fields", [])) or "-"
+              lines.append(
+                  f"| `{name}` | `{res['data_status']}` | {res['confidence_stars']} ({res['stars_label']}) | "
+                  f"{len(res.get('predictions', []))} | {missing} |"
+              )
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as out:
+                  out.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+          rm -f eval_output.json
+
+      - name: Commit updated data/*.json safely
+        env:
+          SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Only stage existing independent JSON record files under data/
+          files=()
+          for f in data/539.json data/mlb.json data/nba.json data/nhl.json; do
+            if [ -f "$f" ]; then
+              files+=("$f")
+            fi
+          done
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No data/*.json files found to commit."
+            exit 0
+          fi
+
+          git add -- "${files[@]}"
+          if git diff --cached --quiet; then
+            echo "No changes in data/*.json; skipping commit."
+            exit 0
+          fi
+
+          TIMESTAMP_TPE=$(date "+%Y-%m-%d %H:%M %Z")
+          git commit -m "chore(data): update ${SELECTED_TARGET} evaluation (${TIMESTAMP_TPE})"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

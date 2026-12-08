@@ -1,0 +1,32 @@
+{
+  "source": "manual_nba_input",
+  "games": [
+    {
+      "game_id": "nba-2026-12-08-bos-was",
+      "game_date": "2026-12-08",
+      "home_team": "Boston Celtics",
+      "away_team": "Washington Wizards",
+      "home_off_rtg": 120.5,
+      "home_def_rtg": 110.2,
+      "away_off_rtg": 108.8,
+      "away_def_rtg": 118.4,
+      "home_pace": 98.5,
+      "away_pace": 101.2,
+      "home_rest_days": 2,
+      "away_rest_days": 0,
+      "home_is_b2b": false,
+      "away_is_b2b": true,
+      "home_injury_impact": -0.5,
+      "away_injury_impact": -3.5,
+      "home_injury_notes": "無核心主力缺陣",
+      "away_injury_notes": "先發後衛缺陣（估計影響 -3.5 分）",
+      "home_win_pct": 0.720,
+      "away_win_pct": 0.250,
+      "home_odds": 1.28,
+      "away_odds": 3.85
+    }
+  ],
+  "settled_outcomes": {
+    "nba-2026-12-07-prev-game": "away"
+  }
+}

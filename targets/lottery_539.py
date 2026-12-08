@@ -1,0 +1,715 @@
+"""Taiwan Daily 539 (今彩539) pure-data statistical baseline, normal filter, and wheeling module.
+
+Core 5 statistical dimensions:
+1. Hot/cold frequency across recent 20 / 50 / 100 draws.
+2. Current omission (gap since last hit) and historical maximum omission.
+3. Odd/even ratio normal filter (3:2 or 2:3).
+4. Big/small ratio normal filter (3:2 or 2:3; Small = 1..19, Big = 20..39).
+5. Sum range normal filter (75..125).
+
+Includes:
+- Normal-distribution filtering + greedy coverage wheeling (縮水選號).
+- Walk-forward historical hit distribution (0..5 hits, >=2 hits rate, >=3 hits rate).
+- Strict confidence downgrade: `insufficient_data` + 1 star ("★☆☆☆☆") whenever historical
+  draws are absent or below the minimum 20-draw baseline.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+from typing import Any
+
+from .common import (
+    DATA_STATUS_INSUFFICIENT,
+    DATA_STATUS_OK,
+    DATA_STATUS_PARTIAL,
+    assess_confidence,
+    fetch_json_url,
+    load_json_file,
+    now_taipei_iso,
+    now_utc_iso,
+    save_json_file,
+    today_taipei_str,
+)
+
+BALL_MIN = 1
+BALL_MAX = 39
+DRAW_SIZE = 5
+SMALL_MAX = 19  # 1..19 small, 20..39 big
+SUM_MIN = 75
+SUM_MAX = 125
+VALID_ODD_COUNTS = {2, 3}  # 2:3 or 3:2
+VALID_BIG_COUNTS = {2, 3}  # 2:3 or 3:2
+
+REQUIRED_539_FIELDS = [
+    "historical_draws",
+    "window_20_draws",
+    "window_50_draws",
+    "window_100_draws",
+    "omission_history",
+]
+CRITICAL_539_FIELDS = [
+    "historical_draws",
+    "window_20_draws",
+    "omission_history",
+]
+
+TAIWAN_LOTTERY_539_API = (
+    "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result"
+)
+
+
+def _normalize_draw(raw: dict[str, Any]) -> dict[str, Any] | None:
+    """Validate and normalize a single 539 draw record."""
+    nums_raw = raw.get("numbers")
+    if not isinstance(nums_raw, list):
+        return None
+    nums: list[int] = []
+    for x in nums_raw:
+        try:
+            v = int(x)
+        except (TypeError, ValueError):
+            return None
+        if BALL_MIN <= v <= BALL_MAX and v not in nums:
+            nums.append(v)
+    if len(nums) != DRAW_SIZE:
+        return None
+    nums.sort()
+    period = str(raw.get("period") or raw.get("draw_id") or "")
+    draw_date = str(raw.get("draw_date") or raw.get("date") or "")
+    if not period and not draw_date:
+        return None
+    if not period:
+        period = draw_date
+    return {
+        "period": period,
+        "draw_date": draw_date,
+        "numbers": nums,
+    }
+
+
+def _dedup_sort_draws(draws: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_key: dict[str, dict[str, Any]] = {}
+    for raw in draws:
+        norm = _normalize_draw(raw)
+        if norm is not None:
+            key = norm["period"]
+            by_key[key] = norm
+    # Chronological ascending (oldest -> newest)
+    return sorted(
+        by_key.values(),
+        key=lambda d: (str(d.get("draw_date", "")), str(d.get("period", ""))),
+    )
+
+
+def fetch_taiwan_539_draws(target_date: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Attempt lightweight fetch from Taiwan Lottery public Daily539Result API."""
+    year_month = target_date[:7] if len(target_date) >= 7 else today_taipei_str()[:7]
+    # Fetch recent 5 months so we can gather up to ~100 draws when online
+    try:
+        year = int(year_month[:4])
+        month = int(year_month[5:7])
+    except ValueError:
+        now_s = today_taipei_str()
+        year, month = int(now_s[:4]), int(now_s[5:7])
+
+    collected: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for offset in range(5):
+        m = month - offset
+        y = year
+        while m <= 0:
+            m += 12
+            y -= 1
+        ym = f"{y:04d}-{m:02d}"
+        url = f"{TAIWAN_LOTTERY_539_API}?period&month={ym}&pageSize=50"
+        data, err = fetch_json_url(url, timeout=6.0)
+        if err:
+            errors.append(f"{ym}: {err}")
+            # Fail fast on network errors rather than waiting 5x timeouts
+            if "Network error" in err or "timed out" in err:
+                break
+            continue
+
+        content = (data or {}).get("content", {}) if isinstance(data, dict) else {}
+        items = content.get("daily539Res", []) if isinstance(content, dict) else []
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            nums = item.get("drawNumberSize") or item.get("drawNumberAppear")
+            period = item.get("period")
+            l_date = str(item.get("lotteryDate") or "")[:10]
+            norm = _normalize_draw(
+                {"period": str(period or l_date), "draw_date": l_date, "numbers": nums}
+            )
+            if norm is not None:
+                collected.append(norm)
+
+    deduped = _dedup_sort_draws(collected)
+    meta = {
+        "source": TAIWAN_LOTTERY_539_API,
+        "fetched_count": len(deduped),
+        "error": "; ".join(errors) if errors and not deduped else None,
+        "warnings": errors if errors and deduped else [],
+    }
+    return deduped, meta
+
+
+def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute the 5 core statistical dimensions on chronologically ordered draws."""
+    n = len(draws)
+    windows = {20: draws[-20:], 50: draws[-50:], 100: draws[-100:]}
+    freq: dict[int, dict[int, int]] = {}
+    for w_size, w_draws in windows.items():
+        c: Counter[int] = Counter()
+        for d in w_draws:
+            c.update(d["numbers"])
+        freq[w_size] = {b: c.get(b, 0) for b in range(BALL_MIN, BALL_MAX + 1)}
+
+    # Omission analysis (current omission & historical max omission)
+    omission: dict[int, dict[str, Any]] = {}
+    for ball in range(BALL_MIN, BALL_MAX + 1):
+        gaps: list[int] = []
+        gap = 0
+        seen_once = False
+        for d in draws:
+            if ball in d["numbers"]:
+                if seen_once:
+                    gaps.append(gap)
+                else:
+                    # Leading gap before first appearance counts toward max_omission
+                    gaps.append(gap)
+                    seen_once = True
+                gap = 0
+            else:
+                gap += 1
+        current_omission = gap
+        max_omission = max(gaps + [current_omission]) if n > 0 else 0
+        avg_omission = round(sum(gaps) / len(gaps), 2) if gaps else float(current_omission)
+        rebound_ratio = round(current_omission / max_omission, 4) if max_omission > 0 else 0.0
+        omission[ball] = {
+            "current_omission": current_omission,
+            "max_omission": max_omission,
+            "avg_omission": avg_omission,
+            "rebound_ratio": rebound_ratio,
+        }
+
+    # Historical ratios & sum distribution (evaluated on up to last 100 draws)
+    recent_eval = draws[-100:]
+    odd_even_counts: Counter[str] = Counter()
+    big_small_counts: Counter[str] = Counter()
+    sum_in_range = 0
+    odd_in_normal = 0
+    big_in_normal = 0
+    all_normal = 0
+    sum_values: list[int] = []
+
+    for d in recent_eval:
+        nums = d["numbers"]
+        odd_c = sum(1 for x in nums if x % 2 == 1)
+        even_c = DRAW_SIZE - odd_c
+        big_c = sum(1 for x in nums if x > SMALL_MAX)
+        small_c = DRAW_SIZE - big_c
+        s_val = sum(nums)
+        sum_values.append(s_val)
+
+        odd_even_counts[f"{odd_c}:{even_c}"] += 1
+        big_small_counts[f"{big_c}:{small_c}"] += 1
+
+        ok_odd = odd_c in VALID_ODD_COUNTS
+        ok_big = big_c in VALID_BIG_COUNTS
+        ok_sum = SUM_MIN <= s_val <= SUM_MAX
+        if ok_odd:
+            odd_in_normal += 1
+        if ok_big:
+            big_in_normal += 1
+        if ok_sum:
+            sum_in_range += 1
+        if ok_odd and ok_big and ok_sum:
+            all_normal += 1
+
+    eval_n = len(recent_eval)
+
+    # Composite per-ball score combining 20/50/100 heat + omission rebound balance
+    w20_n = max(1, len(windows[20]))
+    w50_n = max(1, len(windows[50]))
+    w100_n = max(1, len(windows[100]))
+    ball_scores: dict[int, float] = {}
+    for ball in range(BALL_MIN, BALL_MAX + 1):
+        r20 = freq[20][ball] / w20_n
+        r50 = freq[50][ball] / w50_n
+        r100 = freq[100][ball] / w100_n
+        # Weighted frequency rate (expected rate per ball is 5/39 ≈ 0.1282)
+        heat_rate = 0.45 * r20 + 0.35 * r50 + 0.20 * r100
+        om = omission[ball]
+        # Moderate rebound boost when current omission approaches historical max
+        rebound_bonus = 0.08 * min(1.0, om["rebound_ratio"])
+        ball_scores[ball] = round(heat_rate + rebound_bonus, 5)
+
+    ranked_by_heat = sorted(
+        range(BALL_MIN, BALL_MAX + 1),
+        key=lambda b: (freq[20][b], freq[50][b], freq[100][b], -b),
+        reverse=True,
+    )
+    ranked_by_omission = sorted(
+        range(BALL_MIN, BALL_MAX + 1),
+        key=lambda b: (omission[b]["current_omission"], omission[b]["rebound_ratio"], -b),
+        reverse=True,
+    )
+
+    return {
+        "total_draws": n,
+        "window_counts": {
+            "last_20": len(windows[20]),
+            "last_50": len(windows[50]),
+            "last_100": len(windows[100]),
+        },
+        "hot_cold_frequency": {
+            "top_hot_10": [
+                {
+                    "ball": b,
+                    "freq_20": freq[20][b],
+                    "freq_50": freq[50][b],
+                    "freq_100": freq[100][b],
+                    "composite_score": ball_scores[b],
+                }
+                for b in ranked_by_heat[:10]
+            ],
+            "top_cold_10": [
+                {
+                    "ball": b,
+                    "freq_20": freq[20][b],
+                    "freq_50": freq[50][b],
+                    "freq_100": freq[100][b],
+                    "composite_score": ball_scores[b],
+                }
+                for b in list(reversed(ranked_by_heat))[:10]
+            ],
+        },
+        "omission_analysis": {
+            "top_overdue_10": [
+                {"ball": b, **omission[b]} for b in ranked_by_omission[:10]
+            ],
+            "global_max_omission": max(
+                (omission[b]["max_omission"] for b in omission), default=0
+            ),
+        },
+        "odd_even_distribution": {
+            "target_ratios": ["3:2", "2:3"],
+            "counts": dict(sorted(odd_even_counts.items())),
+            "normal_ratio_rate": round(odd_in_normal / eval_n, 4) if eval_n else None,
+        },
+        "big_small_distribution": {
+            "split_rule": f"small=1..{SMALL_MAX}, big={SMALL_MAX + 1}..{BALL_MAX}",
+            "target_ratios": ["3:2", "2:3"],
+            "counts": dict(sorted(big_small_counts.items())),
+            "normal_ratio_rate": round(big_in_normal / eval_n, 4) if eval_n else None,
+        },
+        "sum_distribution": {
+            "target_range": [SUM_MIN, SUM_MAX],
+            "mean": round(sum(sum_values) / eval_n, 2) if eval_n else None,
+            "min": min(sum_values) if sum_values else None,
+            "max": max(sum_values) if sum_values else None,
+            "in_range_rate": round(sum_in_range / eval_n, 4) if eval_n else None,
+        },
+        "combined_normal_pass_rate": round(all_normal / eval_n, 4) if eval_n else None,
+        "_ball_scores": ball_scores,
+        "_omission": omission,
+    }
+
+
+def _passes_normal_filter(combo: tuple[int, ...]) -> tuple[bool, dict[str, Any]]:
+    odd_c = sum(1 for x in combo if x % 2 == 1)
+    big_c = sum(1 for x in combo if x > SMALL_MAX)
+    s_val = sum(combo)
+    # Count max consecutive run (filter out extreme 4+ consecutive streaks)
+    max_run = 1
+    run = 1
+    for i in range(1, len(combo)):
+        if combo[i] == combo[i - 1] + 1:
+            run += 1
+            max_run = max(max_run, run)
+        else:
+            run = 1
+    passed = (
+        odd_c in VALID_ODD_COUNTS
+        and big_c in VALID_BIG_COUNTS
+        and SUM_MIN <= s_val <= SUM_MAX
+        and max_run <= 3
+    )
+    return passed, {
+        "odd_even": f"{odd_c}:{DRAW_SIZE - odd_c}",
+        "big_small": f"{big_c}:{DRAW_SIZE - big_c}",
+        "sum": s_val,
+        "max_consecutive": max_run,
+    }
+
+
+def generate_filtered_wheeled_picks(
+    dims: dict[str, Any],
+    *,
+    pool_size: int = 10,
+    max_tickets: int = 5,
+    max_overlap: int = 2,
+) -> dict[str, Any]:
+    """Build candidate pool, apply 5-dimension normal filter, and wheel-reduce to diverse tickets."""
+    ball_scores: dict[int, float] = dims["_ball_scores"]
+    omission: dict[int, dict[str, Any]] = dims["_omission"]
+
+    # Balanced candidate pool: top 7 composite score + top 3 overdue rebound balls (deduped)
+    by_composite = sorted(
+        range(BALL_MIN, BALL_MAX + 1),
+        key=lambda b: (ball_scores[b], -b),
+        reverse=True,
+    )
+    by_rebound = sorted(
+        range(BALL_MIN, BALL_MAX + 1),
+        key=lambda b: (omission[b]["rebound_ratio"], omission[b]["current_omission"], -b),
+        reverse=True,
+    )
+
+    pool: list[int] = []
+    for b in by_composite[:7]:
+        pool.append(b)
+    for b in by_rebound:
+        if len(pool) >= pool_size:
+            break
+        if b not in pool:
+            pool.append(b)
+    for b in by_composite:
+        if len(pool) >= pool_size:
+            break
+        if b not in pool:
+            pool.append(b)
+    pool.sort()
+
+    raw_combos = list(combinations(pool, DRAW_SIZE))
+    filtered: list[tuple[float, tuple[int, ...], dict[str, Any]]] = []
+    for combo in raw_combos:
+        ok, meta = _passes_normal_filter(combo)
+        if not ok:
+            continue
+        combo_score = round(sum(ball_scores[b] for b in combo), 5)
+        filtered.append((combo_score, combo, meta))
+
+    filtered.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
+    # Greedy coverage wheeling (縮水選號): prefer combinations adding uncovered pool balls
+    # while keeping pairwise overlap <= max_overlap (relax to <= 3 if needed).
+    selected: list[tuple[float, tuple[int, ...], dict[str, Any]]] = []
+    covered_balls: set[int] = set()
+
+    for overlap_limit in (max_overlap, max_overlap + 1):
+        if len(selected) >= max_tickets:
+            break
+        remaining = [c for c in filtered if c not in selected]
+        while remaining and len(selected) < max_tickets:
+            best_idx = None
+            best_key = (-1, -1.0)
+            for idx, (score, combo, _meta) in enumerate(remaining):
+                if any(len(set(combo) & set(s[1])) > overlap_limit for s in selected):
+                    continue
+                new_coverage = len(set(combo) - covered_balls)
+                rank_key = (new_coverage, score)
+                if rank_key > best_key:
+                    best_key = rank_key
+                    best_idx = idx
+            if best_idx is None:
+                break
+            chosen = remaining.pop(best_idx)
+            selected.append(chosen)
+            covered_balls.update(chosen[1])
+
+    tickets = [
+        {
+            "ticket_index": idx + 1,
+            "numbers": list(combo),
+            "score": score,
+            "filter_metrics": meta,
+        }
+        for idx, (score, combo, meta) in enumerate(selected)
+    ]
+
+    return {
+        "candidate_pool": pool,
+        "raw_combinations": len(raw_combos),
+        "filtered_combinations": len(filtered),
+        "reduction_rate": round(
+            1.0 - (len(tickets) / len(raw_combos)), 4
+        )
+        if raw_combos
+        else 0.0,
+        "pool_coverage": sorted(covered_balls),
+        "pool_coverage_rate": round(len(covered_balls) / len(pool), 4) if pool else 0.0,
+        "tickets": tickets,
+    }
+
+
+def run_walk_forward_hit_backtest(
+    draws: list[dict[str, Any]],
+    *,
+    min_history: int = 20,
+    max_eval_draws: int = 60,
+) -> dict[str, Any]:
+    """Evaluate causal (no-lookahead) hit distribution across 0..5 matches, >=2 and >=3 rates.
+
+    For each historical draw i >= min_history, computes the 5-dimension filter using ONLY
+    draws[:i], picks the #1 wheeled ticket (and tracks best-of-wheeled-set too), then compares
+    against draws[i].
+    """
+    total = len(draws)
+    if total <= min_history:
+        return {
+            "evaluated_draws": 0,
+            "hit_distribution": {str(k): 0 for k in range(DRAW_SIZE + 1)},
+            "hit_rates": {str(k): None for k in range(DRAW_SIZE + 1)},
+            "ge_2_count": 0,
+            "ge_2_rate": None,
+            "ge_3_count": 0,
+            "ge_3_rate": None,
+            "best_of_wheeled_ge_2_rate": None,
+            "best_of_wheeled_ge_3_rate": None,
+            "note": f"歷史期數 {total} 期不足以進行無前視偏差回測（至少需 {min_history + 1} 期）",
+        }
+
+    start_idx = max(min_history, total - max_eval_draws)
+    primary_hits: Counter[int] = Counter()
+    best_set_hits: Counter[int] = Counter()
+    evaluated = 0
+
+    for idx in range(start_idx, total):
+        past = draws[:idx]
+        actual_set = set(draws[idx]["numbers"])
+        dims = compute_five_dimensions(past)
+        wheeled = generate_filtered_wheeled_picks(dims, pool_size=10, max_tickets=5)
+        tickets = wheeled["tickets"]
+        if not tickets:
+            continue
+        evaluated += 1
+        top_hit = len(set(tickets[0]["numbers"]) & actual_set)
+        best_hit = max(len(set(t["numbers"]) & actual_set) for t in tickets)
+        primary_hits[top_hit] += 1
+        best_set_hits[best_hit] += 1
+
+    if evaluated == 0:
+        return {
+            "evaluated_draws": 0,
+            "hit_distribution": {str(k): 0 for k in range(DRAW_SIZE + 1)},
+            "hit_rates": {str(k): None for k in range(DRAW_SIZE + 1)},
+            "ge_2_count": 0,
+            "ge_2_rate": None,
+            "ge_3_count": 0,
+            "ge_3_rate": None,
+            "best_of_wheeled_ge_2_rate": None,
+            "best_of_wheeled_ge_3_rate": None,
+            "note": "回測期間無通過常態過濾之有效注組",
+        }
+
+    ge_2 = sum(primary_hits[k] for k in range(2, DRAW_SIZE + 1))
+    ge_3 = sum(primary_hits[k] for k in range(3, DRAW_SIZE + 1))
+    best_ge_2 = sum(best_set_hits[k] for k in range(2, DRAW_SIZE + 1))
+    best_ge_3 = sum(best_set_hits[k] for k in range(3, DRAW_SIZE + 1))
+
+    return {
+        "evaluated_draws": evaluated,
+        "evaluation_mode": "walk_forward_top1_ticket_and_wheeled_set",
+        "hit_distribution": {str(k): primary_hits.get(k, 0) for k in range(DRAW_SIZE + 1)},
+        "hit_rates": {
+            str(k): round(primary_hits.get(k, 0) / evaluated, 4)
+            for k in range(DRAW_SIZE + 1)
+        },
+        "ge_2_count": ge_2,
+        "ge_2_rate": round(ge_2 / evaluated, 4),
+        "ge_3_count": ge_3,
+        "ge_3_rate": round(ge_3 / evaluated, 4),
+        "best_of_wheeled_hit_distribution": {
+            str(k): best_set_hits.get(k, 0) for k in range(DRAW_SIZE + 1)
+        },
+        "best_of_wheeled_ge_2_rate": round(best_ge_2 / evaluated, 4),
+        "best_of_wheeled_ge_3_rate": round(best_ge_3 / evaluated, 4),
+    }
+
+
+class Lottery539Evaluator:
+    """Unified runner for Taiwan Daily 539."""
+
+    target_name = "539"
+
+    def __init__(self, data_path: Path) -> None:
+        self.data_path = data_path
+
+    def run(
+        self,
+        *,
+        target_date: str | None = None,
+        offline: bool = False,
+        input_payload: dict[str, Any] | None = None,
+        save: bool = True,
+    ) -> dict[str, Any]:
+        run_date = target_date or today_taipei_str()
+        existing = load_json_file(self.data_path) or {}
+        existing_draws = existing.get("historical_draws", [])
+        if not isinstance(existing_draws, list):
+            existing_draws = []
+
+        fetch_meta: dict[str, Any] = {
+            "mode": "input_payload" if input_payload is not None else ("offline" if offline else "live_fetch"),
+            "target_date": run_date,
+            "error": None,
+        }
+
+        incoming_draws: list[dict[str, Any]] = []
+        if input_payload is not None:
+            raw_draws = input_payload.get("historical_draws", input_payload.get("draws", []))
+            if isinstance(raw_draws, list):
+                incoming_draws = [d for d in raw_draws if isinstance(d, dict)]
+            fetch_meta["source"] = input_payload.get("source", "local_input")
+            fetch_meta["fetched_count"] = len(incoming_draws)
+            # In explicit input_payload mode, use input draws directly (allows testing 0-draw cases cleanly)
+            merged_draws = _dedup_sort_draws(incoming_draws)
+        elif offline:
+            fetch_meta["source"] = "offline_cache"
+            fetch_meta["fetched_count"] = 0
+            merged_draws = _dedup_sort_draws(existing_draws)
+        else:
+            live_draws, live_meta = fetch_taiwan_539_draws(run_date)
+            fetch_meta.update(live_meta)
+            merged_draws = _dedup_sort_draws(existing_draws + live_draws)
+
+        n_draws = len(merged_draws)
+
+        # Determine present statistical windows
+        present_fields: list[str] = []
+        if n_draws > 0:
+            present_fields.append("historical_draws")
+        if n_draws >= 20:
+            present_fields.append("window_20_draws")
+            present_fields.append("omission_history")
+        if n_draws >= 50:
+            present_fields.append("window_50_draws")
+        if n_draws >= 100:
+            present_fields.append("window_100_draws")
+
+        if n_draws == 0:
+            force_reason = "無歷史開獎資料，無法計算 20/50/100 期冷熱頻率與遺漏分析"
+            if fetch_meta.get("error"):
+                force_reason += f"（來源錯誤：{fetch_meta['error']}）"
+            top_confidence = assess_confidence(
+                base_score=0.0,
+                required_fields=REQUIRED_539_FIELDS,
+                present_fields=[],
+                critical_fields=CRITICAL_539_FIELDS,
+                sample_size=0,
+                min_samples_partial=20,
+                min_samples_ok=100,
+                max_stars_when_ok=3,
+                force_insufficient_reason=force_reason,
+            )
+            payload: dict[str, Any] = {
+                "schema_version": "1.0",
+                "target": self.target_name,
+                "game_name": "今彩539",
+                "updated_at_utc": now_utc_iso(),
+                "updated_at_taipei": now_taipei_iso(),
+                "target_date": run_date,
+                "fetch_status": fetch_meta,
+                **top_confidence.to_dict(),
+                "dimensions_summary": None,
+                "wheeling_summary": {
+                    "candidate_pool": [],
+                    "raw_combinations": 0,
+                    "filtered_combinations": 0,
+                    "reduction_rate": 0.0,
+                    "pool_coverage": [],
+                    "pool_coverage_rate": 0.0,
+                },
+                "predictions": [],
+                "evaluation_summary": run_walk_forward_hit_backtest([]),
+                "historical_draws": [],
+            }
+            if save:
+                save_json_file(self.data_path, payload)
+            return payload
+
+        dims = compute_five_dimensions(merged_draws)
+        wheeled = generate_filtered_wheeled_picks(dims, pool_size=10, max_tickets=5)
+        backtest = run_walk_forward_hit_backtest(merged_draws, min_history=20, max_eval_draws=60)
+
+        # Base statistical consistency score (honestly bounded: lottery is inherently random)
+        normal_rate = dims.get("combined_normal_pass_rate") or 0.0
+        coverage_rate = wheeled.get("pool_coverage_rate") or 0.0
+        base_score = min(0.75, 0.35 + 0.25 * normal_rate + 0.15 * coverage_rate)
+
+        extra_notes = [
+            f"有效歷史開獎 {n_draws} 期（最新期別：{merged_draws[-1]['period']}）",
+            "今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
+        ]
+        if n_draws < 20:
+            force_insufficient = (
+                f"歷史開獎僅 {n_draws} 期，不足 20 期最低統計基準，無法建立可靠冷熱與遺漏分布"
+            )
+        else:
+            force_insufficient = None
+
+        top_confidence = assess_confidence(
+            base_score=base_score,
+            required_fields=REQUIRED_539_FIELDS,
+            present_fields=present_fields,
+            critical_fields=CRITICAL_539_FIELDS,
+            sample_size=n_draws,
+            min_samples_partial=20,
+            min_samples_ok=100,
+            max_stars_when_ok=3,
+            extra_reasons=extra_notes,
+            force_insufficient_reason=force_insufficient,
+        )
+
+        # Attach standardized confidence fields to every prediction ticket
+        predictions: list[dict[str, Any]] = []
+        if top_confidence.data_status != DATA_STATUS_INSUFFICIENT:
+            for t in wheeled["tickets"]:
+                ticket_conf = assess_confidence(
+                    base_score=max(0.30, base_score - 0.03 * (t["ticket_index"] - 1)),
+                    required_fields=REQUIRED_539_FIELDS,
+                    present_fields=present_fields,
+                    critical_fields=CRITICAL_539_FIELDS,
+                    sample_size=n_draws,
+                    min_samples_partial=20,
+                    min_samples_ok=100,
+                    max_stars_when_ok=3,
+                    extra_reasons=[
+                        f"通過常態過濾（奇偶 {t['filter_metrics']['odd_even']}、大小 {t['filter_metrics']['big_small']}、和值 {t['filter_metrics']['sum']}）"
+                    ],
+                )
+                predictions.append({**t, **ticket_conf.to_dict()})
+
+        # Strip internal helper keys from serialized dimensions
+        public_dims = {k: v for k, v in dims.items() if not k.startswith("_")}
+        public_wheeling = {k: v for k, v in wheeled.items() if k != "tickets"}
+
+        payload = {
+            "schema_version": "1.0",
+            "target": self.target_name,
+            "game_name": "今彩539",
+            "updated_at_utc": now_utc_iso(),
+            "updated_at_taipei": now_taipei_iso(),
+            "target_date": run_date,
+            "fetch_status": fetch_meta,
+            **top_confidence.to_dict(),
+            "dimensions_summary": public_dims,
+            "wheeling_summary": public_wheeling,
+            "predictions": predictions,
+            "evaluation_summary": backtest,
+            # Persist up to last 300 draws so future runs retain 100+ window + walk-forward history
+            "historical_draws": merged_draws[-300:],
+        }
+
+        if save:
+            save_json_file(self.data_path, payload)
+
+        return payload

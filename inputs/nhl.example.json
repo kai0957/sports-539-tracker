@@ -1,0 +1,35 @@
+{
+  "source": "manual_nhl_input",
+  "games": [
+    {
+      "game_id": "nhl-2026-12-08-wpg-sjs",
+      "game_date": "2026-12-08",
+      "home_team": "Winnipeg Jets",
+      "away_team": "San Jose Sharks",
+      "goalie_confirmed": true,
+      "home_goalie_name": "Connor Hellebuyck",
+      "away_goalie_name": "Away Starter",
+      "home_goalie_sv_pct": 0.926,
+      "away_goalie_sv_pct": 0.893,
+      "home_goalie_gaa": 2.15,
+      "away_goalie_gaa": 3.50,
+      "home_gf_per_game": 3.50,
+      "home_ga_per_game": 2.38,
+      "away_gf_per_game": 2.48,
+      "away_ga_per_game": 3.55,
+      "home_win_pct": 0.700,
+      "away_win_pct": 0.330,
+      "home_recent_10_pts_pct": 0.750,
+      "away_recent_10_pts_pct": 0.300,
+      "home_rest_days": 2,
+      "away_rest_days": 0,
+      "home_is_b2b": false,
+      "away_is_b2b": true,
+      "home_odds": -205,
+      "away_odds": 175
+    }
+  ],
+  "settled_outcomes": {
+    "nhl-2026-12-07-prev-game": "home"
+  }
+}

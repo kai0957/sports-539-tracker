@@ -1,0 +1,252 @@
+"""Shared schema helpers, confidence star-rating rules, and atomic JSON storage."""
+
+from __future__ import annotations
+
+import json
+import ssl
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+DATA_STATUS_OK = "ok"
+DATA_STATUS_PARTIAL = "partial"
+DATA_STATUS_INSUFFICIENT = "insufficient_data"
+
+VALID_DATA_STATUSES = {
+    DATA_STATUS_OK,
+    DATA_STATUS_PARTIAL,
+    DATA_STATUS_INSUFFICIENT,
+}
+
+TAIPEI_TZ = timezone(timedelta(hours=8))
+
+
+def now_utc_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def now_taipei_iso() -> str:
+    return datetime.now(TAIPEI_TZ).replace(microsecond=0).isoformat()
+
+
+def today_taipei_str() -> str:
+    return datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+
+
+def format_stars(stars: int) -> str:
+    clamped = max(1, min(5, int(stars)))
+    return "★" * clamped + "☆" * (5 - clamped)
+
+
+def _score_to_raw_stars(score: float) -> int:
+    """Map normalized strength score in [0.0, 1.0] to raw stars 1..5."""
+    if score >= 0.84:
+        return 5
+    if score >= 0.70:
+        return 4
+    if score >= 0.56:
+        return 3
+    if score >= 0.42:
+        return 2
+    return 1
+
+
+@dataclass(frozen=True)
+class ConfidenceAssessment:
+    data_status: str
+    confidence_stars: int
+    stars_label: str
+    confidence_reason: str
+    missing_fields: list[str]
+    recommendation: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "data_status": self.data_status,
+            "confidence_stars": self.confidence_stars,
+            "stars_label": self.stars_label,
+            "confidence_reason": self.confidence_reason,
+            "missing_fields": list(self.missing_fields),
+            "recommendation": self.recommendation,
+        }
+
+
+def assess_confidence(
+    *,
+    base_score: float,
+    required_fields: Iterable[str],
+    present_fields: Iterable[str],
+    critical_fields: Iterable[str] = (),
+    sample_size: int | None = None,
+    min_samples_partial: int = 1,
+    min_samples_ok: int = 20,
+    max_stars_when_ok: int = 5,
+    extra_reasons: Iterable[str] = (),
+    force_insufficient_reason: str | None = None,
+) -> ConfidenceAssessment:
+    """Compute standardized data_status, confidence_stars (1..5), stars_label, reason, and missing_fields.
+
+    Hard safety caps:
+    - When data_status == "insufficient_data" or any critical field is missing:
+      confidence_stars is strictly forced to 1 ("★☆☆☆☆") with explicit "資料不足" / "建議跳過".
+    - When data_status == "partial":
+      confidence_stars is capped at 2 (if >= 2 missing fields or low sample coverage) or 3 (minor gap),
+      never allowing high-confidence 4~5 stars.
+    """
+    req_list = list(dict.fromkeys(required_fields))
+    crit_list = list(dict.fromkeys(critical_fields))
+    present_set = set(present_fields)
+
+    missing_fields = [f for f in req_list if f not in present_set]
+    missing_critical = [f for f in crit_list if f not in present_set]
+
+    # Ensure critical missing fields are also included in missing_fields
+    for f in missing_critical:
+        if f not in missing_fields:
+            missing_fields.append(f)
+
+    reasons: list[str] = [r for r in extra_reasons if r]
+    low_sample_insufficient = (
+        sample_size is not None and sample_size < min_samples_partial
+    )
+    low_sample_partial = (
+        sample_size is not None
+        and min_samples_partial <= sample_size < min_samples_ok
+    )
+
+    if (
+        force_insufficient_reason
+        or missing_critical
+        or low_sample_insufficient
+        or (req_list and len(missing_fields) >= len(req_list))
+    ):
+        data_status = DATA_STATUS_INSUFFICIENT
+        stars = 1
+        recommendation = "建議跳過"
+        detail_parts: list[str] = ["資料不足，建議跳過（強制降級為 1 顆星）"]
+        if force_insufficient_reason:
+            detail_parts.append(force_insufficient_reason)
+        if missing_critical:
+            detail_parts.append(f"缺少關鍵欄位：{', '.join(missing_critical)}")
+        non_crit_missing = [f for f in missing_fields if f not in missing_critical]
+        if non_crit_missing:
+            detail_parts.append(f"其他缺漏欄位：{', '.join(non_crit_missing)}")
+        if low_sample_insufficient:
+            detail_parts.append(
+                f"有效樣本數僅 {sample_size} 筆（低於最低門檻 {min_samples_partial} 筆）"
+            )
+        detail_parts.extend(reasons)
+        reason_text = "；".join(detail_parts)
+    elif missing_fields or low_sample_partial:
+        data_status = DATA_STATUS_PARTIAL
+        raw_stars = _score_to_raw_stars(max(0.0, min(1.0, base_score)))
+        severe_partial = len(missing_fields) >= 2 or (
+            sample_size is not None and sample_size < max(min_samples_partial + 1, min_samples_ok // 2)
+        )
+        star_cap = 2 if severe_partial else 3
+        stars = min(raw_stars, star_cap, max(1, max_stars_when_ok))
+        recommendation = "建議跳過或極度保守參考" if stars <= 2 else "謹慎參考"
+        detail_parts = [f"資料不完整（上限壓低至 {star_cap} 顆星）"]
+        if missing_fields:
+            detail_parts.append(f"缺漏欄位：{', '.join(missing_fields)}")
+        if low_sample_partial:
+            detail_parts.append(
+                f"樣本數 {sample_size} 筆未達完整門檻 {min_samples_ok} 筆"
+            )
+        detail_parts.extend(reasons)
+        reason_text = "；".join(detail_parts)
+    else:
+        data_status = DATA_STATUS_OK
+        raw_stars = _score_to_raw_stars(max(0.0, min(1.0, base_score)))
+        stars = max(1, min(raw_stars, max_stars_when_ok))
+        if stars >= 4:
+            recommendation = "基準訊號較明確，可列為優先參考"
+        elif stars == 3:
+            recommendation = "基準訊號中等，可參考"
+        elif stars == 2:
+            recommendation = "訊號偏弱，謹慎參考"
+        else:
+            recommendation = "訊號不足，建議跳過"
+        detail_parts = [f"欄位完整（基準強度 {base_score:.2f}）"]
+        detail_parts.extend(reasons)
+        reason_text = "；".join(detail_parts)
+
+    return ConfidenceAssessment(
+        data_status=data_status,
+        confidence_stars=stars,
+        stars_label=format_stars(stars),
+        confidence_reason=reason_text,
+        missing_fields=missing_fields,
+        recommendation=recommendation,
+    )
+
+
+def load_json_file(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def save_json_file(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    with tmp_path.open("w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    tmp_path.replace(path)
+
+
+def fetch_json_url(
+    url: str,
+    *,
+    timeout: float = 8.0,
+    headers: dict[str, str] | None = None,
+) -> tuple[Any | None, str | None]:
+    """Fetch JSON from a public HTTP(S) endpoint using stdlib urllib with safe error capture."""
+    req_headers = {
+        "User-Agent": "TargetEvalBaseline/1.0 (+https://github.com/actions)",
+        "Accept": "application/json",
+    }
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+
+    def _do_open(context: ssl.SSLContext | None) -> Any:
+        with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            return json.loads(raw)
+
+    try:
+        return _do_open(ssl.create_default_context()), None
+    except urllib.error.HTTPError as exc:
+        return None, f"HTTP {exc.code}: {exc.reason}"
+    except urllib.error.URLError as exc:
+        # Python 3.13 enables VERIFY_X509_STRICT by default, which rejects some legacy CA/server
+        # certs (e.g., Taiwan Lottery API) missing Subject Key Identifier. Retry with full
+        # CERT_REQUIRED + hostname verification, only relaxing VERIFY_X509_STRICT.
+        reason_str = str(exc.reason)
+        if isinstance(exc.reason, ssl.SSLCertVerificationError) and (
+            "Missing Subject Key Identifier" in reason_str
+            or "Basic Constraints" in reason_str
+        ):
+            try:
+                compat_ctx = ssl.create_default_context()
+                compat_ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
+                return _do_open(compat_ctx), None
+            except Exception as retry_exc:
+                return None, f"Network error: {retry_exc}"
+        return None, f"Network error: {exc.reason}"
+    except TimeoutError:
+        return None, "Request timed out"
+    except json.JSONDecodeError as exc:
+        return None, f"Invalid JSON response: {exc.msg}"
+    except Exception as exc:  # pragma: no cover - defensive fallback
+        return None, f"Unexpected fetch error: {exc}"

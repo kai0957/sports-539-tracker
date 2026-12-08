@@ -1,0 +1,28 @@
+{
+  "source": "manual_mlb_input",
+  "games": [
+    {
+      "game_id": "mlb-2026-07-10-lad-col",
+      "game_date": "2026-07-10",
+      "home_team": "Los Angeles Dodgers",
+      "away_team": "Colorado Rockies",
+      "home_starter_name": "先發投手A（主）",
+      "away_starter_name": "先發投手B（客）",
+      "home_starter_era": 2.85,
+      "away_starter_era": 4.95,
+      "home_starter_whip": 1.02,
+      "away_starter_whip": 1.44,
+      "home_lineup_ops": 0.785,
+      "away_lineup_ops": 0.695,
+      "home_bullpen_era": 3.35,
+      "away_bullpen_era": 4.70,
+      "home_win_pct": 0.625,
+      "away_win_pct": 0.415,
+      "home_odds": -165,
+      "away_odds": 145
+    }
+  ],
+  "settled_outcomes": {
+    "mlb-2026-07-09-prev-game": "home"
+  }
+}
