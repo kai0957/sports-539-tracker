@@ -16,8 +16,8 @@
  *    - 每天 下午 7 點～8 點
  */
 
-const TODAY_JSON_URL = "https://kai0957.github.io/sports-539-tracker/today.json";
-const HISTORY_JSON_URL = "https://kai0957.github.io/sports-539-tracker/history.json";
+const TODAY_JSON_URL = "https://raw.githubusercontent.com/kai0957/sports-539-tracker/main/docs/today.json";
+const HISTORY_JSON_URL = "https://raw.githubusercontent.com/kai0957/sports-539-tracker/main/docs/history.json";
 
 const DOC_TITLE_TODAY = "sports-539-當日預測資料";
 const DOC_TITLE_HISTORY = "sports-539-歷史對獎紀錄檔";
