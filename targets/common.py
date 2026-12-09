@@ -11,6 +11,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None  # type: ignore[assignment]
+
 DATA_STATUS_OK = "ok"
 DATA_STATUS_PARTIAL = "partial"
 DATA_STATUS_INSUFFICIENT = "insufficient_data"
@@ -22,6 +27,7 @@ VALID_DATA_STATUSES = {
 }
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
+US_EASTERN_FALLBACK_TZ = timezone(timedelta(hours=-5))
 
 
 def now_utc_iso() -> str:
@@ -34,6 +40,16 @@ def now_taipei_iso() -> str:
 
 def today_taipei_str() -> str:
     return datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+
+
+def today_us_eastern_str() -> str:
+    """Return current date in America/New_York (used by MLB, NBA, and NHL schedules)."""
+    if ZoneInfo is not None:
+        try:
+            return datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+        except Exception:
+            pass
+    return datetime.now(US_EASTERN_FALLBACK_TZ).strftime("%Y-%m-%d")
 
 
 def format_stars(stars: int) -> str:

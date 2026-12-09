@@ -81,28 +81,31 @@ jobs:
           PY
           rm -f eval_output.json
 
-      - name: Commit updated data/*.json safely
+      - name: Render static HTML and README summary
+        run: python render_report.py
+
+      - name: Commit updated data/*.json and rendered summary safely
         env:
           SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Only stage existing independent JSON record files under data/
+          # Only stage allowed data JSON files and rendered summary files
           files=()
-          for f in data/539.json data/mlb.json data/nba.json data/nhl.json; do
+          for f in data/539.json data/mlb.json data/nba.json data/nhl.json docs/index.html docs/.nojekyll README.md; do
             if [ -f "$f" ]; then
               files+=("$f")
             fi
           done
           if [ ${#files[@]} -eq 0 ]; then
-            echo "No data/*.json files found to commit."
+            echo "No output files found to commit."
             exit 0
           fi
 
           git add -- "${files[@]}"
           if git diff --cached --quiet; then
-            echo "No changes in data/*.json; skipping commit."
+            echo "No changes to commit; skipping."
             exit 0
           fi
 

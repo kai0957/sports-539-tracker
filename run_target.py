@@ -16,7 +16,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from targets.common import load_json_file, now_taipei_iso, now_utc_iso, today_taipei_str
+from targets.common import (
+    load_json_file,
+    now_taipei_iso,
+    now_utc_iso,
+    today_taipei_str,
+    today_us_eastern_str,
+)
 from targets.lottery_539 import Lottery539Evaluator
 from targets.mlb import MLBEvaluator
 from targets.nba import NBAEvaluator
@@ -43,6 +49,13 @@ def resolve_targets(target_arg: str) -> list[str]:
     )
 
 
+def default_date_for_target(target_name: str) -> str:
+    """Use Asia/Taipei date for Taiwan 539 and America/New_York date for MLB/NBA/NHL."""
+    if target_name == "539":
+        return today_taipei_str()
+    return today_us_eastern_str()
+
+
 def run_targets(
     *,
     target: str,
@@ -54,7 +67,7 @@ def run_targets(
 ) -> dict[str, Any]:
     """Execute ONLY the selected target(s) and persist each to its independent data/<target>.json."""
     selected = resolve_targets(target)
-    run_date = target_date or today_taipei_str()
+    report_date = target_date or today_taipei_str()
 
     loaded_input: dict[str, Any] | None = None
     if input_path is not None:
@@ -69,6 +82,7 @@ def run_targets(
         evaluator_cls = EVALUATOR_REGISTRY[name]
         data_file = data_dir / f"{name}.json"
         evaluator = evaluator_cls(data_path=data_file)
+        effective_date = target_date or default_date_for_target(name)
 
         # Support either flat target payload or multi-target dict keyed by target name
         target_input: dict[str, Any] | None = None
@@ -79,7 +93,7 @@ def run_targets(
                 target_input = loaded_input
 
         result = evaluator.run(
-            target_date=run_date,
+            target_date=effective_date,
             offline=offline,
             input_payload=target_input,
             save=save,
@@ -93,7 +107,7 @@ def run_targets(
         "requested_target": target.strip().lower(),
         "executed_targets": selected,
         "skipped_targets": [t for t in VALID_TARGETS if t not in selected],
-        "target_date": run_date,
+        "target_date": report_date,
         "executed_at_utc": now_utc_iso(),
         "executed_at_taipei": now_taipei_iso(),
         "saved_files": saved_files,
