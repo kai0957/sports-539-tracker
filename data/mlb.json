@@ -3,9 +3,9 @@
   "target": "mlb",
   "league": "MLB",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-09T04:13:38+00:00",
-  "updated_at_taipei": "2026-12-09T12:13:38+08:00",
-  "target_date": "2026-12-08",
+  "updated_at_utc": "2026-12-09T12:22:27+00:00",
+  "updated_at_taipei": "2026-12-09T20:22:27+08:00",
+  "target_date": "2026-12-09",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
     "heavy_ml_in_cron": false,
@@ -29,7 +29,7 @@
   },
   "fetch_status": {
     "mode": "live_fetch",
-    "target_date": "2026-12-08",
+    "target_date": "2026-12-09",
     "error": "當日 MLB 無排定賽事（可能為休賽季或無賽程）",
     "source": "https://statsapi.mlb.com/api/v1/schedule",
     "games_found": 0
@@ -37,7 +37,7 @@
   "data_status": "insufficient_data",
   "confidence_stars": 1,
   "stars_label": "★☆☆☆☆",
-  "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-08 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：當日 MLB 無排定賽事（可能為休賽季或無賽程）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds",
+  "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-09 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：當日 MLB 無排定賽事（可能為休賽季或無賽程）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds",
   "missing_fields": [
     "schedule_games",
     "starting_pitchers",

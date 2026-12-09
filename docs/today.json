@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-09T13:45:10+08:00",
+  "generated_at_taipei": "2026-12-09T20:22:29+08:00",
   "targets": {
     "539": {
       "target_date": "2026-12-09",
-      "updated_at_taipei": "2026-12-09T12:13:36+08:00",
+      "updated_at_taipei": "2026-12-09T20:22:26+08:00",
       "data_status": "ok",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
@@ -119,13 +119,13 @@
       ]
     },
     "mlb": {
-      "target_date": "2026-12-08",
-      "updated_at_taipei": "2026-12-09T12:13:38+08:00",
+      "target_date": "2026-12-09",
+      "updated_at_taipei": "2026-12-09T20:22:27+08:00",
       "primary_kpi": "winner_accuracy",
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-08 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：當日 MLB 無排定賽事（可能為休賽季或無賽程）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-09 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：當日 MLB 無排定賽事（可能為休賽季或無賽程）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds",
       "missing_fields": [
         "schedule_games",
         "starting_pitchers",
@@ -138,347 +138,112 @@
       "predictions": []
     },
     "nba": {
-      "target_date": "2026-12-08",
-      "updated_at_taipei": "2026-12-09T12:13:41+08:00",
+      "target_date": "2026-12-09",
+      "updated_at_taipei": "2026-12-09T20:22:27+08:00",
       "primary_kpi": "winner_accuracy",
-      "data_status": "partial",
+      "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 2 場（完整 0 場、部分缺漏 2 場、資料不足 0 場）",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-09 無可評估之 NBA 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：當日 NBA 無排定賽事；缺少關鍵欄位：schedule_games, off_def_pace_ratings, rest_and_b2b, injury_status；其他缺漏欄位：home_away_records, market_odds",
       "missing_fields": [
+        "schedule_games",
+        "off_def_pace_ratings",
+        "rest_and_b2b",
+        "injury_status",
+        "home_away_records",
         "market_odds"
       ],
-      "recommendation": "建議跳過或極度保守參考",
-      "predictions": [
-        {
-          "game_id": "nba-401937079",
-          "game_date": "2026-12-08",
-          "away_team": "波士頓塞爾提克",
-          "home_team": "亞特蘭大老鷹",
-          "away_team_en": "Boston Celtics",
-          "home_team_en": "Atlanta Hawks",
-          "predicted_winner": "away",
-          "predicted_team": "波士頓塞爾提克",
-          "predicted_win_probability": 0.6086,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_points_ref": 105.1,
-            "away_points_ref": 110.0,
-            "projected_pace_ref": 101.4,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -6.2（平均節奏 101.4）；體能/背靠背修正 +0.08（主休 3 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -8.0 分",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nba-401937080",
-          "game_date": "2026-12-08",
-          "away_team": "聖安東尼奧馬刺",
-          "home_team": "曼斐斯灰熊",
-          "away_team_en": "San Antonio Spurs",
-          "home_team_en": "Memphis Grizzlies",
-          "predicted_winner": "away",
-          "predicted_team": "聖安東尼奧馬刺",
-          "predicted_win_probability": 0.5036,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_points_ref": 108.3,
-            "away_points_ref": 107.4,
-            "projected_pace_ref": 100.6,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -3.0（平均節奏 100.6）；體能/背靠背修正 -0.08（主休 2 天 B2B=False vs 客休 3 天 B2B=False）；傷兵影響淨差 -0.9 分",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        }
-      ]
+      "recommendation": "建議跳過",
+      "predictions": []
     },
     "nhl": {
-      "target_date": "2026-12-08",
-      "updated_at_taipei": "2026-12-09T12:13:59+08:00",
+      "target_date": "2026-12-09",
+      "updated_at_taipei": "2026-12-09T20:22:29+08:00",
       "primary_kpi": "winner_accuracy",
-      "data_status": "partial",
+      "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 2 顆星）；缺漏欄位：starting_goalies, market_odds；共 10 場（完整 0 場、部分缺漏 8 場、資料不足 2 場）",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；當日 3 場賽事均缺少關鍵特徵欄位；缺少關鍵欄位：starting_goalies",
       "missing_fields": [
-        "starting_goalies",
-        "market_odds"
+        "starting_goalies"
       ],
-      "recommendation": "建議跳過或極度保守參考",
+      "recommendation": "建議跳過",
       "predictions": [
         {
-          "game_id": "nhl-2026020486",
-          "game_date": "2026-12-08",
-          "away_team": "維加斯黃金騎士",
-          "home_team": "蒙特婁加拿大人",
-          "away_team_en": "Golden Knights",
-          "home_team_en": "Canadiens",
-          "predicted_winner": "away",
-          "predicted_team": "維加斯黃金騎士",
-          "predicted_win_probability": 0.5542,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 2.9,
-            "away_goals_ref": 3.09,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.11（主 SV% 0.910 vs 客 0.905）；場均淨勝球差 -0.87；近 10 場走勢差 -0.500",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nhl-2026020487",
-          "game_date": "2026-12-08",
-          "away_team": "安納罕鴨",
-          "home_team": "渥太華參議員",
-          "away_team_en": "Ducks",
-          "home_team_en": "Senators",
-          "predicted_winner": "home",
-          "predicted_team": "渥太華參議員",
-          "predicted_win_probability": 0.8409,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.88,
-            "away_goals_ref": 2.87,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +2.56（主 SV% 0.932 vs 客 0.847）；場均淨勝球差 +0.67；近 10 場走勢差 +0.350",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "謹慎參考"
-        },
-        {
-          "game_id": "nhl-2026020488",
-          "game_date": "2026-12-08",
-          "away_team": "波士頓棕熊",
-          "home_team": "佛羅里達美洲豹",
-          "away_team_en": "Bruins",
-          "home_team_en": "Panthers",
-          "predicted_winner": "home",
-          "predicted_team": "佛羅里達美洲豹",
-          "predicted_win_probability": 0.5791,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.27,
-            "away_goals_ref": 3.0,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.22（主 SV% 0.899 vs 客 0.894）；場均淨勝球差 -0.10；近 10 場走勢差 +0.250",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nhl-2026020490",
-          "game_date": "2026-12-08",
-          "away_team": "紐約遊騎兵",
-          "home_team": "卡羅來納颶風",
-          "away_team_en": "Rangers",
-          "home_team_en": "Hurricanes",
-          "predicted_winner": "home",
-          "predicted_team": "卡羅來納颶風",
-          "predicted_win_probability": 0.7875,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.7,
-            "away_goals_ref": 2.14,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.52（主 SV% 0.913 vs 客 0.901）；場均淨勝球差 +2.29；近 10 場走勢差 +0.500；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "謹慎參考"
-        },
-        {
-          "game_id": "nhl-2026020492",
-          "game_date": "2026-12-08",
-          "away_team": "費城飛人",
-          "home_team": "溫尼伯噴射機",
-          "away_team_en": "Flyers",
-          "home_team_en": "Jets",
-          "predicted_winner": "home",
-          "predicted_team": "溫尼伯噴射機",
-          "predicted_win_probability": 0.6828,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.41,
-            "away_goals_ref": 2.71,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.85（主 SV% 0.914 vs 客 0.885）；場均淨勝球差 +0.67；近 10 場走勢差 +0.100",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "謹慎參考"
-        },
-        {
-          "game_id": "nhl-2026020489",
-          "game_date": "2026-12-08",
-          "away_team": "芝加哥黑鷹",
-          "home_team": "匹茲堡企鵝",
-          "away_team_en": "Blackhawks",
-          "home_team_en": "Penguins",
-          "predicted_winner": "home",
-          "predicted_team": "匹茲堡企鵝",
-          "predicted_win_probability": 0.5779,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.64,
-            "away_goals_ref": 2.97,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.05（主 SV% 0.889 vs 客 0.889）；場均淨勝球差 +0.80；近 10 場走勢差 -0.100",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nhl-2026020491",
-          "game_date": "2026-12-08",
-          "away_team": "科羅拉多雪崩",
-          "home_team": "聖路易藍調",
-          "away_team_en": "Avalanche",
-          "home_team_en": "Blues",
+          "game_id": "nhl-2026020496",
+          "game_date": "2026-12-09",
+          "away_team": "底特律紅翼",
+          "home_team": "紐澤西魔鬼",
+          "away_team_en": "Red Wings",
+          "home_team_en": "Devils",
           "predicted_winner": null,
           "predicted_team": null,
-          "predicted_win_probability": 0.5079,
-          "model_edge": null,
+          "predicted_win_probability": 0.7014,
+          "model_edge": 0.0371,
           "expected_score_ref": {
-            "home_goals_ref": 3.11,
-            "away_goals_ref": 3.31,
+            "home_goals_ref": 3.76,
+            "away_goals_ref": 2.47,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "insufficient_data",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -0.94；近 10 場走勢差 -0.050；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
+          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.71；近 10 場走勢差 +0.500；相對去水市場機率具正向邊際 +3.7%",
           "missing_fields": [
-            "starting_goalies",
-            "market_odds"
+            "starting_goalies"
           ],
           "recommendation": "建議跳過"
         },
         {
-          "game_id": "nhl-2026020493",
-          "game_date": "2026-12-08",
-          "away_team": "納許維爾掠奪者",
-          "home_team": "卡加利火焰",
-          "away_team_en": "Predators",
-          "home_team_en": "Flames",
-          "predicted_winner": "away",
-          "predicted_team": "納許維爾掠奪者",
-          "predicted_win_probability": 0.5843,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 2.85,
-            "away_goals_ref": 3.33,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 -0.40（主 SV% 0.899 vs 客 0.910）；場均淨勝球差 -1.23；近 10 場走勢差 -0.150",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nhl-2026020494",
-          "game_date": "2026-12-08",
-          "away_team": "艾德蒙頓油人",
-          "home_team": "明尼蘇達荒野",
-          "away_team_en": "Oilers",
-          "home_team_en": "Wild",
-          "predicted_winner": "home",
-          "predicted_team": "明尼蘇達荒野",
-          "predicted_win_probability": 0.5823,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.26,
-            "away_goals_ref": 2.9,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.28（主 SV% 0.911 vs 客 0.902）；場均淨勝球差 +0.12；近 10 場走勢差 +0.050",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nhl-2026020495",
-          "game_date": "2026-12-08",
-          "away_team": "西雅圖海怪",
-          "home_team": "聖荷西鯊魚",
-          "away_team_en": "Kraken",
-          "home_team_en": "Sharks",
+          "game_id": "nhl-2026020497",
+          "game_date": "2026-12-09",
+          "away_team": "多倫多楓葉",
+          "home_team": "達拉斯星辰",
+          "away_team_en": "Maple Leafs",
+          "home_team_en": "Stars",
           "predicted_winner": null,
           "predicted_team": null,
-          "predicted_win_probability": 0.5404,
-          "model_edge": null,
+          "predicted_win_probability": 0.6283,
+          "model_edge": 0.0015,
           "expected_score_ref": {
-            "home_goals_ref": 3.34,
-            "away_goals_ref": 3.51,
+            "home_goals_ref": 3.41,
+            "away_goals_ref": 2.55,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "insufficient_data",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 -1.00；近 10 場走勢差 -0.200",
+          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.74；近 10 場走勢差 +0.250",
           "missing_fields": [
-            "starting_goalies",
-            "market_odds"
+            "starting_goalies"
+          ],
+          "recommendation": "建議跳過"
+        },
+        {
+          "game_id": "nhl-2026020498",
+          "game_date": "2026-12-09",
+          "away_team": "聖荷西鯊魚",
+          "home_team": "洛杉磯國王",
+          "away_team_en": "Sharks",
+          "home_team_en": "Kings",
+          "predicted_winner": null,
+          "predicted_team": null,
+          "predicted_win_probability": 0.6438,
+          "model_edge": -0.0119,
+          "expected_score_ref": {
+            "home_goals_ref": 3.63,
+            "away_goals_ref": 2.88,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "insufficient_data",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +0.93；近 10 場走勢差 +0.250；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
+          "missing_fields": [
+            "starting_goalies"
           ],
           "recommendation": "建議跳過"
         }
