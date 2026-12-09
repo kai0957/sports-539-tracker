@@ -29,6 +29,7 @@ from targets.nba import NBAEvaluator  # noqa: E402
 from targets.nhl import NHLEvaluator  # noqa: E402
 from targets.odds_feed import attach_odds_to_games, fetch_consensus_moneylines  # noqa: E402
 from targets.odds_utils import compute_no_vig_probs  # noqa: E402
+from targets.team_names_zh import translate_team_name  # noqa: E402
 
 
 REQUIRED_CONFIDENCE_KEYS = {
@@ -337,6 +338,16 @@ class TestSportsBaselineEvaluators(unittest.TestCase):
             self.assertEqual(out["evaluation_summary"]["primary_kpi"], "winner_accuracy")
             self.assertEqual(out["evaluation_summary"]["total_evaluated"], 1)
             self.assertEqual(out["evaluation_summary"]["winner_accuracy"], 1.0)
+
+            # Chinese team names & daily/cumulative right/wrong tallies
+            self.assertEqual(translate_team_name("mlb", "Los Angeles Dodgers"), "洛杉磯道奇")
+            self.assertEqual(translate_team_name("nba", "Boston Celtics"), "波士頓塞爾提克")
+            self.assertEqual(translate_team_name("nhl", "Golden Knights"), "維加斯黃金騎士")
+            hist_payload = render_report.build_history_payload({"539": None, "mlb": out, "nba": None, "nhl": None})
+            mlb_tallies = hist_payload["targets"]["mlb"]["tallies"]
+            self.assertIn("當日對錯（2026-07-10）：對 1 場／錯 0 場", mlb_tallies["daily_text"])
+            self.assertIn("累計對錯：對 1 場／錯 0 場", mlb_tallies["cumulative_text"])
+            self.assertEqual(hist_payload["targets"]["mlb"]["settled_games"][0]["home_team"], "洛杉磯道奇")
 
     def test_nba_b2b_injury_and_downgrade(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

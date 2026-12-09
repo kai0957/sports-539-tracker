@@ -40,7 +40,7 @@ python -m unittest discover -s tests -v
 - `https://raw.githubusercontent.com/kai0957/sports-539-tracker/main/data/nhl.json`
 
 <!-- DAILY_SUMMARY_START -->
-## 最新評估與對獎總覽（自動更新：2026-12-09T13:14:36+08:00）
+## 最新評估與對獎總覽（自動更新：2026-12-09T13:45:10+08:00）
 
 - **當天預測資料**：[today.html](https://kai0957.github.io/sports-539-tracker/today.html) ｜ [today.json](https://kai0957.github.io/sports-539-tracker/today.json)
 - **歷史對獎紀錄檔**：[history.html](https://kai0957.github.io/sports-539-tracker/history.html) ｜ [history.json](https://kai0957.github.io/sports-539-tracker/history.json)
@@ -84,6 +84,9 @@ python -m unittest discover -s tests -v
 #### 近期已結算賽果逐場對獎表
 - 目前尚無已終場結算之追蹤賽事。
 
+- **當日對錯：尚無已結算場次**
+- **累計對錯：對 0 場／錯 0 場（尚無已結算場次）**
+
 ### NBA（美東賽程日：2026-12-08｜更新：2026-12-09T12:13:41+08:00）
 - 狀態：`partial`｜星度：1/5（★☆☆☆☆）
 - 歷史勝負準確率（主 KPI）：**100.0%**（1/1，Brier=0.1532）
@@ -91,13 +94,16 @@ python -m unittest discover -s tests -v
 #### 當日賽事預測
 | 對戰（客 @ 主） | 預測勝方 | 勝率 | 市場邊際 | 參考比分（非主 KPI） | 狀態 | 星度 | 缺漏 |
 |----------------|----------|------|----------|----------------------|------|------|------|
-| Boston Celtics @ Atlanta Hawks | Boston Celtics | 60.9% | - | 主 105.1 : 客 110.0 | `partial` | 2 (★★☆☆☆) | market_odds |
-| San Antonio Spurs @ Memphis Grizzlies | San Antonio Spurs | 50.4% | - | 主 108.3 : 客 107.4 | `partial` | 1 (★☆☆☆☆) | market_odds |
+| 波士頓塞爾提克 @ 亞特蘭大老鷹 | 波士頓塞爾提克 | 60.9% | - | 主 105.1 : 客 110.0 | `partial` | 2 (★★☆☆☆) | market_odds |
+| 聖安東尼奧馬刺 @ 曼斐斯灰熊 | 聖安東尼奧馬刺 | 50.4% | - | 主 108.3 : 客 107.4 | `partial` | 1 (★☆☆☆☆) | market_odds |
 
 #### 近期已結算賽果逐場對獎表
 | 賽程日 | 對戰（客 @ 主） | 當時預測 | 實際勝方 | 終場比分 | 原評星度 | 對獎結果 |
 |--------|----------------|----------|----------|----------|----------|----------|
-| `2026-12-08` | Boston Celtics @ Atlanta Hawks | Boston Celtics | **Boston Celtics** | 客 111 : 主 97 | 2 (★★☆☆☆) | ✅ 命中 |
+| `2026-12-08` | 波士頓塞爾提克 @ 亞特蘭大老鷹 | 波士頓塞爾提克 | **波士頓塞爾提克** | 客 111 : 主 97 | 2 (★★☆☆☆) | ✅ 命中 |
+
+- **當日對錯（2026-12-08）：對 1 場／錯 0 場（勝率 100.0%）**
+- **累計對錯：對 1 場／錯 0 場（勝率 100.0%）**
 
 ### NHL（美東賽程日：2026-12-08｜更新：2026-12-09T12:13:59+08:00）
 - 狀態：`partial`｜星度：1/5（★☆☆☆☆）
@@ -106,27 +112,30 @@ python -m unittest discover -s tests -v
 #### 當日賽事預測
 | 對戰（客 @ 主） | 預測勝方 | 勝率 | 市場邊際 | 參考比分（非主 KPI） | 狀態 | 星度 | 缺漏 |
 |----------------|----------|------|----------|----------------------|------|------|------|
-| Golden Knights @ Canadiens | Golden Knights | 55.4% | - | 主 2.9 : 客 3.09 | `partial` | 1 (★☆☆☆☆) | market_odds |
-| Ducks @ Senators | Senators | 84.1% | - | 主 3.88 : 客 2.87 | `partial` | 3 (★★★☆☆) | market_odds |
-| Bruins @ Panthers | Panthers | 57.9% | - | 主 3.27 : 客 3.0 | `partial` | 2 (★★☆☆☆) | market_odds |
-| Rangers @ Hurricanes | Hurricanes | 78.8% | - | 主 3.7 : 客 2.14 | `partial` | 3 (★★★☆☆) | market_odds |
-| Flyers @ Jets | Jets | 68.3% | - | 主 3.41 : 客 2.71 | `partial` | 3 (★★★☆☆) | market_odds |
-| Blackhawks @ Penguins | Penguins | 57.8% | - | 主 3.64 : 客 2.97 | `partial` | 2 (★★☆☆☆) | market_odds |
-| Avalanche @ Blues | 建議跳過 | 50.8% | - | 主 3.11 : 客 3.31 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies, market_odds |
-| Predators @ Flames | Predators | 58.4% | - | 主 2.85 : 客 3.33 | `partial` | 2 (★★☆☆☆) | market_odds |
-| Oilers @ Wild | Wild | 58.2% | - | 主 3.26 : 客 2.9 | `partial` | 2 (★★☆☆☆) | market_odds |
-| Kraken @ Sharks | 建議跳過 | 54.0% | - | 主 3.34 : 客 3.51 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies, market_odds |
+| 維加斯黃金騎士 @ 蒙特婁加拿大人 | 維加斯黃金騎士 | 55.4% | - | 主 2.9 : 客 3.09 | `partial` | 1 (★☆☆☆☆) | market_odds |
+| 安納罕鴨 @ 渥太華參議員 | 渥太華參議員 | 84.1% | - | 主 3.88 : 客 2.87 | `partial` | 3 (★★★☆☆) | market_odds |
+| 波士頓棕熊 @ 佛羅里達美洲豹 | 佛羅里達美洲豹 | 57.9% | - | 主 3.27 : 客 3.0 | `partial` | 2 (★★☆☆☆) | market_odds |
+| 紐約遊騎兵 @ 卡羅來納颶風 | 卡羅來納颶風 | 78.8% | - | 主 3.7 : 客 2.14 | `partial` | 3 (★★★☆☆) | market_odds |
+| 費城飛人 @ 溫尼伯噴射機 | 溫尼伯噴射機 | 68.3% | - | 主 3.41 : 客 2.71 | `partial` | 3 (★★★☆☆) | market_odds |
+| 芝加哥黑鷹 @ 匹茲堡企鵝 | 匹茲堡企鵝 | 57.8% | - | 主 3.64 : 客 2.97 | `partial` | 2 (★★☆☆☆) | market_odds |
+| 科羅拉多雪崩 @ 聖路易藍調 | 建議跳過 | 50.8% | - | 主 3.11 : 客 3.31 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies, market_odds |
+| 納許維爾掠奪者 @ 卡加利火焰 | 納許維爾掠奪者 | 58.4% | - | 主 2.85 : 客 3.33 | `partial` | 2 (★★☆☆☆) | market_odds |
+| 艾德蒙頓油人 @ 明尼蘇達荒野 | 明尼蘇達荒野 | 58.2% | - | 主 3.26 : 客 2.9 | `partial` | 2 (★★☆☆☆) | market_odds |
+| 西雅圖海怪 @ 聖荷西鯊魚 | 建議跳過 | 54.0% | - | 主 3.34 : 客 3.51 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies, market_odds |
 
 #### 近期已結算賽果逐場對獎表
 | 賽程日 | 對戰（客 @ 主） | 當時預測 | 實際勝方 | 終場比分 | 原評星度 | 對獎結果 |
 |--------|----------------|----------|----------|----------|----------|----------|
-| `2026-12-08` | Oilers @ Wild | Wild | **Oilers** | 客 5 : 主 1 | 2 (★★☆☆☆) | ❌ 未中 |
-| `2026-12-08` | Predators @ Flames | Predators | **Flames** | 客 5 : 主 6 | 2 (★★☆☆☆) | ❌ 未中 |
-| `2026-12-08` | Flyers @ Jets | Jets | **Jets** | 客 3 : 主 4 | 3 (★★★☆☆) | ✅ 命中 |
-| `2026-12-08` | Avalanche @ Blues | 跳過 | **Blues** | 客 2 : 主 5 | 1 (★☆☆☆☆) | ⏭️ 跳過（1星未推） |
-| `2026-12-08` | Rangers @ Hurricanes | Hurricanes | **Hurricanes** | 客 0 : 主 6 | 3 (★★★☆☆) | ✅ 命中 |
-| `2026-12-08` | Blackhawks @ Penguins | Penguins | **Penguins** | 客 3 : 主 5 | 2 (★★☆☆☆) | ✅ 命中 |
-| `2026-12-08` | Bruins @ Panthers | Panthers | **Panthers** | 客 3 : 主 7 | 2 (★★☆☆☆) | ✅ 命中 |
-| `2026-12-08` | Ducks @ Senators | Senators | **Senators** | 客 1 : 主 6 | 3 (★★★☆☆) | ✅ 命中 |
-| `2026-12-08` | Golden Knights @ Canadiens | Golden Knights | **Golden Knights** | 客 5 : 主 3 | 1 (★☆☆☆☆) | ✅ 命中 |
+| `2026-12-08` | 艾德蒙頓油人 @ 明尼蘇達荒野 | 明尼蘇達荒野 | **艾德蒙頓油人** | 客 5 : 主 1 | 2 (★★☆☆☆) | ❌ 未中 |
+| `2026-12-08` | 納許維爾掠奪者 @ 卡加利火焰 | 納許維爾掠奪者 | **卡加利火焰** | 客 5 : 主 6 | 2 (★★☆☆☆) | ❌ 未中 |
+| `2026-12-08` | 費城飛人 @ 溫尼伯噴射機 | 溫尼伯噴射機 | **溫尼伯噴射機** | 客 3 : 主 4 | 3 (★★★☆☆) | ✅ 命中 |
+| `2026-12-08` | 科羅拉多雪崩 @ 聖路易藍調 | 跳過 | **聖路易藍調** | 客 2 : 主 5 | 1 (★☆☆☆☆) | ⏭️ 跳過（1星未推） |
+| `2026-12-08` | 紐約遊騎兵 @ 卡羅來納颶風 | 卡羅來納颶風 | **卡羅來納颶風** | 客 0 : 主 6 | 3 (★★★☆☆) | ✅ 命中 |
+| `2026-12-08` | 芝加哥黑鷹 @ 匹茲堡企鵝 | 匹茲堡企鵝 | **匹茲堡企鵝** | 客 3 : 主 5 | 2 (★★☆☆☆) | ✅ 命中 |
+| `2026-12-08` | 波士頓棕熊 @ 佛羅里達美洲豹 | 佛羅里達美洲豹 | **佛羅里達美洲豹** | 客 3 : 主 7 | 2 (★★☆☆☆) | ✅ 命中 |
+| `2026-12-08` | 安納罕鴨 @ 渥太華參議員 | 渥太華參議員 | **渥太華參議員** | 客 1 : 主 6 | 3 (★★★☆☆) | ✅ 命中 |
+| `2026-12-08` | 維加斯黃金騎士 @ 蒙特婁加拿大人 | 維加斯黃金騎士 | **維加斯黃金騎士** | 客 5 : 主 3 | 1 (★☆☆☆☆) | ✅ 命中 |
+
+- **當日對錯（2026-12-08）：對 6 場／錯 2 場（跳過 1 場，勝率 75.0%）**
+- **累計對錯：對 6 場／錯 2 場（跳過 1 場，勝率 75.0%）**
 <!-- DAILY_SUMMARY_END -->

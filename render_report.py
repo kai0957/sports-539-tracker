@@ -2,8 +2,8 @@
 """Render two focused public files (today predictions + reconciliation history) plus overview page.
 
 Outputs generated under `docs/` (for GitHub Pages & Gemini / Google Docs sync):
-- `docs/today.json` & `docs/today.html`: Compact today-only predictions (no bulky historical draw arrays).
-- `docs/history.json` & `docs/history.html`: Actual draw & settled game reconciliation log + cumulative stats.
+- `docs/today.json` & `docs/today.html`: Compact today-only predictions with Taiwan Sports Lottery Chinese team names.
+- `docs/history.json` & `docs/history.html`: Actual draw & settled game reconciliation log + daily/cumulative right/wrong tallies.
 - `docs/index.html`: Combined dashboard linking to both files.
 - `docs/robots.txt`, `docs/sitemap.xml`, `docs/.nojekyll`
 - Updates the auto-summary block in `README.md`.
@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from targets.common import load_json_file, now_taipei_iso, today_taipei_str
+from targets.team_names_zh import translate_team_name
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -69,16 +70,71 @@ def _fmt_outcome_badge(rec: dict[str, Any]) -> str:
     return "⏭️ 跳過（1星未推）"
 
 
-def _settled_sport_records(ds: dict[str, Any], limit: int = 30) -> list[dict[str, Any]]:
+def _zh(league: str, team_name: str | None) -> str | None:
+    return translate_team_name(league, team_name)
+
+
+def _all_settled_sport_records(ds: dict[str, Any]) -> list[dict[str, Any]]:
     history = ds.get("history") or []
-    settled = [
+    return [
         h for h in history if isinstance(h, dict) and h.get("actual_winner") in ("home", "away")
     ]
+
+
+def _settled_sport_records(ds: dict[str, Any], limit: int = 30) -> list[dict[str, Any]]:
+    settled = _all_settled_sport_records(ds)
     return list(reversed(settled[-limit:]))
 
 
+def compute_sport_tallies(ds: dict[str, Any]) -> dict[str, Any]:
+    """Compute latest settled day right/wrong tally and cumulative right/wrong tally."""
+    settled = _all_settled_sport_records(ds)
+
+    def _tally(items: list[dict[str, Any]]) -> dict[str, Any]:
+        correct = sum(1 for r in items if r.get("is_correct") is True)
+        wrong = sum(1 for r in items if r.get("is_correct") is False)
+        skipped = sum(1 for r in items if r.get("is_correct") is None)
+        evaluated = correct + wrong
+        acc = round(correct / evaluated, 4) if evaluated > 0 else None
+        return {
+            "correct": correct,
+            "wrong": wrong,
+            "skipped": skipped,
+            "evaluated": evaluated,
+            "accuracy": acc,
+        }
+
+    cum = _tally(settled)
+    if settled:
+        latest_date = max(str(r.get("game_date") or "") for r in settled)
+        day_items = [r for r in settled if str(r.get("game_date") or "") == latest_date]
+        daily = {"date": latest_date, **_tally(day_items)}
+        daily_text = (
+            f"當日對錯（{latest_date}）：對 {daily['correct']} 場／錯 {daily['wrong']} 場"
+            + (f"（跳過 {daily['skipped']} 場，勝率 {_fmt_pct(daily['accuracy'])}）" if daily["skipped"] else f"（勝率 {_fmt_pct(daily['accuracy'])}）")
+        )
+    else:
+        daily = {"date": None, "correct": 0, "wrong": 0, "skipped": 0, "evaluated": 0, "accuracy": None}
+        daily_text = "當日對錯：尚無已結算場次"
+
+    if cum["evaluated"] > 0 or cum["skipped"] > 0:
+        cumulative_text = (
+            f"累計對錯：對 {cum['correct']} 場／錯 {cum['wrong']} 場"
+            + (f"（跳過 {cum['skipped']} 場，勝率 {_fmt_pct(cum['accuracy'])}）" if cum["skipped"] else f"（勝率 {_fmt_pct(cum['accuracy'])}）")
+        )
+    else:
+        cumulative_text = "累計對錯：對 0 場／錯 0 場（尚無已結算場次）"
+
+    return {
+        "daily": daily,
+        "cumulative": cum,
+        "daily_text": daily_text,
+        "cumulative_text": cumulative_text,
+    }
+
+
 def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str, Any]:
-    """Build compact today-only prediction JSON (small enough for any LLM / Docs sync)."""
+    """Build compact today-only prediction JSON with Traditional Chinese team names."""
     updated_at = now_taipei_iso()
     targets_out: dict[str, Any] = {}
 
@@ -114,14 +170,19 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
             continue
         compact_preds = []
         for p in ds.get("predictions") or []:
+            away_en = p.get("away_team")
+            home_en = p.get("home_team")
+            pred_en = p.get("predicted_team")
             compact_preds.append(
                 {
                     "game_id": p.get("game_id"),
                     "game_date": p.get("game_date"),
-                    "away_team": p.get("away_team"),
-                    "home_team": p.get("home_team"),
+                    "away_team": _zh(name, away_en),
+                    "home_team": _zh(name, home_en),
+                    "away_team_en": away_en,
+                    "home_team_en": home_en,
                     "predicted_winner": p.get("predicted_winner"),
-                    "predicted_team": p.get("predicted_team"),
+                    "predicted_team": _zh(name, pred_en),
                     "predicted_win_probability": p.get("predicted_win_probability"),
                     "model_edge": (p.get("market_reference") or {}).get("model_edge"),
                     "expected_score_ref": p.get("expected_score_ref"),
@@ -147,7 +208,7 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
         }
 
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "file_role": "today_predictions",
         "generated_at_taipei": updated_at,
         "targets": targets_out,
@@ -155,7 +216,7 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
 
 
 def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str, Any]:
-    """Build compact reconciliation history JSON (actual 539 prize checks + settled sports games)."""
+    """Build compact reconciliation history JSON with Chinese team names and daily/cumulative tallies."""
     updated_at = now_taipei_iso()
     targets_out: dict[str, Any] = {}
 
@@ -185,18 +246,22 @@ def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[st
         ds = datasets.get(name)
         if not ds:
             continue
+        tallies = compute_sport_tallies(ds)
         settled_games = []
         for rec in _settled_sport_records(ds, limit=30):
             act_w = rec.get("actual_winner")
+            away_en = rec.get("away_team")
+            home_en = rec.get("home_team")
+            pred_en = rec.get("predicted_team")
+            act_en = rec.get("actual_winner_team") or (home_en if act_w == "home" else away_en)
             settled_games.append(
                 {
                     "game_id": rec.get("game_id"),
                     "game_date": rec.get("game_date"),
-                    "away_team": rec.get("away_team"),
-                    "home_team": rec.get("home_team"),
-                    "predicted_team": rec.get("predicted_team"),
-                    "actual_winner_team": rec.get("actual_winner_team")
-                    or (rec.get("home_team") if act_w == "home" else rec.get("away_team")),
+                    "away_team": _zh(name, away_en),
+                    "home_team": _zh(name, home_en),
+                    "predicted_team": _zh(name, pred_en),
+                    "actual_winner_team": _zh(name, act_en),
                     "actual_away_score": rec.get("actual_away_score"),
                     "actual_home_score": rec.get("actual_home_score"),
                     "confidence_stars": rec.get("confidence_stars"),
@@ -208,11 +273,12 @@ def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[st
         targets_out[name] = {
             "updated_at_taipei": ds.get("updated_at_taipei"),
             "evaluation_summary": ds.get("evaluation_summary") or {},
+            "tallies": tallies,
             "settled_games": settled_games,
         }
 
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "file_role": "reconciliation_history",
         "generated_at_taipei": updated_at,
         "targets": targets_out,
@@ -239,6 +305,7 @@ def _html_shell(title: str, subtitle: str, body_html: str) -> str:
     th {{ background: #f3f4f6; }}
     code {{ background: #f3f4f6; padding: 2px 5px; border-radius: 4px; }}
     .meta {{ color: #4b5563; font-size: 14px; }}
+    .tally {{ margin-top: 10px; padding: 10px 12px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 4px; font-weight: 600; }}
   </style>
 </head>
 <body>
@@ -319,8 +386,10 @@ def _render_today_sections_html(datasets: dict[str, dict[str, Any] | None]) -> s
             continue
         rows = []
         for p in ds.get("predictions", []):
-            matchup = f"{p.get('away_team')} @ {p.get('home_team')}"
-            winner = p.get("predicted_team") or "建議跳過"
+            away_zh = _zh(name, p.get("away_team"))
+            home_zh = _zh(name, p.get("home_team"))
+            matchup = f"{away_zh} @ {home_zh}"
+            winner = _zh(name, p.get("predicted_team")) or "建議跳過"
             prob = _fmt_pct(p.get("predicted_win_probability"))
             edge = _fmt_signed_pct((p.get("market_reference") or {}).get("model_edge"))
             sr = p.get("expected_score_ref") or {}
@@ -434,6 +503,7 @@ def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) ->
         if not ds:
             continue
         ev = ds.get("evaluation_summary") or {}
+        tallies = compute_sport_tallies(ds)
         acc_text = (
             f"{_fmt_pct(ev.get('winner_accuracy'))} ({ev.get('correct_picks')}/{ev.get('total_evaluated')}，Brier={ev.get('brier_score')})"
             if ev.get("total_evaluated")
@@ -442,12 +512,15 @@ def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) ->
         settled = _settled_sport_records(ds, limit=30)
         s_rows = []
         for rec in settled:
-            matchup = f"{rec.get('away_team')} @ {rec.get('home_team')}"
-            pred_t = rec.get("predicted_team") or "跳過"
+            away_zh = _zh(name, rec.get("away_team"))
+            home_zh = _zh(name, rec.get("home_team"))
+            matchup = f"{away_zh} @ {home_zh}"
+            pred_t = _zh(name, rec.get("predicted_team")) or "跳過"
             act_w = rec.get("actual_winner")
-            act_t = rec.get("actual_winner_team") or (
+            act_en = rec.get("actual_winner_team") or (
                 rec.get("home_team") if act_w == "home" else rec.get("away_team")
             )
+            act_t = _zh(name, act_en)
             s_rows.append(
                 "<tr>"
                 f"<td><code>{_esc(rec.get('game_date', '-'))}</code></td>"
@@ -466,10 +539,16 @@ def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) ->
             if s_rows
             else "<p>目前尚無已終場結算之追蹤賽事。</p>"
         )
+        tally_box = (
+            "<div class='tally'>"
+            f"{_esc(tallies['daily_text'])}<br>"
+            f"{_esc(tallies['cumulative_text'])}"
+            "</div>"
+        )
         sections.append(
             "<section>"
             f"<h2>{_esc(name.upper())} 賽果對獎紀錄（累計勝負準確率：{_esc(acc_text)}）</h2>"
-            f"{s_table}</section>"
+            f"{s_table}{tally_box}</section>"
         )
 
     return "".join(sections)
@@ -595,6 +674,7 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
         ds = datasets.get(name)
         if not ds:
             continue
+        tallies = compute_sport_tallies(ds)
         lines.append("")
         lines.append(
             f"### {name.upper()}（美東賽程日：{ds.get('target_date', '-')}｜更新：{ds.get('updated_at_taipei', '-')}）"
@@ -614,8 +694,8 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
             lines.append("| 對戰（客 @ 主） | 預測勝方 | 勝率 | 市場邊際 | 參考比分（非主 KPI） | 狀態 | 星度 | 缺漏 |")
             lines.append("|----------------|----------|------|----------|----------------------|------|------|------|")
             for p in preds:
-                matchup = f"{p.get('away_team')} @ {p.get('home_team')}"
-                winner = p.get("predicted_team") or "建議跳過"
+                matchup = f"{_zh(name, p.get('away_team'))} @ {_zh(name, p.get('home_team'))}"
+                winner = _zh(name, p.get("predicted_team")) or "建議跳過"
                 prob = _fmt_pct(p.get("predicted_win_probability"))
                 edge = _fmt_signed_pct((p.get("market_reference") or {}).get("model_edge"))
                 sr = p.get("expected_score_ref") or {}
@@ -636,12 +716,13 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
             lines.append("| 賽程日 | 對戰（客 @ 主） | 當時預測 | 實際勝方 | 終場比分 | 原評星度 | 對獎結果 |")
             lines.append("|--------|----------------|----------|----------|----------|----------|----------|")
             for rec in settled:
-                matchup = f"{rec.get('away_team')} @ {rec.get('home_team')}"
-                pred_t = rec.get("predicted_team") or "跳過"
+                matchup = f"{_zh(name, rec.get('away_team'))} @ {_zh(name, rec.get('home_team'))}"
+                pred_t = _zh(name, rec.get("predicted_team")) or "跳過"
                 act_w = rec.get("actual_winner")
-                act_t = rec.get("actual_winner_team") or (
+                act_en = rec.get("actual_winner_team") or (
                     rec.get("home_team") if act_w == "home" else rec.get("away_team")
                 )
+                act_t = _zh(name, act_en)
                 lines.append(
                     f"| `{rec.get('game_date', '-')}` | {matchup} | {pred_t} | **{act_t}** | "
                     f"{_fmt_final_score(rec)} | {rec.get('confidence_stars', 1)} ({rec.get('stars_label', '★☆☆☆☆')}) | "
@@ -649,6 +730,9 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                 )
         else:
             lines.append("- 目前尚無已終場結算之追蹤賽事。")
+        lines.append("")
+        lines.append(f"- **{tallies['daily_text']}**")
+        lines.append(f"- **{tallies['cumulative_text']}**")
 
     return "\n".join(lines)
 

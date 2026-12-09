@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-09T13:14:36+08:00",
+  "generated_at_taipei": "2026-12-09T13:45:10+08:00",
   "targets": {
     "539": {
       "updated_at_taipei": "2026-12-09T12:13:36+08:00",
@@ -554,6 +554,25 @@
         "brier_score": null,
         "by_confidence_stars": {}
       },
+      "tallies": {
+        "daily": {
+          "date": null,
+          "correct": 0,
+          "wrong": 0,
+          "skipped": 0,
+          "evaluated": 0,
+          "accuracy": null
+        },
+        "cumulative": {
+          "correct": 0,
+          "wrong": 0,
+          "skipped": 0,
+          "evaluated": 0,
+          "accuracy": null
+        },
+        "daily_text": "當日對錯：尚無已結算場次",
+        "cumulative_text": "累計對錯：對 0 場／錯 0 場（尚無已結算場次）"
+      },
       "settled_games": []
     },
     "nba": {
@@ -572,14 +591,33 @@
           }
         }
       },
+      "tallies": {
+        "daily": {
+          "date": "2026-12-08",
+          "correct": 1,
+          "wrong": 0,
+          "skipped": 0,
+          "evaluated": 1,
+          "accuracy": 1.0
+        },
+        "cumulative": {
+          "correct": 1,
+          "wrong": 0,
+          "skipped": 0,
+          "evaluated": 1,
+          "accuracy": 1.0
+        },
+        "daily_text": "當日對錯（2026-12-08）：對 1 場／錯 0 場（勝率 100.0%）",
+        "cumulative_text": "累計對錯：對 1 場／錯 0 場（勝率 100.0%）"
+      },
       "settled_games": [
         {
           "game_id": "nba-401937079",
           "game_date": "2026-12-08",
-          "away_team": "Boston Celtics",
-          "home_team": "Atlanta Hawks",
-          "predicted_team": "Boston Celtics",
-          "actual_winner_team": "Boston Celtics",
+          "away_team": "波士頓塞爾提克",
+          "home_team": "亞特蘭大老鷹",
+          "predicted_team": "波士頓塞爾提克",
+          "actual_winner_team": "波士頓塞爾提克",
           "actual_away_score": 111,
           "actual_home_score": 97,
           "confidence_stars": 2,
@@ -615,14 +653,33 @@
           }
         }
       },
+      "tallies": {
+        "daily": {
+          "date": "2026-12-08",
+          "correct": 6,
+          "wrong": 2,
+          "skipped": 1,
+          "evaluated": 8,
+          "accuracy": 0.75
+        },
+        "cumulative": {
+          "correct": 6,
+          "wrong": 2,
+          "skipped": 1,
+          "evaluated": 8,
+          "accuracy": 0.75
+        },
+        "daily_text": "當日對錯（2026-12-08）：對 6 場／錯 2 場（跳過 1 場，勝率 75.0%）",
+        "cumulative_text": "累計對錯：對 6 場／錯 2 場（跳過 1 場，勝率 75.0%）"
+      },
       "settled_games": [
         {
           "game_id": "nhl-2026020494",
           "game_date": "2026-12-08",
-          "away_team": "Oilers",
-          "home_team": "Wild",
-          "predicted_team": "Wild",
-          "actual_winner_team": "Oilers",
+          "away_team": "艾德蒙頓油人",
+          "home_team": "明尼蘇達荒野",
+          "predicted_team": "明尼蘇達荒野",
+          "actual_winner_team": "艾德蒙頓油人",
           "actual_away_score": 5,
           "actual_home_score": 1,
           "confidence_stars": 2,
@@ -633,10 +690,10 @@
         {
           "game_id": "nhl-2026020493",
           "game_date": "2026-12-08",
-          "away_team": "Predators",
-          "home_team": "Flames",
-          "predicted_team": "Predators",
-          "actual_winner_team": "Flames",
+          "away_team": "納許維爾掠奪者",
+          "home_team": "卡加利火焰",
+          "predicted_team": "納許維爾掠奪者",
+          "actual_winner_team": "卡加利火焰",
           "actual_away_score": 5,
           "actual_home_score": 6,
           "confidence_stars": 2,
@@ -647,10 +704,10 @@
         {
           "game_id": "nhl-2026020492",
           "game_date": "2026-12-08",
-          "away_team": "Flyers",
-          "home_team": "Jets",
-          "predicted_team": "Jets",
-          "actual_winner_team": "Jets",
+          "away_team": "費城飛人",
+          "home_team": "溫尼伯噴射機",
+          "predicted_team": "溫尼伯噴射機",
+          "actual_winner_team": "溫尼伯噴射機",
           "actual_away_score": 3,
           "actual_home_score": 4,
           "confidence_stars": 3,
@@ -661,10 +718,10 @@
         {
           "game_id": "nhl-2026020491",
           "game_date": "2026-12-08",
-          "away_team": "Avalanche",
-          "home_team": "Blues",
+          "away_team": "科羅拉多雪崩",
+          "home_team": "聖路易藍調",
           "predicted_team": null,
-          "actual_winner_team": "Blues",
+          "actual_winner_team": "聖路易藍調",
           "actual_away_score": 2,
           "actual_home_score": 5,
           "confidence_stars": 1,
@@ -675,10 +732,10 @@
         {
           "game_id": "nhl-2026020490",
           "game_date": "2026-12-08",
-          "away_team": "Rangers",
-          "home_team": "Hurricanes",
-          "predicted_team": "Hurricanes",
-          "actual_winner_team": "Hurricanes",
+          "away_team": "紐約遊騎兵",
+          "home_team": "卡羅來納颶風",
+          "predicted_team": "卡羅來納颶風",
+          "actual_winner_team": "卡羅來納颶風",
           "actual_away_score": 0,
           "actual_home_score": 6,
           "confidence_stars": 3,
@@ -689,10 +746,10 @@
         {
           "game_id": "nhl-2026020489",
           "game_date": "2026-12-08",
-          "away_team": "Blackhawks",
-          "home_team": "Penguins",
-          "predicted_team": "Penguins",
-          "actual_winner_team": "Penguins",
+          "away_team": "芝加哥黑鷹",
+          "home_team": "匹茲堡企鵝",
+          "predicted_team": "匹茲堡企鵝",
+          "actual_winner_team": "匹茲堡企鵝",
           "actual_away_score": 3,
           "actual_home_score": 5,
           "confidence_stars": 2,
@@ -703,10 +760,10 @@
         {
           "game_id": "nhl-2026020488",
           "game_date": "2026-12-08",
-          "away_team": "Bruins",
-          "home_team": "Panthers",
-          "predicted_team": "Panthers",
-          "actual_winner_team": "Panthers",
+          "away_team": "波士頓棕熊",
+          "home_team": "佛羅里達美洲豹",
+          "predicted_team": "佛羅里達美洲豹",
+          "actual_winner_team": "佛羅里達美洲豹",
           "actual_away_score": 3,
           "actual_home_score": 7,
           "confidence_stars": 2,
@@ -717,10 +774,10 @@
         {
           "game_id": "nhl-2026020487",
           "game_date": "2026-12-08",
-          "away_team": "Ducks",
-          "home_team": "Senators",
-          "predicted_team": "Senators",
-          "actual_winner_team": "Senators",
+          "away_team": "安納罕鴨",
+          "home_team": "渥太華參議員",
+          "predicted_team": "渥太華參議員",
+          "actual_winner_team": "渥太華參議員",
           "actual_away_score": 1,
           "actual_home_score": 6,
           "confidence_stars": 3,
@@ -731,10 +788,10 @@
         {
           "game_id": "nhl-2026020486",
           "game_date": "2026-12-08",
-          "away_team": "Golden Knights",
-          "home_team": "Canadiens",
-          "predicted_team": "Golden Knights",
-          "actual_winner_team": "Golden Knights",
+          "away_team": "維加斯黃金騎士",
+          "home_team": "蒙特婁加拿大人",
+          "predicted_team": "維加斯黃金騎士",
+          "actual_winner_team": "維加斯黃金騎士",
           "actual_away_score": 5,
           "actual_home_score": 3,
           "confidence_stars": 1,

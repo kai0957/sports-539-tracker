@@ -1,0 +1,250 @@
+"""Taiwan Sports Lottery (台灣運彩) Traditional Chinese team name mappings for MLB, NBA, and NHL."""
+
+from __future__ import annotations
+
+import re
+
+# 30 MLB teams (full names + nicknames)
+MLB_TEAMS_ZH: dict[str, str] = {
+    "arizona diamondbacks": "亞利桑那響尾蛇",
+    "diamondbacks": "亞利桑那響尾蛇",
+    "atlanta braves": "亞特蘭大勇士",
+    "braves": "亞特蘭大勇士",
+    "baltimore orioles": "巴爾的摩金鶯",
+    "orioles": "巴爾的摩金鶯",
+    "boston red sox": "波士頓紅襪",
+    "red sox": "波士頓紅襪",
+    "chicago cubs": "芝加哥小熊",
+    "cubs": "芝加哥小熊",
+    "chicago white sox": "芝加哥白襪",
+    "white sox": "芝加哥白襪",
+    "cincinnati reds": "辛辛那提紅人",
+    "reds": "辛辛那提紅人",
+    "cleveland guardians": "克里夫蘭守護者",
+    "guardians": "克里夫蘭守護者",
+    "colorado rockies": "科羅拉多落磯",
+    "rockies": "科羅拉多落磯",
+    "detroit tigers": "底特律老虎",
+    "tigers": "底特律老虎",
+    "houston astros": "休士頓太空人",
+    "astros": "休士頓太空人",
+    "kansas city royals": "堪薩斯皇家",
+    "royals": "堪薩斯皇家",
+    "los angeles angels": "洛杉磯天使",
+    "la angels": "洛杉磯天使",
+    "angels": "洛杉磯天使",
+    "los angeles dodgers": "洛杉磯道奇",
+    "la dodgers": "洛杉磯道奇",
+    "dodgers": "洛杉磯道奇",
+    "miami marlins": "邁阿密馬林魚",
+    "marlins": "邁阿密馬林魚",
+    "milwaukee brewers": "密爾瓦基釀酒人",
+    "brewers": "密爾瓦基釀酒人",
+    "minnesota twins": "明尼蘇達雙城",
+    "twins": "明尼蘇達雙城",
+    "new york mets": "紐約大都會",
+    "ny mets": "紐約大都會",
+    "mets": "紐約大都會",
+    "new york yankees": "紐約洋基",
+    "ny yankees": "紐約洋基",
+    "yankees": "紐約洋基",
+    "athletics": "運動家",
+    "oakland athletics": "運動家",
+    "sacramento athletics": "運動家",
+    "philadelphia phillies": "費城費城人",
+    "phillies": "費城費城人",
+    "pittsburgh pirates": "匹茲堡海盜",
+    "pirates": "匹茲堡海盜",
+    "san diego padres": "聖地牙哥教士",
+    "padres": "聖地牙哥教士",
+    "san francisco giants": "舊金山巨人",
+    "giants": "舊金山巨人",
+    "seattle mariners": "西雅圖水手",
+    "mariners": "西雅圖水手",
+    "st louis cardinals": "聖路易紅雀",
+    "cardinals": "聖路易紅雀",
+    "tampa bay rays": "坦帕灣光芒",
+    "rays": "坦帕灣光芒",
+    "texas rangers": "德州遊騎兵",
+    "rangers": "德州遊騎兵",
+    "toronto blue jays": "多倫多藍鳥",
+    "blue jays": "多倫多藍鳥",
+    "washington nationals": "華盛頓國民",
+    "nationals": "華盛頓國民",
+}
+
+# 30 NBA teams (full names + nicknames)
+NBA_TEAMS_ZH: dict[str, str] = {
+    "atlanta hawks": "亞特蘭大老鷹",
+    "hawks": "亞特蘭大老鷹",
+    "boston celtics": "波士頓塞爾提克",
+    "celtics": "波士頓塞爾提克",
+    "brooklyn nets": "布魯克林籃網",
+    "nets": "布魯克林籃網",
+    "charlotte hornets": "夏洛特黃蜂",
+    "hornets": "夏洛特黃蜂",
+    "chicago bulls": "芝加哥公牛",
+    "bulls": "芝加哥公牛",
+    "cleveland cavaliers": "克里夫蘭騎士",
+    "cavaliers": "克里夫蘭騎士",
+    "dallas mavericks": "達拉斯獨行俠",
+    "mavericks": "達拉斯獨行俠",
+    "denver nuggets": "丹佛金塊",
+    "nuggets": "丹佛金塊",
+    "detroit pistons": "底特律活塞",
+    "pistons": "底特律活塞",
+    "golden state warriors": "金州勇士",
+    "warriors": "金州勇士",
+    "houston rockets": "休士頓火箭",
+    "rockets": "休士頓火箭",
+    "indiana pacers": "印第安納溜馬",
+    "pacers": "印第安納溜馬",
+    "la clippers": "洛杉磯快艇",
+    "los angeles clippers": "洛杉磯快艇",
+    "clippers": "洛杉磯快艇",
+    "los angeles lakers": "洛杉磯湖人",
+    "la lakers": "洛杉磯湖人",
+    "lakers": "洛杉磯湖人",
+    "memphis grizzlies": "曼斐斯灰熊",
+    "grizzlies": "曼斐斯灰熊",
+    "miami heat": "邁阿密熱火",
+    "heat": "邁阿密熱火",
+    "milwaukee bucks": "密爾瓦基公鹿",
+    "bucks": "密爾瓦基公鹿",
+    "minnesota timberwolves": "明尼蘇達灰狼",
+    "timberwolves": "明尼蘇達灰狼",
+    "new orleans pelicans": "紐奧良鵜鶘",
+    "pelicans": "紐奧良鵜鶘",
+    "new york knicks": "紐約尼克",
+    "ny knicks": "紐約尼克",
+    "knicks": "紐約尼克",
+    "oklahoma city thunder": "奧克拉荷馬雷霆",
+    "thunder": "奧克拉荷馬雷霆",
+    "orlando magic": "奧蘭多魔術",
+    "magic": "奧蘭多魔術",
+    "philadelphia 76ers": "費城76人",
+    "76ers": "費城76人",
+    "phoenix suns": "鳳凰城太陽",
+    "suns": "鳳凰城太陽",
+    "portland trail blazers": "波特蘭拓荒者",
+    "trail blazers": "波特蘭拓荒者",
+    "sacramento kings": "沙加緬度國王",
+    "kings": "沙加緬度國王",
+    "san antonio spurs": "聖安東尼奧馬刺",
+    "spurs": "聖安東尼奧馬刺",
+    "toronto raptors": "多倫多暴龍",
+    "raptors": "多倫多暴龍",
+    "utah jazz": "猶他爵士",
+    "jazz": "猶他爵士",
+    "washington wizards": "華盛頓巫師",
+    "wizards": "華盛頓巫師",
+}
+
+# 32 NHL teams (full names + nicknames)
+NHL_TEAMS_ZH: dict[str, str] = {
+    "anaheim ducks": "安納罕鴨",
+    "ducks": "安納罕鴨",
+    "boston bruins": "波士頓棕熊",
+    "bruins": "波士頓棕熊",
+    "buffalo sabres": "水牛城軍刀",
+    "sabres": "水牛城軍刀",
+    "calgary flames": "卡加利火焰",
+    "flames": "卡加利火焰",
+    "carolina hurricanes": "卡羅來納颶風",
+    "hurricanes": "卡羅來納颶風",
+    "chicago blackhawks": "芝加哥黑鷹",
+    "blackhawks": "芝加哥黑鷹",
+    "colorado avalanche": "科羅拉多雪崩",
+    "avalanche": "科羅拉多雪崩",
+    "columbus blue jackets": "哥倫布藍衣",
+    "blue jackets": "哥倫布藍衣",
+    "dallas stars": "達拉斯星辰",
+    "stars": "達拉斯星辰",
+    "detroit red wings": "底特律紅翼",
+    "red wings": "底特律紅翼",
+    "edmonton oilers": "艾德蒙頓油人",
+    "oilers": "艾德蒙頓油人",
+    "florida panthers": "佛羅里達美洲豹",
+    "panthers": "佛羅里達美洲豹",
+    "los angeles kings": "洛杉磯國王",
+    "la kings": "洛杉磯國王",
+    "kings": "洛杉磯國王",
+    "minnesota wild": "明尼蘇達荒野",
+    "wild": "明尼蘇達荒野",
+    "montreal canadiens": "蒙特婁加拿大人",
+    "montréal canadiens": "蒙特婁加拿大人",
+    "canadiens": "蒙特婁加拿大人",
+    "nashville predators": "納許維爾掠奪者",
+    "predators": "納許維爾掠奪者",
+    "new jersey devils": "紐澤西魔鬼",
+    "devils": "紐澤西魔鬼",
+    "new york islanders": "紐約島人",
+    "ny islanders": "紐約島人",
+    "islanders": "紐約島人",
+    "new york rangers": "紐約遊騎兵",
+    "ny rangers": "紐約遊騎兵",
+    "rangers": "紐約遊騎兵",
+    "ottawa senators": "渥太華參議員",
+    "senators": "渥太華參議員",
+    "philadelphia flyers": "費城飛人",
+    "flyers": "費城飛人",
+    "pittsburgh penguins": "匹茲堡企鵝",
+    "penguins": "匹茲堡企鵝",
+    "san jose sharks": "聖荷西鯊魚",
+    "sharks": "聖荷西鯊魚",
+    "seattle kraken": "西雅圖海怪",
+    "kraken": "西雅圖海怪",
+    "st louis blues": "聖路易藍調",
+    "blues": "聖路易藍調",
+    "tampa bay lightning": "坦帕灣閃電",
+    "lightning": "坦帕灣閃電",
+    "toronto maple leafs": "多倫多楓葉",
+    "maple leafs": "多倫多楓葉",
+    "utah hockey club": "猶他猛獁象",
+    "utah mammoth": "猶他猛獁象",
+    "mammoth": "猶他猛獁象",
+    "utah": "猶他猛獁象",
+    "vancouver canucks": "溫哥華加人",
+    "canucks": "溫哥華加人",
+    "vegas golden knights": "維加斯黃金騎士",
+    "golden knights": "維加斯黃金騎士",
+    "washington capitals": "華盛頓首都",
+    "capitals": "華盛頓首都",
+    "winnipeg jets": "溫尼伯噴射機",
+    "jets": "溫尼伯噴射機",
+}
+
+_LEAGUE_MAPS = {
+    "mlb": MLB_TEAMS_ZH,
+    "nba": NBA_TEAMS_ZH,
+    "nhl": NHL_TEAMS_ZH,
+}
+
+
+def _norm_key(name: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9\s]", " ", name.lower())
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def translate_team_name(league: str, name: str | None) -> str | None:
+    """Translate an MLB/NBA/NHL English team name to Taiwan Sports Lottery Traditional Chinese."""
+    if not name:
+        return name
+    raw = str(name).strip()
+    if not raw:
+        return raw
+    mapping = _LEAGUE_MAPS.get(league.lower(), {})
+    # Exact lowercase match first (handles accented characters like Montréal)
+    low = raw.lower()
+    if low in mapping:
+        return mapping[low]
+    key = _norm_key(raw)
+    if key in mapping:
+        return mapping[key]
+    # Try last 2 words or last 1 word (e.g. "Toronto Blue Jays" -> "blue jays")
+    parts = key.split()
+    if len(parts) >= 2 and " ".join(parts[-2:]) in mapping:
+        return mapping[" ".join(parts[-2:])]
+    if parts and parts[-1] in mapping:
+        return mapping[parts[-1]]
+    return raw

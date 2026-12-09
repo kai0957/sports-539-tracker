@@ -168,6 +168,7 @@ function formatHistoryText_(payload) {
     const d = t[name];
     if (!d) return;
     const ev = d.evaluation_summary || {};
+    const tallies = d.tallies || {};
     lines.push("=== " + name.toUpperCase() + " 已結算賽果對獎 ===");
     lines.push("累計勝負準確率：" + pct_(ev.winner_accuracy) + "（" + (ev.correct_picks || 0) + "/" + (ev.total_evaluated || 0) + "，Brier=" + (ev.brier_score || "-") + "）");
     const games = d.settled_games || [];
@@ -186,6 +187,8 @@ function formatHistoryText_(payload) {
         );
       });
     }
+    lines.push(tallies.daily_text || "當日對錯：尚無已結算場次");
+    lines.push(tallies.cumulative_text || "累計對錯：對 0 場／錯 0 場");
     lines.push("");
   });
 
