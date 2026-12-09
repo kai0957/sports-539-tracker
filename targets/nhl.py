@@ -114,10 +114,10 @@ def _fetch_boxscore_confirmed_starters(game_id: Any) -> dict[str, int | None]:
 
 def _fetch_recent_nhl_schedule_context(
     target_date: str, lookback_days: int = 2
-) -> tuple[dict[str, int], dict[str, str]]:
-    """Scan past `lookback_days` NHL score endpoints to compute B2B/rest & auto-settle yesterday."""
+) -> tuple[dict[str, int], dict[str, dict[str, Any]]]:
+    """Scan past `lookback_days` NHL score endpoints to compute B2B/rest & auto-settle finished games."""
     last_played_days_ago: dict[str, int] = {}
-    settled_outcomes: dict[str, str] = {}
+    settled_outcomes: dict[str, dict[str, Any]] = {}
     try:
         base_dt = datetime.strptime(target_date, "%Y-%m-%d")
     except ValueError:
@@ -135,11 +135,15 @@ def _fetch_recent_nhl_schedule_context(
                 ab = str(obj.get("abbrev") or "").upper()
                 if ab and ab not in last_played_days_ago:
                     last_played_days_ago[ab] = delta
-            if delta == 1 and str(g.get("gameState") or "") in ("FINAL", "OFF"):
+            if delta <= 2 and str(g.get("gameState") or "") in ("FINAL", "OFF"):
                 hs = _num(h_obj.get("score"))
                 as_ = _num(a_obj.get("score"))
                 if hs is not None and as_ is not None and hs != as_:
-                    settled_outcomes[f"nhl-{g.get('id')}"] = "home" if hs > as_ else "away"
+                    settled_outcomes[f"nhl-{g.get('id')}"] = {
+                        "winner": "home" if hs > as_ else "away",
+                        "home_score": int(hs),
+                        "away_score": int(as_),
+                    }
     return last_played_days_ago, settled_outcomes
 
 
@@ -231,11 +235,15 @@ class NHLEvaluator(BaseSportEvaluator):
 
             state = str(g.get("gameState") or "")
             actual_winner = None
+            actual_h_score = None
+            actual_a_score = None
             if state in ("FINAL", "OFF"):
                 h_sc = _num(home_obj.get("score"))
                 a_sc = _num(away_obj.get("score"))
                 if h_sc is not None and a_sc is not None and h_sc != a_sc:
                     actual_winner = "home" if h_sc > a_sc else "away"
+                    actual_h_score = int(h_sc)
+                    actual_a_score = int(a_sc)
 
             games.append(
                 {
@@ -263,6 +271,8 @@ class NHLEvaluator(BaseSportEvaluator):
                     "home_is_b2b": h_rest == 0,
                     "away_is_b2b": a_rest == 0,
                     "actual_winner": actual_winner,
+                    "actual_home_score": actual_h_score,
+                    "actual_away_score": actual_a_score,
                 }
             )
 

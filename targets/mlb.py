@@ -139,20 +139,26 @@ class MLBEvaluator(BaseSportEvaluator):
         for date_block in data.get("dates", []):
             raw_games.extend(date_block.get("games", []))
 
-        # Check yesterday's final outcomes to auto-settle previous predictions
-        settled_outcomes: dict[str, str] = {}
+        # Check past 2 days' final outcomes to auto-settle previous predictions
+        settled_outcomes: dict[str, dict[str, Any]] = {}
         try:
-            prev_date = (datetime.strptime(target_date, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
-            prev_data, _ = fetch_json_url(f"{MLB_SCHEDULE_API}?sportId=1&date={prev_date}", timeout=6.0)
-            if isinstance(prev_data, dict):
-                for db in prev_data.get("dates", []):
-                    for pg in db.get("games", []):
-                        if (pg.get("status") or {}).get("abstractGameState") == "Final":
-                            teams = pg.get("teams", {})
-                            hs = _num((teams.get("home") or {}).get("score"))
-                            as_ = _num((teams.get("away") or {}).get("score"))
-                            if hs is not None and as_ is not None and hs != as_:
-                                settled_outcomes[f"mlb-{pg.get('gamePk')}"] = "home" if hs > as_ else "away"
+            base_dt = datetime.strptime(target_date, "%Y-%m-%d")
+            for delta in (1, 2):
+                prev_date = (base_dt - timedelta(days=delta)).strftime("%Y-%m-%d")
+                prev_data, _ = fetch_json_url(f"{MLB_SCHEDULE_API}?sportId=1&date={prev_date}", timeout=6.0)
+                if isinstance(prev_data, dict):
+                    for db in prev_data.get("dates", []):
+                        for pg in db.get("games", []):
+                            if (pg.get("status") or {}).get("abstractGameState") == "Final":
+                                teams = pg.get("teams", {})
+                                hs = _num((teams.get("home") or {}).get("score"))
+                                as_ = _num((teams.get("away") or {}).get("score"))
+                                if hs is not None and as_ is not None and hs != as_:
+                                    settled_outcomes[f"mlb-{pg.get('gamePk')}"] = {
+                                        "winner": "home" if hs > as_ else "away",
+                                        "home_score": int(hs),
+                                        "away_score": int(as_),
+                                    }
         except ValueError:
             pass
 
@@ -204,11 +210,15 @@ class MLBEvaluator(BaseSportEvaluator):
 
             status_state = (g.get("status") or {}).get("abstractGameState")
             actual_winner = None
+            actual_h_score = None
+            actual_a_score = None
             if status_state == "Final":
                 h_score = _num(home.get("score"))
                 a_score = _num(away.get("score"))
                 if h_score is not None and a_score is not None and h_score != a_score:
                     actual_winner = "home" if h_score > a_score else "away"
+                    actual_h_score = int(h_score)
+                    actual_a_score = int(a_score)
 
             games.append(
                 {
@@ -233,6 +243,8 @@ class MLBEvaluator(BaseSportEvaluator):
                     "home_win_pct": h_pct,
                     "away_win_pct": a_pct,
                     "actual_winner": actual_winner,
+                    "actual_home_score": actual_h_score,
+                    "actual_away_score": actual_a_score,
                 }
             )
 

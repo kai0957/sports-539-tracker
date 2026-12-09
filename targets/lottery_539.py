@@ -1,4 +1,4 @@
-"""Taiwan Daily 539 (今彩539) pure-data statistical baseline, normal filter, and wheeling module.
+"""Taiwan Daily 539 (今彩539) pure-data statistical baseline, normal filter, wheeling, and prize reconciliation.
 
 Core 5 statistical dimensions:
 1. Hot/cold frequency across recent 20 / 50 / 100 draws.
@@ -9,7 +9,8 @@ Core 5 statistical dimensions:
 
 Includes:
 - Normal-distribution filtering + greedy coverage wheeling (縮水選號).
-- Walk-forward historical hit distribution (0..5 hits, >=2 hits rate, >=3 hits rate).
+- Walk-forward historical hit distribution (0..5 hits, >=2 hits rate, >=3 hits rate) + recent draw-by-draw checks.
+- Live `prediction_history` persistence & automatic prize reconciliation against newly drawn official results.
 - Strict confidence downgrade: `insufficient_data` + 1 star ("★☆☆☆☆") whenever historical
   draws are absent or below the minimum 20-draw baseline.
 """
@@ -23,8 +24,6 @@ from typing import Any
 
 from .common import (
     DATA_STATUS_INSUFFICIENT,
-    DATA_STATUS_OK,
-    DATA_STATUS_PARTIAL,
     assess_confidence,
     fetch_json_url,
     load_json_file,
@@ -61,6 +60,19 @@ TAIWAN_LOTTERY_539_API = (
 )
 
 
+def classify_539_prize(hit_count: int) -> str:
+    """Map matched ball count (0..5) to official Taiwan Daily 539 prize tier."""
+    if hit_count >= 5:
+        return "頭獎 (5碼)"
+    if hit_count == 4:
+        return "貳獎 (4碼)"
+    if hit_count == 3:
+        return "參獎 (3碼)"
+    if hit_count == 2:
+        return "肆獎 (2碼)"
+    return "未中獎"
+
+
 def _normalize_draw(raw: dict[str, Any]) -> dict[str, Any] | None:
     """Validate and normalize a single 539 draw record."""
     nums_raw = raw.get("numbers")
@@ -95,9 +107,7 @@ def _dedup_sort_draws(draws: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for raw in draws:
         norm = _normalize_draw(raw)
         if norm is not None:
-            key = norm["period"]
-            by_key[key] = norm
-    # Chronological ascending (oldest -> newest)
+            by_key[norm["period"]] = norm
     return sorted(
         by_key.values(),
         key=lambda d: (str(d.get("draw_date", "")), str(d.get("period", ""))),
@@ -107,7 +117,6 @@ def _dedup_sort_draws(draws: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def fetch_taiwan_539_draws(target_date: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Attempt lightweight fetch from Taiwan Lottery public Daily539Result API."""
     year_month = target_date[:7] if len(target_date) >= 7 else today_taipei_str()[:7]
-    # Fetch recent 5 months so we can gather up to ~100 draws when online
     try:
         year = int(year_month[:4])
         month = int(year_month[5:7])
@@ -129,7 +138,6 @@ def fetch_taiwan_539_draws(target_date: str) -> tuple[list[dict[str, Any]], dict
         data, err = fetch_json_url(url, timeout=6.0)
         if err:
             errors.append(f"{ym}: {err}")
-            # Fail fast on network errors rather than waiting 5x timeouts
             if "Network error" in err or "timed out" in err:
                 break
             continue
@@ -171,7 +179,6 @@ def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
             c.update(d["numbers"])
         freq[w_size] = {b: c.get(b, 0) for b in range(BALL_MIN, BALL_MAX + 1)}
 
-    # Omission analysis (current omission & historical max omission)
     omission: dict[int, dict[str, Any]] = {}
     for ball in range(BALL_MIN, BALL_MAX + 1):
         gaps: list[int] = []
@@ -179,12 +186,8 @@ def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
         seen_once = False
         for d in draws:
             if ball in d["numbers"]:
-                if seen_once:
-                    gaps.append(gap)
-                else:
-                    # Leading gap before first appearance counts toward max_omission
-                    gaps.append(gap)
-                    seen_once = True
+                gaps.append(gap)
+                seen_once = True
                 gap = 0
             else:
                 gap += 1
@@ -199,7 +202,6 @@ def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
             "rebound_ratio": rebound_ratio,
         }
 
-    # Historical ratios & sum distribution (evaluated on up to last 100 draws)
     recent_eval = draws[-100:]
     odd_even_counts: Counter[str] = Counter()
     big_small_counts: Counter[str] = Counter()
@@ -234,8 +236,6 @@ def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
             all_normal += 1
 
     eval_n = len(recent_eval)
-
-    # Composite per-ball score combining 20/50/100 heat + omission rebound balance
     w20_n = max(1, len(windows[20]))
     w50_n = max(1, len(windows[50]))
     w100_n = max(1, len(windows[100]))
@@ -244,10 +244,8 @@ def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
         r20 = freq[20][ball] / w20_n
         r50 = freq[50][ball] / w50_n
         r100 = freq[100][ball] / w100_n
-        # Weighted frequency rate (expected rate per ball is 5/39 ≈ 0.1282)
         heat_rate = 0.45 * r20 + 0.35 * r50 + 0.20 * r100
         om = omission[ball]
-        # Moderate rebound boost when current omission approaches historical max
         rebound_bonus = 0.08 * min(1.0, om["rebound_ratio"])
         ball_scores[ball] = round(heat_rate + rebound_bonus, 5)
 
@@ -327,7 +325,6 @@ def _passes_normal_filter(combo: tuple[int, ...]) -> tuple[bool, dict[str, Any]]
     odd_c = sum(1 for x in combo if x % 2 == 1)
     big_c = sum(1 for x in combo if x > SMALL_MAX)
     s_val = sum(combo)
-    # Count max consecutive run (filter out extreme 4+ consecutive streaks)
     max_run = 1
     run = 1
     for i in range(1, len(combo)):
@@ -361,7 +358,6 @@ def generate_filtered_wheeled_picks(
     ball_scores: dict[int, float] = dims["_ball_scores"]
     omission: dict[int, dict[str, Any]] = dims["_omission"]
 
-    # Balanced candidate pool: top 7 composite score + top 3 overdue rebound balls (deduped)
     by_composite = sorted(
         range(BALL_MIN, BALL_MAX + 1),
         key=lambda b: (ball_scores[b], -b),
@@ -399,8 +395,6 @@ def generate_filtered_wheeled_picks(
 
     filtered.sort(key=lambda item: (item[0], item[1]), reverse=True)
 
-    # Greedy coverage wheeling (縮水選號): prefer combinations adding uncovered pool balls
-    # while keeping pairwise overlap <= max_overlap (relax to <= 3 if needed).
     selected: list[tuple[float, tuple[int, ...], dict[str, Any]]] = []
     covered_balls: set[int] = set()
 
@@ -439,9 +433,7 @@ def generate_filtered_wheeled_picks(
         "candidate_pool": pool,
         "raw_combinations": len(raw_combos),
         "filtered_combinations": len(filtered),
-        "reduction_rate": round(
-            1.0 - (len(tickets) / len(raw_combos)), 4
-        )
+        "reduction_rate": round(1.0 - (len(tickets) / len(raw_combos)), 4)
         if raw_combos
         else 0.0,
         "pool_coverage": sorted(covered_balls),
@@ -450,18 +442,160 @@ def generate_filtered_wheeled_picks(
     }
 
 
+def _reconcile_tickets_against_draw(
+    tickets: list[dict[str, Any]], actual_draw: dict[str, Any]
+) -> dict[str, Any]:
+    actual_nums = list(actual_draw["numbers"])
+    actual_set = set(actual_nums)
+    checks: list[dict[str, Any]] = []
+    best_hit = 0
+    winning_count = 0
+
+    for idx, t in enumerate(tickets, start=1):
+        t_nums = list(t.get("numbers", []))
+        matched = sorted(set(t_nums) & actual_set)
+        hits = len(matched)
+        best_hit = max(best_hit, hits)
+        if hits >= 2:
+            winning_count += 1
+        checks.append(
+            {
+                "ticket_index": t.get("ticket_index", idx),
+                "numbers": t_nums,
+                "matched_numbers": matched,
+                "hit_count": hits,
+                "prize_tier": classify_539_prize(hits),
+            }
+        )
+
+    return {
+        "actual_period": actual_draw["period"],
+        "actual_draw_date": actual_draw["draw_date"],
+        "actual_numbers": actual_nums,
+        "best_hit_count": best_hit,
+        "best_prize_tier": classify_539_prize(best_hit),
+        "winning_tickets_count": winning_count,
+        "ticket_checks": checks,
+    }
+
+
+def update_and_reconcile_prediction_history(
+    existing_history: list[dict[str, Any]],
+    merged_draws: list[dict[str, Any]],
+    new_predictions: list[dict[str, Any]],
+    *,
+    run_date: str,
+    top_confidence_stars: int,
+    top_stars_label: str,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Persist issued 5-ticket sets and auto-reconcile each against the next official draw."""
+    history: list[dict[str, Any]] = [
+        dict(entry) for entry in existing_history if isinstance(entry, dict)
+    ]
+
+    # Map base_latest_period -> index in merged_draws so we can find the immediate next draw
+    period_to_idx = {str(d["period"]): idx for idx, d in enumerate(merged_draws)}
+
+    # 1. Reconcile any unsettled past entries whenever a strictly newer draw exists
+    for entry in history:
+        if entry.get("settled") is True:
+            continue
+        base_period = str(entry.get("base_latest_period") or "")
+        next_draw: dict[str, Any] | None = None
+        if base_period in period_to_idx:
+            pos = period_to_idx[base_period]
+            if pos + 1 < len(merged_draws):
+                next_draw = merged_draws[pos + 1]
+        elif base_period:
+            # Fallback lexicographical/period comparison when base_period aged out
+            newer = [d for d in merged_draws if str(d["period"]) > base_period]
+            if newer:
+                next_draw = newer[0]
+
+        if next_draw is not None:
+            recon = _reconcile_tickets_against_draw(entry.get("tickets", []), next_draw)
+            entry.update(recon)
+            entry["settled"] = True
+
+    # 2. Record today's newly issued prediction set (keyed by base_latest_period so same-day re-runs update cleanly)
+    if merged_draws and new_predictions:
+        latest_period = str(merged_draws[-1]["period"])
+        latest_draw_date = str(merged_draws[-1]["draw_date"])
+        compact_tickets = [
+            {
+                "ticket_index": t["ticket_index"],
+                "numbers": list(t["numbers"]),
+                "filter_metrics": t.get("filter_metrics", {}),
+            }
+            for t in new_predictions
+        ]
+        existing_same = next(
+            (e for e in history if str(e.get("base_latest_period")) == latest_period),
+            None,
+        )
+        if existing_same is None:
+            history.append(
+                {
+                    "issued_date": run_date,
+                    "base_latest_period": latest_period,
+                    "base_latest_draw_date": latest_draw_date,
+                    "confidence_stars": top_confidence_stars,
+                    "stars_label": top_stars_label,
+                    "tickets": compact_tickets,
+                    "settled": False,
+                }
+            )
+        elif not existing_same.get("settled"):
+            existing_same["issued_date"] = run_date
+            existing_same["confidence_stars"] = top_confidence_stars
+            existing_same["stars_label"] = top_stars_label
+            existing_same["tickets"] = compact_tickets
+
+    # Keep chronological order (oldest -> newest), capped at last 120 issued sets
+    history.sort(
+        key=lambda e: (str(e.get("base_latest_period", "")), str(e.get("issued_date", "")))
+    )
+    history = history[-120:]
+
+    # 3. Aggregate live reconciliation summary across settled entries
+    settled_entries = [e for e in history if e.get("settled") is True]
+    ticket_hits: Counter[int] = Counter()
+    best_hits: Counter[int] = Counter()
+    total_tickets = 0
+
+    for e in settled_entries:
+        best_hits[int(e.get("best_hit_count", 0))] += 1
+        for chk in e.get("ticket_checks", []):
+            ticket_hits[int(chk.get("hit_count", 0))] += 1
+            total_tickets += 1
+
+    settled_n = len(settled_entries)
+    ge_2_tickets = sum(ticket_hits[k] for k in range(2, DRAW_SIZE + 1))
+    ge_3_tickets = sum(ticket_hits[k] for k in range(3, DRAW_SIZE + 1))
+    best_ge_2 = sum(best_hits[k] for k in range(2, DRAW_SIZE + 1))
+    best_ge_3 = sum(best_hits[k] for k in range(3, DRAW_SIZE + 1))
+
+    live_summary = {
+        "total_settled_draws": settled_n,
+        "pending_draws": sum(1 for e in history if not e.get("settled")),
+        "total_tickets_evaluated": total_tickets,
+        "ticket_hit_distribution": {str(k): ticket_hits.get(k, 0) for k in range(DRAW_SIZE + 1)},
+        "ticket_ge_2_rate": round(ge_2_tickets / total_tickets, 4) if total_tickets else None,
+        "ticket_ge_3_rate": round(ge_3_tickets / total_tickets, 4) if total_tickets else None,
+        "best_of_wheeled_ge_2_rate": round(best_ge_2 / settled_n, 4) if settled_n else None,
+        "best_of_wheeled_ge_3_rate": round(best_ge_3 / settled_n, 4) if settled_n else None,
+        "latest_settled": settled_entries[-1] if settled_entries else None,
+    }
+    return history, live_summary
+
+
 def run_walk_forward_hit_backtest(
     draws: list[dict[str, Any]],
     *,
     min_history: int = 20,
     max_eval_draws: int = 60,
 ) -> dict[str, Any]:
-    """Evaluate causal (no-lookahead) hit distribution across 0..5 matches, >=2 and >=3 rates.
-
-    For each historical draw i >= min_history, computes the 5-dimension filter using ONLY
-    draws[:i], picks the #1 wheeled ticket (and tracks best-of-wheeled-set too), then compares
-    against draws[i].
-    """
+    """Evaluate causal (no-lookahead) hit distribution across 0..5 matches, >=2 and >=3 rates."""
     total = len(draws)
     if total <= min_history:
         return {
@@ -474,17 +608,20 @@ def run_walk_forward_hit_backtest(
             "ge_3_rate": None,
             "best_of_wheeled_ge_2_rate": None,
             "best_of_wheeled_ge_3_rate": None,
+            "recent_backtest_checks": [],
             "note": f"歷史期數 {total} 期不足以進行無前視偏差回測（至少需 {min_history + 1} 期）",
         }
 
     start_idx = max(min_history, total - max_eval_draws)
     primary_hits: Counter[int] = Counter()
     best_set_hits: Counter[int] = Counter()
+    recent_checks: list[dict[str, Any]] = []
     evaluated = 0
 
     for idx in range(start_idx, total):
         past = draws[:idx]
-        actual_set = set(draws[idx]["numbers"])
+        actual_draw = draws[idx]
+        actual_set = set(actual_draw["numbers"])
         dims = compute_five_dimensions(past)
         wheeled = generate_filtered_wheeled_picks(dims, pool_size=10, max_tickets=5)
         tickets = wheeled["tickets"]
@@ -495,6 +632,9 @@ def run_walk_forward_hit_backtest(
         best_hit = max(len(set(t["numbers"]) & actual_set) for t in tickets)
         primary_hits[top_hit] += 1
         best_set_hits[best_hit] += 1
+
+        if idx >= total - 5:
+            recent_checks.append(_reconcile_tickets_against_draw(tickets, actual_draw))
 
     if evaluated == 0:
         return {
@@ -507,6 +647,7 @@ def run_walk_forward_hit_backtest(
             "ge_3_rate": None,
             "best_of_wheeled_ge_2_rate": None,
             "best_of_wheeled_ge_3_rate": None,
+            "recent_backtest_checks": [],
             "note": "回測期間無通過常態過濾之有效注組",
         }
 
@@ -532,6 +673,7 @@ def run_walk_forward_hit_backtest(
         },
         "best_of_wheeled_ge_2_rate": round(best_ge_2 / evaluated, 4),
         "best_of_wheeled_ge_3_rate": round(best_ge_3 / evaluated, 4),
+        "recent_backtest_checks": list(reversed(recent_checks)),
     }
 
 
@@ -556,6 +698,9 @@ class Lottery539Evaluator:
         existing_draws = existing.get("historical_draws", [])
         if not isinstance(existing_draws, list):
             existing_draws = []
+        existing_pred_history = existing.get("prediction_history", [])
+        if not isinstance(existing_pred_history, list):
+            existing_pred_history = []
 
         fetch_meta: dict[str, Any] = {
             "mode": "input_payload" if input_payload is not None else ("offline" if offline else "live_fetch"),
@@ -570,7 +715,6 @@ class Lottery539Evaluator:
                 incoming_draws = [d for d in raw_draws if isinstance(d, dict)]
             fetch_meta["source"] = input_payload.get("source", "local_input")
             fetch_meta["fetched_count"] = len(incoming_draws)
-            # In explicit input_payload mode, use input draws directly (allows testing 0-draw cases cleanly)
             merged_draws = _dedup_sort_draws(incoming_draws)
         elif offline:
             fetch_meta["source"] = "offline_cache"
@@ -583,7 +727,6 @@ class Lottery539Evaluator:
 
         n_draws = len(merged_draws)
 
-        # Determine present statistical windows
         present_fields: list[str] = []
         if n_draws > 0:
             present_fields.append("historical_draws")
@@ -610,6 +753,14 @@ class Lottery539Evaluator:
                 max_stars_when_ok=3,
                 force_insufficient_reason=force_reason,
             )
+            pred_history, live_recon_summary = update_and_reconcile_prediction_history(
+                existing_pred_history,
+                [],
+                [],
+                run_date=run_date,
+                top_confidence_stars=1,
+                top_stars_label="★☆☆☆☆",
+            )
             payload: dict[str, Any] = {
                 "schema_version": "1.0",
                 "target": self.target_name,
@@ -630,6 +781,8 @@ class Lottery539Evaluator:
                 },
                 "predictions": [],
                 "evaluation_summary": run_walk_forward_hit_backtest([]),
+                "live_reconciliation_summary": live_recon_summary,
+                "prediction_history": pred_history,
                 "historical_draws": [],
             }
             if save:
@@ -640,7 +793,6 @@ class Lottery539Evaluator:
         wheeled = generate_filtered_wheeled_picks(dims, pool_size=10, max_tickets=5)
         backtest = run_walk_forward_hit_backtest(merged_draws, min_history=20, max_eval_draws=60)
 
-        # Base statistical consistency score (honestly bounded: lottery is inherently random)
         normal_rate = dims.get("combined_normal_pass_rate") or 0.0
         coverage_rate = wheeled.get("pool_coverage_rate") or 0.0
         base_score = min(0.75, 0.35 + 0.25 * normal_rate + 0.15 * coverage_rate)
@@ -649,12 +801,11 @@ class Lottery539Evaluator:
             f"有效歷史開獎 {n_draws} 期（最新期別：{merged_draws[-1]['period']}）",
             "今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
         ]
-        if n_draws < 20:
-            force_insufficient = (
-                f"歷史開獎僅 {n_draws} 期，不足 20 期最低統計基準，無法建立可靠冷熱與遺漏分布"
-            )
-        else:
-            force_insufficient = None
+        force_insufficient = (
+            f"歷史開獎僅 {n_draws} 期，不足 20 期最低統計基準，無法建立可靠冷熱與遺漏分布"
+            if n_draws < 20
+            else None
+        )
 
         top_confidence = assess_confidence(
             base_score=base_score,
@@ -669,7 +820,6 @@ class Lottery539Evaluator:
             force_insufficient_reason=force_insufficient,
         )
 
-        # Attach standardized confidence fields to every prediction ticket
         predictions: list[dict[str, Any]] = []
         if top_confidence.data_status != DATA_STATUS_INSUFFICIENT:
             for t in wheeled["tickets"]:
@@ -688,7 +838,15 @@ class Lottery539Evaluator:
                 )
                 predictions.append({**t, **ticket_conf.to_dict()})
 
-        # Strip internal helper keys from serialized dimensions
+        pred_history, live_recon_summary = update_and_reconcile_prediction_history(
+            existing_pred_history,
+            merged_draws,
+            predictions,
+            run_date=run_date,
+            top_confidence_stars=top_confidence.confidence_stars,
+            top_stars_label=top_confidence.stars_label,
+        )
+
         public_dims = {k: v for k, v in dims.items() if not k.startswith("_")}
         public_wheeling = {k: v for k, v in wheeled.items() if k != "tickets"}
 
@@ -705,7 +863,8 @@ class Lottery539Evaluator:
             "wheeling_summary": public_wheeling,
             "predictions": predictions,
             "evaluation_summary": backtest,
-            # Persist up to last 300 draws so future runs retain 100+ window + walk-forward history
+            "live_reconciliation_summary": live_recon_summary,
+            "prediction_history": pred_history,
             "historical_draws": merged_draws[-300:],
         }
 

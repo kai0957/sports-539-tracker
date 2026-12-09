@@ -156,10 +156,10 @@ def _fetch_espn_injuries_map() -> tuple[dict[str, dict[str, Any]], bool]:
 
 def _fetch_recent_nba_schedule_context(
     target_date: str, lookback_days: int = 3
-) -> tuple[dict[str, int], dict[str, str]]:
-    """Scan past `lookback_days` ESPN scoreboards to compute rest_days & auto-settle yesterday."""
+) -> tuple[dict[str, int], dict[str, dict[str, Any]]]:
+    """Scan past `lookback_days` ESPN scoreboards to compute rest_days & auto-settle finished games."""
     last_played_days_ago: dict[str, int] = {}
-    settled_outcomes: dict[str, str] = {}
+    settled_outcomes: dict[str, dict[str, Any]] = {}
     try:
         base_dt = datetime.strptime(target_date, "%Y-%m-%d")
     except ValueError:
@@ -183,13 +183,17 @@ def _fetch_recent_nba_schedule_context(
                     tid = str((c.get("team") or {}).get("id") or "")
                     if tid and tid not in last_played_days_ago:
                         last_played_days_ago[tid] = delta
-            if delta == 1 and home_c and away_c:
+            if delta <= 2 and home_c and away_c:
                 done = bool(((comp.get("status") or {}).get("type") or {}).get("completed"))
                 if done:
                     hs = _num(home_c.get("score"))
                     as_ = _num(away_c.get("score"))
                     if hs is not None and as_ is not None and hs != as_:
-                        settled_outcomes[f"nba-{ev.get('id')}"] = "home" if hs > as_ else "away"
+                        settled_outcomes[f"nba-{ev.get('id')}"] = {
+                            "winner": "home" if hs > as_ else "away",
+                            "home_score": int(hs),
+                            "away_score": int(as_),
+                        }
     return last_played_days_ago, settled_outcomes
 
 
@@ -317,11 +321,15 @@ class NBAEvaluator(BaseSportEvaluator):
 
             status_done = bool(((comp.get("status") or {}).get("type") or {}).get("completed"))
             actual_winner = None
+            actual_h_score = None
+            actual_a_score = None
             if status_done:
                 h_sc = _num(home_c.get("score"))
                 a_sc = _num(away_c.get("score"))
                 if h_sc is not None and a_sc is not None and h_sc != a_sc:
                     actual_winner = "home" if h_sc > a_sc else "away"
+                    actual_h_score = int(h_sc)
+                    actual_a_score = int(a_sc)
 
             games.append(
                 {
@@ -346,6 +354,8 @@ class NBAEvaluator(BaseSportEvaluator):
                     "home_injury_notes": h_inj_notes,
                     "away_injury_notes": a_inj_notes,
                     "actual_winner": actual_winner,
+                    "actual_home_score": actual_h_score,
+                    "actual_away_score": actual_a_score,
                 }
             )
 

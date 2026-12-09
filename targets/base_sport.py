@@ -158,9 +158,15 @@ class BaseSportEvaluator(ABC):
 
         # Preserve actual outcome if already settled (e.g., from input/backfill)
         if game.get("actual_winner") in ("home", "away"):
-            result["actual_winner"] = game["actual_winner"]
+            w = str(game["actual_winner"])
+            result["actual_winner"] = w
+            result["actual_winner_team"] = home_team if w == "home" else away_team
+            if game.get("actual_home_score") is not None:
+                result["actual_home_score"] = game["actual_home_score"]
+            if game.get("actual_away_score") is not None:
+                result["actual_away_score"] = game["actual_away_score"]
             result["is_correct"] = (
-                predicted_winner_display == game["actual_winner"]
+                predicted_winner_display == w
                 if predicted_winner_display in ("home", "away")
                 else None
             )
@@ -171,7 +177,7 @@ class BaseSportEvaluator(ABC):
         self,
         existing_history: list[dict[str, Any]],
         new_predictions: list[dict[str, Any]],
-        settled_outcomes: dict[str, str],
+        settled_outcomes: dict[str, Any],
     ) -> list[dict[str, Any]]:
         """Merge predictions into historical ledger keyed by game_id without losing past records."""
         by_id: dict[str, dict[str, Any]] = {}
@@ -187,13 +193,37 @@ class BaseSportEvaluator(ABC):
             # Never overwrite an already-settled actual_winner with None
             if prev.get("actual_winner") in ("home", "away") and "actual_winner" not in pred:
                 merged["actual_winner"] = prev["actual_winner"]
+                if "actual_winner_team" in prev:
+                    merged["actual_winner_team"] = prev["actual_winner_team"]
+                if "actual_home_score" in prev:
+                    merged["actual_home_score"] = prev["actual_home_score"]
+                if "actual_away_score" in prev:
+                    merged["actual_away_score"] = prev["actual_away_score"]
             by_id[gid] = merged
 
-        for gid, winner in settled_outcomes.items():
-            if gid in by_id and winner in ("home", "away"):
-                by_id[gid]["actual_winner"] = winner
-                pred_w = by_id[gid].get("predicted_winner")
-                by_id[gid]["is_correct"] = (pred_w == winner) if pred_w in ("home", "away") else None
+        for gid, outcome in settled_outcomes.items():
+            if gid not in by_id:
+                continue
+            if isinstance(outcome, dict):
+                winner = outcome.get("winner")
+                h_sc = outcome.get("home_score")
+                a_sc = outcome.get("away_score")
+            else:
+                winner = outcome
+                h_sc = None
+                a_sc = None
+            if winner in ("home", "away"):
+                rec = by_id[gid]
+                rec["actual_winner"] = str(winner)
+                rec["actual_winner_team"] = (
+                    rec.get("home_team") if winner == "home" else rec.get("away_team")
+                )
+                if h_sc is not None:
+                    rec["actual_home_score"] = h_sc
+                if a_sc is not None:
+                    rec["actual_away_score"] = a_sc
+                pred_w = rec.get("predicted_winner")
+                rec["is_correct"] = (pred_w == winner) if pred_w in ("home", "away") else None
 
         # Keep chronological order (newest last) and bound to last 500 games to keep JSON compact
         ordered = sorted(
@@ -217,7 +247,7 @@ class BaseSportEvaluator(ABC):
             existing_history = []
 
         games: list[dict[str, Any]] = []
-        settled_outcomes: dict[str, str] = {}
+        settled_outcomes: dict[str, Any] = {}
         fetch_meta: dict[str, Any] = {
             "mode": "input_payload" if input_payload is not None else ("offline" if offline else "live_fetch"),
             "target_date": run_date,
@@ -230,11 +260,9 @@ class BaseSportEvaluator(ABC):
                 games = [g for g in raw_games if isinstance(g, dict)]
             raw_settled = input_payload.get("settled_outcomes", {})
             if isinstance(raw_settled, dict):
-                settled_outcomes = {
-                    str(k): str(v)
-                    for k, v in raw_settled.items()
-                    if v in ("home", "away")
-                }
+                for k, v in raw_settled.items():
+                    if v in ("home", "away") or (isinstance(v, dict) and v.get("winner") in ("home", "away")):
+                        settled_outcomes[str(k)] = v
             fetch_meta["source"] = input_payload.get("source", "local_input")
             fetch_meta["games_found"] = len(games)
         elif offline:
@@ -247,14 +275,18 @@ class BaseSportEvaluator(ABC):
             extra_settled = live_meta.pop("settled_outcomes", None)
             if isinstance(extra_settled, dict):
                 for k, v in extra_settled.items():
-                    if v in ("home", "away"):
-                        settled_outcomes[str(k)] = str(v)
+                    if v in ("home", "away") or (isinstance(v, dict) and v.get("winner") in ("home", "away")):
+                        settled_outcomes[str(k)] = v
             fetch_meta.update(live_meta)
             fetch_meta["games_found"] = len(games)
             # Extract any already-final games as settled outcomes
             for g in games:
                 if g.get("actual_winner") in ("home", "away") and g.get("game_id"):
-                    settled_outcomes[str(g["game_id"])] = str(g["actual_winner"])
+                    settled_outcomes[str(g["game_id"])] = {
+                        "winner": str(g["actual_winner"]),
+                        "home_score": g.get("actual_home_score"),
+                        "away_score": g.get("actual_away_score"),
+                    }
 
         predictions = [self._evaluate_single_game(g) for g in games]
         merged_history = self._merge_history(existing_history, predictions, settled_outcomes)

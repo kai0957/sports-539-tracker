@@ -14,6 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import render_report  # noqa: E402
 import run_target  # noqa: E402
 from targets.common import (  # noqa: E402
     DATA_STATUS_INSUFFICIENT,
@@ -22,7 +23,7 @@ from targets.common import (  # noqa: E402
     assess_confidence,
     format_stars,
 )
-from targets.lottery_539 import Lottery539Evaluator, SUM_MAX, SUM_MIN  # noqa: E402
+from targets.lottery_539 import Lottery539Evaluator, SUM_MAX, SUM_MIN, classify_539_prize  # noqa: E402
 from targets.mlb import MLBEvaluator  # noqa: E402
 from targets.nba import NBAEvaluator  # noqa: E402
 from targets.nhl import NHLEvaluator  # noqa: E402
@@ -204,6 +205,49 @@ class TestLottery539(unittest.TestCase):
             self.assertEqual(set(eval_sum["hit_distribution"].keys()), {"0", "1", "2", "3", "4", "5"})
             self.assertIsNotNone(eval_sum["ge_2_rate"])
             self.assertIsNotNone(eval_sum["ge_3_rate"])
+            self.assertEqual(len(eval_sum["recent_backtest_checks"]), 5)
+
+    def test_539_live_prediction_history_and_prize_reconciliation(self) -> None:
+        self.assertEqual(classify_539_prize(5), "頭獎 (5碼)")
+        self.assertEqual(classify_539_prize(2), "肆獎 (2碼)")
+        self.assertEqual(classify_539_prize(1), "未中獎")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ev = Lottery539Evaluator(Path(tmp) / "539.json")
+            draws_day1 = _make_deterministic_539_draws(105)
+            out1 = ev.run(
+                target_date="2026-12-08",
+                input_payload={"historical_draws": draws_day1},
+                save=True,
+            )
+            self.assertEqual(len(out1["prediction_history"]), 1)
+            self.assertFalse(out1["prediction_history"][0]["settled"])
+            issued_ticket_1 = out1["predictions"][0]["numbers"]
+
+            # Day 2: official draw arrives matching 3 numbers of ticket 1
+            next_draw = {
+                "period": "115000999",
+                "draw_date": "2026-12-09",
+                "numbers": sorted(issued_ticket_1[:3] + [x for x in range(1, 40) if x not in issued_ticket_1][:2]),
+            }
+            out2 = ev.run(
+                target_date="2026-12-09",
+                input_payload={"historical_draws": draws_day1 + [next_draw]},
+                save=True,
+            )
+            settled = [e for e in out2["prediction_history"] if e.get("settled")]
+            self.assertEqual(len(settled), 1)
+            self.assertEqual(settled[0]["actual_period"], "115000999")
+            self.assertGreaterEqual(settled[0]["best_hit_count"], 3)
+            self.assertEqual(settled[0]["ticket_checks"][0]["hit_count"], 3)
+            self.assertEqual(settled[0]["ticket_checks"][0]["prize_tier"], "參獎 (3碼)")
+            self.assertEqual(out2["live_reconciliation_summary"]["total_settled_draws"], 1)
+
+            md = render_report.build_markdown_summary({"539": out2, "mlb": None, "nba": None, "nhl": None})
+            html_out = render_report.build_html_page({"539": out2, "mlb": None, "nba": None, "nhl": None})
+            self.assertIn("115000999", md)
+            self.assertIn("參獎 (3碼)", md)
+            self.assertIn("實際預測開獎對獎表", html_out)
 
 
 class TestSportsBaselineEvaluators(unittest.TestCase):

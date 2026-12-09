@@ -84,6 +84,13 @@ jobs:
       - name: Render static HTML and README summary
         run: python render_report.py
 
+      - name: Send optional Gmail report (for Gemini @Gmail live reading)
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_TO: ${{ secrets.GMAIL_TO }}
+        run: python send_email.py
+
       - name: Commit updated data/*.json and rendered summary safely
         env:
           SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
