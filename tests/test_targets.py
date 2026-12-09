@@ -245,9 +245,19 @@ class TestLottery539(unittest.TestCase):
 
             md = render_report.build_markdown_summary({"539": out2, "mlb": None, "nba": None, "nhl": None})
             html_out = render_report.build_html_page({"539": out2, "mlb": None, "nba": None, "nhl": None})
+            today_json = render_report.build_today_payload({"539": out2, "mlb": None, "nba": None, "nhl": None})
+            history_json = render_report.build_history_payload({"539": out2, "mlb": None, "nba": None, "nhl": None})
+            today_html = render_report.build_today_html({"539": out2, "mlb": None, "nba": None, "nhl": None})
+            history_html = render_report.build_history_html({"539": out2, "mlb": None, "nba": None, "nhl": None})
             self.assertIn("115000999", md)
             self.assertIn("參獎 (3碼)", md)
             self.assertIn("實際預測開獎對獎表", html_out)
+            self.assertEqual(today_json["file_role"], "today_predictions")
+            self.assertEqual(history_json["file_role"], "reconciliation_history")
+            self.assertNotIn("historical_draws", today_json["targets"]["539"])
+            self.assertEqual(len(history_json["targets"]["539"]["settled_predictions"]), 1)
+            self.assertIn("當天預測資料", today_html)
+            self.assertIn("歷史開獎與賽果對獎紀錄檔", history_html)
 
 
 class TestSportsBaselineEvaluators(unittest.TestCase):

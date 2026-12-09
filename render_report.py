@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
-"""Render pure static HTML (docs/index.html) and README.md summary from data/*.json.
+"""Render two focused public files (today predictions + reconciliation history) plus overview page.
 
-Includes full draw-by-draw / game-by-game reconciliation tables:
-- 539: Live issued 5-ticket reconciliation against official Taiwan Lottery draws + recent walk-forward checks.
-- MLB / NBA / NHL: Settled game-by-game outcome reconciliation (predicted vs actual winner & final score).
+Outputs generated under `docs/` (for GitHub Pages & Gemini / Google Docs sync):
+- `docs/today.json` & `docs/today.html`: Compact today-only predictions (no bulky historical draw arrays).
+- `docs/history.json` & `docs/history.html`: Actual draw & settled game reconciliation log + cumulative stats.
+- `docs/index.html`: Combined dashboard linking to both files.
+- `docs/robots.txt`, `docs/sitemap.xml`, `docs/.nojekyll`
+- Updates the auto-summary block in `README.md`.
 
-This script NEVER fetches external APIs and NEVER modifies data/*.json.
+This script NEVER fetches external APIs and NEVER modifies `data/*.json`.
 """
 
 from __future__ import annotations
 
 import html
+import json
 from pathlib import Path
 from typing import Any
 
-from targets.common import load_json_file, now_taipei_iso
+from targets.common import load_json_file, now_taipei_iso, today_taipei_str
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 DOCS_DIR = ROOT / "docs"
 README_PATH = ROOT / "README.md"
 
+PAGES_BASE_URL = "https://kai0957.github.io/sports-539-tracker"
 START_MARKER = "<!-- DAILY_SUMMARY_START -->"
 END_MARKER = "<!-- DAILY_SUMMARY_END -->"
-
 TARGETS = ("539", "mlb", "nba", "nhl")
 
 
@@ -65,7 +69,7 @@ def _fmt_outcome_badge(rec: dict[str, Any]) -> str:
     return "⏭️ 跳過（1星未推）"
 
 
-def _settled_sport_records(ds: dict[str, Any], limit: int = 15) -> list[dict[str, Any]]:
+def _settled_sport_records(ds: dict[str, Any], limit: int = 30) -> list[dict[str, Any]]:
     history = ds.get("history") or []
     settled = [
         h for h in history if isinstance(h, dict) and h.get("actual_winner") in ("home", "away")
@@ -73,9 +77,434 @@ def _settled_sport_records(ds: dict[str, Any], limit: int = 15) -> list[dict[str
     return list(reversed(settled[-limit:]))
 
 
+def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str, Any]:
+    """Build compact today-only prediction JSON (small enough for any LLM / Docs sync)."""
+    updated_at = now_taipei_iso()
+    targets_out: dict[str, Any] = {}
+
+    d539 = datasets.get("539")
+    if d539:
+        dims = d539.get("dimensions_summary") or {}
+        targets_out["539"] = {
+            "target_date": d539.get("target_date"),
+            "updated_at_taipei": d539.get("updated_at_taipei"),
+            "data_status": d539.get("data_status"),
+            "confidence_stars": d539.get("confidence_stars"),
+            "stars_label": d539.get("stars_label"),
+            "confidence_reason": d539.get("confidence_reason"),
+            "missing_fields": d539.get("missing_fields", []),
+            "recommendation": d539.get("recommendation"),
+            "total_draws_analyzed": dims.get("total_draws", 0),
+            "candidate_pool": (d539.get("wheeling_summary") or {}).get("candidate_pool", []),
+            "predictions": [
+                {
+                    "ticket_index": t.get("ticket_index"),
+                    "numbers": t.get("numbers", []),
+                    "filter_metrics": t.get("filter_metrics", {}),
+                    "confidence_stars": t.get("confidence_stars"),
+                    "stars_label": t.get("stars_label"),
+                }
+                for t in (d539.get("predictions") or [])
+            ],
+        }
+
+    for name in ("mlb", "nba", "nhl"):
+        ds = datasets.get(name)
+        if not ds:
+            continue
+        compact_preds = []
+        for p in ds.get("predictions") or []:
+            compact_preds.append(
+                {
+                    "game_id": p.get("game_id"),
+                    "game_date": p.get("game_date"),
+                    "away_team": p.get("away_team"),
+                    "home_team": p.get("home_team"),
+                    "predicted_winner": p.get("predicted_winner"),
+                    "predicted_team": p.get("predicted_team"),
+                    "predicted_win_probability": p.get("predicted_win_probability"),
+                    "model_edge": (p.get("market_reference") or {}).get("model_edge"),
+                    "expected_score_ref": p.get("expected_score_ref"),
+                    "data_status": p.get("data_status"),
+                    "confidence_stars": p.get("confidence_stars"),
+                    "stars_label": p.get("stars_label"),
+                    "confidence_reason": p.get("confidence_reason"),
+                    "missing_fields": p.get("missing_fields", []),
+                    "recommendation": p.get("recommendation"),
+                }
+            )
+        targets_out[name] = {
+            "target_date": ds.get("target_date"),
+            "updated_at_taipei": ds.get("updated_at_taipei"),
+            "primary_kpi": "winner_accuracy",
+            "data_status": ds.get("data_status"),
+            "confidence_stars": ds.get("confidence_stars"),
+            "stars_label": ds.get("stars_label"),
+            "confidence_reason": ds.get("confidence_reason"),
+            "missing_fields": ds.get("missing_fields", []),
+            "recommendation": ds.get("recommendation"),
+            "predictions": compact_preds,
+        }
+
+    return {
+        "schema_version": "1.0",
+        "file_role": "today_predictions",
+        "generated_at_taipei": updated_at,
+        "targets": targets_out,
+    }
+
+
+def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str, Any]:
+    """Build compact reconciliation history JSON (actual 539 prize checks + settled sports games)."""
+    updated_at = now_taipei_iso()
+    targets_out: dict[str, Any] = {}
+
+    d539 = datasets.get("539")
+    if d539:
+        eval_s = d539.get("evaluation_summary") or {}
+        pred_hist = d539.get("prediction_history") or []
+        settled_539 = [e for e in pred_hist if isinstance(e, dict) and e.get("settled") is True]
+        pending_539 = [e for e in pred_hist if isinstance(e, dict) and not e.get("settled")]
+        targets_out["539"] = {
+            "updated_at_taipei": d539.get("updated_at_taipei"),
+            "live_reconciliation_summary": d539.get("live_reconciliation_summary") or {},
+            "settled_predictions": list(reversed(settled_539[-15:])),
+            "pending_predictions": pending_539,
+            "walk_forward_backtest_summary": {
+                "evaluated_draws": eval_s.get("evaluated_draws", 0),
+                "hit_distribution": eval_s.get("hit_distribution", {}),
+                "ge_2_rate": eval_s.get("ge_2_rate"),
+                "ge_3_rate": eval_s.get("ge_3_rate"),
+                "best_of_wheeled_ge_2_rate": eval_s.get("best_of_wheeled_ge_2_rate"),
+                "best_of_wheeled_ge_3_rate": eval_s.get("best_of_wheeled_ge_3_rate"),
+            },
+            "recent_backtest_checks": eval_s.get("recent_backtest_checks", []),
+        }
+
+    for name in ("mlb", "nba", "nhl"):
+        ds = datasets.get(name)
+        if not ds:
+            continue
+        settled_games = []
+        for rec in _settled_sport_records(ds, limit=30):
+            act_w = rec.get("actual_winner")
+            settled_games.append(
+                {
+                    "game_id": rec.get("game_id"),
+                    "game_date": rec.get("game_date"),
+                    "away_team": rec.get("away_team"),
+                    "home_team": rec.get("home_team"),
+                    "predicted_team": rec.get("predicted_team"),
+                    "actual_winner_team": rec.get("actual_winner_team")
+                    or (rec.get("home_team") if act_w == "home" else rec.get("away_team")),
+                    "actual_away_score": rec.get("actual_away_score"),
+                    "actual_home_score": rec.get("actual_home_score"),
+                    "confidence_stars": rec.get("confidence_stars"),
+                    "stars_label": rec.get("stars_label"),
+                    "is_correct": rec.get("is_correct"),
+                    "result_label": _fmt_outcome_badge(rec),
+                }
+            )
+        targets_out[name] = {
+            "updated_at_taipei": ds.get("updated_at_taipei"),
+            "evaluation_summary": ds.get("evaluation_summary") or {},
+            "settled_games": settled_games,
+        }
+
+    return {
+        "schema_version": "1.0",
+        "file_role": "reconciliation_history",
+        "generated_at_taipei": updated_at,
+        "targets": targets_out,
+    }
+
+
+def _html_shell(title: str, subtitle: str, body_html: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{_esc(title)}</title>
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; line-height: 1.6; color: #1f2937; background: #f9fafb; }}
+    h1, h2, h3 {{ color: #111827; }}
+    h3 {{ margin-top: 18px; font-size: 16px; }}
+    nav {{ margin: 12px 0 18px; display: flex; gap: 12px; flex-wrap: wrap; }}
+    nav a {{ text-decoration: none; padding: 6px 12px; border-radius: 6px; background: #e5e7eb; color: #111827; font-weight: 600; font-size: 14px; }}
+    nav a:hover {{ background: #d1d5db; }}
+    section {{ background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 20px; margin: 16px 0; overflow-x: auto; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }}
+    th, td {{ border: 1px solid #e5e7eb; padding: 7px 10px; text-align: left; }}
+    th {{ background: #f3f4f6; }}
+    code {{ background: #f3f4f6; padding: 2px 5px; border-radius: 4px; }}
+    .meta {{ color: #4b5563; font-size: 14px; }}
+  </style>
+</head>
+<body>
+  <h1>{_esc(title)}</h1>
+  <p class="meta">{_esc(subtitle)}</p>
+  <nav>
+    <a href="index.html">完整總覽</a>
+    <a href="today.html">當天預測資料</a>
+    <a href="history.html">歷史對獎紀錄檔</a>
+    <a href="today.json">today.json</a>
+    <a href="history.json">history.json</a>
+  </nav>
+  {body_html}
+</body>
+</html>
+"""
+
+
+def _render_overview_html(datasets: dict[str, dict[str, Any] | None]) -> str:
+    rows: list[str] = []
+    for name in TARGETS:
+        d = datasets.get(name) or {}
+        missing = ", ".join(d.get("missing_fields", [])) or "-"
+        rows.append(
+            "<tr>"
+            f"<td><strong>{_esc(name.upper())}</strong></td>"
+            f"<td>{_esc(d.get('target_date', '-'))}</td>"
+            f"<td><code>{_esc(d.get('data_status', 'insufficient_data'))}</code></td>"
+            f"<td>{_esc(d.get('confidence_stars', 1))} ({_esc(d.get('stars_label', '★☆☆☆☆'))})</td>"
+            f"<td>{len(d.get('predictions', []))}</td>"
+            f"<td>{_esc(missing)}</td>"
+            f"<td>{_esc(d.get('recommendation', '建議跳過'))}</td>"
+            "</tr>"
+        )
+    return (
+        "<section><h2>四項目狀態總表</h2>"
+        "<table><thead><tr><th>項目</th><th>目標日期</th><th>狀態</th><th>星度</th><th>場次／注數</th><th>缺漏欄位</th><th>建議</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></section>"
+    )
+
+
+def _render_today_sections_html(datasets: dict[str, dict[str, Any] | None]) -> str:
+    sections: list[str] = [_render_overview_html(datasets)]
+
+    d539 = datasets.get("539")
+    if d539:
+        ticket_rows = []
+        for t in d539.get("predictions", []):
+            fm = t.get("filter_metrics") or {}
+            ticket_rows.append(
+                "<tr>"
+                f"<td>#{_esc(t.get('ticket_index'))}</td>"
+                f"<td><code>{_esc(_fmt_balls(t.get('numbers')))}</code></td>"
+                f"<td>{_esc(fm.get('odd_even', '-'))}</td>"
+                f"<td>{_esc(fm.get('big_small', '-'))}</td>"
+                f"<td>{_esc(fm.get('sum', '-'))}</td>"
+                f"<td>{_esc(t.get('confidence_stars'))} ({_esc(t.get('stars_label'))})</td>"
+                "</tr>"
+            )
+        t_table = (
+            "<table><thead><tr><th>注次</th><th>選號</th><th>奇偶比</th><th>大小比</th><th>和值</th><th>星度</th></tr></thead>"
+            f"<tbody>{''.join(ticket_rows)}</tbody></table>"
+            if ticket_rows
+            else "<p>目前無有效推薦注組。</p>"
+        )
+        sections.append(
+            "<section>"
+            f"<h2>今彩 539 當天預測（更新：{_esc(d539.get('updated_at_taipei', '-'))}）</h2>"
+            f"<p><strong>狀態：</strong><code>{_esc(d539.get('data_status'))}</code> ｜ "
+            f"<strong>星度：</strong>{_esc(d539.get('confidence_stars'))}/5（{_esc(d539.get('stars_label'))}）</p>"
+            f"<p><strong>說明：</strong>{_esc(d539.get('confidence_reason'))}</p>"
+            f"{t_table}</section>"
+        )
+
+    for name in ("mlb", "nba", "nhl"):
+        ds = datasets.get(name)
+        if not ds:
+            continue
+        rows = []
+        for p in ds.get("predictions", []):
+            matchup = f"{p.get('away_team')} @ {p.get('home_team')}"
+            winner = p.get("predicted_team") or "建議跳過"
+            prob = _fmt_pct(p.get("predicted_win_probability"))
+            edge = _fmt_signed_pct((p.get("market_reference") or {}).get("model_edge"))
+            sr = p.get("expected_score_ref") or {}
+            score_vals = [
+                v for k, v in sr.items() if k.endswith("_ref") and k != "projected_pace_ref"
+            ]
+            score_txt = f"主 {score_vals[0]} : 客 {score_vals[1]}" if len(score_vals) >= 2 else "-"
+            miss = ", ".join(p.get("missing_fields") or []) or "-"
+            rows.append(
+                "<tr>"
+                f"<td>{_esc(matchup)}</td>"
+                f"<td><strong>{_esc(winner)}</strong></td>"
+                f"<td>{_esc(prob)}</td>"
+                f"<td>{_esc(edge)}</td>"
+                f"<td>{_esc(score_txt)}</td>"
+                f"<td><code>{_esc(p.get('data_status'))}</code></td>"
+                f"<td>{_esc(p.get('confidence_stars'))} ({_esc(p.get('stars_label'))})</td>"
+                f"<td>{_esc(miss)}</td>"
+                "</tr>"
+            )
+        g_table = (
+            "<table><thead><tr><th>對戰（客 @ 主）</th><th>預測勝方</th><th>勝率</th><th>市場邊際</th>"
+            "<th>參考比分（非主 KPI）</th><th>狀態</th><th>星度</th><th>缺漏</th></tr></thead>"
+            f"<tbody>{''.join(rows)}</tbody></table>"
+            if rows
+            else "<p>當日無賽事或資料不足（建議跳過）。</p>"
+        )
+        sections.append(
+            "<section>"
+            f"<h2>{_esc(name.upper())} 當天預測（美東賽程日：{_esc(ds.get('target_date', '-'))}｜更新：{_esc(ds.get('updated_at_taipei', '-'))}）</h2>"
+            f"<p><strong>狀態：</strong><code>{_esc(ds.get('data_status'))}</code> ｜ "
+            f"<strong>星度：</strong>{_esc(ds.get('confidence_stars'))}/5（{_esc(ds.get('stars_label'))}）</p>"
+            f"<p><strong>說明：</strong>{_esc(ds.get('confidence_reason'))}</p>"
+            f"{g_table}</section>"
+        )
+    return "".join(sections)
+
+
+def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) -> str:
+    sections: list[str] = []
+
+    d539 = datasets.get("539")
+    if d539:
+        eval_s = d539.get("evaluation_summary") or {}
+        pred_hist = d539.get("prediction_history") or []
+        settled_539 = [e for e in pred_hist if isinstance(e, dict) and e.get("settled") is True]
+        live_sum = d539.get("live_reconciliation_summary") or {}
+
+        live_blocks: list[str] = ["<h3>實際預測開獎對獎表</h3>"]
+        if settled_539:
+            live_blocks.append(
+                f"<p>累計已對獎 {_esc(live_sum.get('total_settled_draws', 0))} 期（{_esc(live_sum.get('total_tickets_evaluated', 0))} 注）："
+                f"單注 &gt;=2 碼 {_esc(_fmt_pct(live_sum.get('ticket_ge_2_rate')))}、5 注組最佳 &gt;=2 碼 {_esc(_fmt_pct(live_sum.get('best_of_wheeled_ge_2_rate')))}</p>"
+            )
+            for entry in reversed(settled_539[-10:]):
+                c_rows = []
+                for chk in entry.get("ticket_checks", []):
+                    c_rows.append(
+                        "<tr>"
+                        f"<td>#{_esc(chk.get('ticket_index'))}</td>"
+                        f"<td><code>{_esc(_fmt_balls(chk.get('numbers')))}</code></td>"
+                        f"<td><code>{_esc(_fmt_balls(chk.get('matched_numbers')))}</code></td>"
+                        f"<td>{_esc(chk.get('hit_count'))}</td>"
+                        f"<td><strong>{_esc(chk.get('prize_tier'))}</strong></td>"
+                        "</tr>"
+                    )
+                live_blocks.append(
+                    f"<p><strong>第 <code>{_esc(entry.get('actual_period'))}</code> 期（{_esc(entry.get('actual_draw_date'))}）</strong>｜"
+                    f"開獎號碼：<code>{_esc(_fmt_balls(entry.get('actual_numbers')))}</code>｜"
+                    f"最佳：<strong>{_esc(entry.get('best_prize_tier'))}</strong>（中 {_esc(entry.get('best_hit_count'))} 碼）</p>"
+                    "<table><thead><tr><th>注次</th><th>當時推薦號碼</th><th>對中號碼</th><th>中幾碼</th><th>獎項</th></tr></thead>"
+                    f"<tbody>{''.join(c_rows)}</tbody></table>"
+                )
+        else:
+            live_blocks.append(
+                f"<p>目前有 {_esc(live_sum.get('pending_draws', 0))} 期已發出之預測等待台彩下一期開獎後自動對獎。</p>"
+            )
+
+        recent_bt = eval_s.get("recent_backtest_checks") or []
+        bt_html = ""
+        if recent_bt:
+            bt_rows = []
+            for chk in recent_bt:
+                t1 = (chk.get("ticket_checks") or [{}])[0]
+                bt_rows.append(
+                    "<tr>"
+                    f"<td><code>{_esc(chk.get('actual_period'))}</code></td>"
+                    f"<td>{_esc(chk.get('actual_draw_date'))}</td>"
+                    f"<td><code>{_esc(_fmt_balls(chk.get('actual_numbers')))}</code></td>"
+                    f"<td><code>{_esc(_fmt_balls(t1.get('numbers')))}</code></td>"
+                    f"<td><code>{_esc(_fmt_balls(t1.get('matched_numbers')))}</code></td>"
+                    f"<td>{_esc(chk.get('best_prize_tier'))}（中 {_esc(chk.get('best_hit_count'))} 碼）</td>"
+                    "</tr>"
+                )
+            bt_html = (
+                "<h3>近 5 期無前視回測逐期對獎對照</h3>"
+                f"<p>歷史回測（{_esc(eval_s.get('evaluated_draws', 0))} 期）：單注 &gt;=2 碼 {_esc(_fmt_pct(eval_s.get('ge_2_rate')))}、&gt;=3 碼 {_esc(_fmt_pct(eval_s.get('ge_3_rate')))}；"
+                f"5 注縮水組最佳 &gt;=2 碼 {_esc(_fmt_pct(eval_s.get('best_of_wheeled_ge_2_rate')))}</p>"
+                "<table><thead><tr><th>開獎期別</th><th>開獎日期</th><th>實際開獎號碼</th><th>Top-1 推薦</th><th>對中號碼</th><th>5 注最佳成績</th></tr></thead>"
+                f"<tbody>{''.join(bt_rows)}</tbody></table>"
+            )
+
+        sections.append(
+            "<section>"
+            f"<h2>今彩 539 對獎紀錄（更新：{_esc(d539.get('updated_at_taipei', '-'))}）</h2>"
+            f"{''.join(live_blocks)}{bt_html}</section>"
+        )
+
+    for name in ("mlb", "nba", "nhl"):
+        ds = datasets.get(name)
+        if not ds:
+            continue
+        ev = ds.get("evaluation_summary") or {}
+        acc_text = (
+            f"{_fmt_pct(ev.get('winner_accuracy'))} ({ev.get('correct_picks')}/{ev.get('total_evaluated')}，Brier={ev.get('brier_score')})"
+            if ev.get("total_evaluated")
+            else "尚無已結算樣本"
+        )
+        settled = _settled_sport_records(ds, limit=30)
+        s_rows = []
+        for rec in settled:
+            matchup = f"{rec.get('away_team')} @ {rec.get('home_team')}"
+            pred_t = rec.get("predicted_team") or "跳過"
+            act_w = rec.get("actual_winner")
+            act_t = rec.get("actual_winner_team") or (
+                rec.get("home_team") if act_w == "home" else rec.get("away_team")
+            )
+            s_rows.append(
+                "<tr>"
+                f"<td><code>{_esc(rec.get('game_date', '-'))}</code></td>"
+                f"<td>{_esc(matchup)}</td>"
+                f"<td>{_esc(pred_t)}</td>"
+                f"<td><strong>{_esc(act_t)}</strong></td>"
+                f"<td>{_esc(_fmt_final_score(rec))}</td>"
+                f"<td>{_esc(rec.get('confidence_stars', 1))} ({_esc(rec.get('stars_label', '★☆☆☆☆'))})</td>"
+                f"<td>{_esc(_fmt_outcome_badge(rec))}</td>"
+                "</tr>"
+            )
+        s_table = (
+            "<table><thead><tr><th>賽程日</th><th>對戰（客 @ 主）</th><th>當時預測</th><th>實際勝方</th>"
+            "<th>終場比分</th><th>原評星度</th><th>對獎結果</th></tr></thead>"
+            f"<tbody>{''.join(s_rows)}</tbody></table>"
+            if s_rows
+            else "<p>目前尚無已終場結算之追蹤賽事。</p>"
+        )
+        sections.append(
+            "<section>"
+            f"<h2>{_esc(name.upper())} 賽果對獎紀錄（累計勝負準確率：{_esc(acc_text)}）</h2>"
+            f"{s_table}</section>"
+        )
+
+    return "".join(sections)
+
+
+def build_today_html(datasets: dict[str, dict[str, Any] | None]) -> str:
+    return _html_shell(
+        "sports-539-tracker｜當天預測資料",
+        f"更新時間（Asia/Taipei）：{now_taipei_iso()} ｜ 本頁僅含當日預測與星度評級（缺關鍵欄位強制 1 顆星）。",
+        _render_today_sections_html(datasets),
+    )
+
+
+def build_history_html(datasets: dict[str, dict[str, Any] | None]) -> str:
+    return _html_shell(
+        "sports-539-tracker｜歷史開獎與賽果對獎紀錄檔",
+        f"更新時間（Asia/Taipei）：{now_taipei_iso()} ｜ 本頁專門記錄 539 實際開獎對獎明細與 MLB/NBA/NHL 已終場勝負結算。",
+        _render_history_sections_html(datasets),
+    )
+
+
+def build_html_page(datasets: dict[str, dict[str, Any] | None]) -> str:
+    return _html_shell(
+        "sports-539-tracker 每日純數據基準與對獎總覽",
+        f"頁面產生時間（Asia/Taipei）：{now_taipei_iso()} ｜ 四項目各自獨立計算，資料不足或未鎖定關鍵欄位一律強制降級為 1 顆星。",
+        _render_today_sections_html(datasets) + _render_history_sections_html(datasets),
+    )
+
+
 def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
     lines: list[str] = [
         f"## 最新評估與對獎總覽（自動更新：{now_taipei_iso()}）",
+        "",
+        f"- **當天預測資料**：[today.html]({PAGES_BASE_URL}/today.html) ｜ [today.json]({PAGES_BASE_URL}/today.json)",
+        f"- **歷史對獎紀錄檔**：[history.html]({PAGES_BASE_URL}/history.html) ｜ [history.json]({PAGES_BASE_URL}/history.json)",
         "",
         "| 項目 | 目標日期 | 狀態 (`data_status`) | 信心星度 | 場次／注數 | 缺漏欄位 | 建議 |",
         "|------|----------|----------------------|----------|------------|----------|------|",
@@ -95,7 +524,6 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
             f"{len(d.get('predictions', []))} | {missing} | {d.get('recommendation', '-')} |"
         )
 
-    # 539 details + live reconciliation + recent walk-forward checks
     d539 = datasets.get("539")
     if d539:
         lines.append("")
@@ -104,12 +532,6 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
             f"- 狀態：`{d539.get('data_status')}`｜星度：{d539.get('confidence_stars')}/5（{d539.get('stars_label')}）"
         )
         lines.append(f"- 理由：{d539.get('confidence_reason', '-')}")
-        dims = d539.get("dimensions_summary") or {}
-        if dims:
-            wc = dims.get("window_counts") or {}
-            lines.append(
-                f"- 歷史樣本：共 {dims.get('total_draws', 0)} 期（近20={wc.get('last_20', 0)} / 近50={wc.get('last_50', 0)} / 近100={wc.get('last_100', 0)}）"
-            )
         eval_s = d539.get("evaluation_summary") or {}
         if eval_s.get("evaluated_draws"):
             lines.append(
@@ -130,18 +552,12 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                     f"{t.get('confidence_stars')} ({t.get('stars_label')}) |"
                 )
 
-        # Live prediction_history reconciliation
         pred_hist = d539.get("prediction_history") or []
         settled_539 = [e for e in pred_hist if isinstance(e, dict) and e.get("settled") is True]
         live_sum = d539.get("live_reconciliation_summary") or {}
         lines.append("")
         lines.append("#### 539 實際預測開獎對獎表")
         if settled_539:
-            lines.append(
-                f"- 累計已對獎 {live_sum.get('total_settled_draws', 0)} 期（共 {live_sum.get('total_tickets_evaluated', 0)} 注）："
-                f"單注 `>=2` 碼 {_fmt_pct(live_sum.get('ticket_ge_2_rate'))}、5 注組最佳 `>=2` 碼 {_fmt_pct(live_sum.get('best_of_wheeled_ge_2_rate'))}"
-            )
-            lines.append("")
             for entry in reversed(settled_539[-5:]):
                 lines.append(
                     f"- **第 `{entry.get('actual_period')}` 期（{entry.get('actual_draw_date')}）**｜"
@@ -157,12 +573,10 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                     )
                 lines.append("")
         else:
-            pending_cnt = live_sum.get("pending_draws", 0)
             lines.append(
-                f"- 目前有 {pending_cnt} 期已發出之預測等待台彩下一期開獎後自動對獎（已鎖定於 `prediction_history`，開獎後下次排程即自動結算）。"
+                f"- 目前有 {live_sum.get('pending_draws', 0)} 期已發出之預測等待台彩下一期開獎後自動對獎。"
             )
 
-        # Recent walk-forward draw-by-draw verification
         recent_bt = eval_s.get("recent_backtest_checks") or []
         if recent_bt:
             lines.append("")
@@ -177,7 +591,6 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                     f"`{_fmt_balls(t1.get('matched_numbers'))}` | {chk.get('best_prize_tier')}（中 {chk.get('best_hit_count')} 碼） |"
                 )
 
-    # Sports details + settled game-by-game reconciliation
     for name in ("mlb", "nba", "nhl"):
         ds = datasets.get(name)
         if not ds:
@@ -189,7 +602,6 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
         lines.append(
             f"- 狀態：`{ds.get('data_status')}`｜星度：{ds.get('confidence_stars')}/5（{ds.get('stars_label')}）"
         )
-        lines.append(f"- 理由：{ds.get('confidence_reason', '-')}")
         ev = ds.get("evaluation_summary") or {}
         if ev.get("total_evaluated"):
             lines.append(
@@ -236,249 +648,13 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                     f"{_fmt_outcome_badge(rec)} |"
                 )
         else:
-            lines.append("- 目前尚無已終場結算之追蹤賽事（待已記錄場次打完後自動回填比對）。")
+            lines.append("- 目前尚無已終場結算之追蹤賽事。")
 
     return "\n".join(lines)
 
 
-def build_html_page(datasets: dict[str, dict[str, Any] | None]) -> str:
-    updated_now = now_taipei_iso()
-    overview_rows: list[str] = []
-    for name in TARGETS:
-        d = datasets.get(name) or {}
-        missing = ", ".join(d.get("missing_fields", [])) or "-"
-        overview_rows.append(
-            "<tr>"
-            f"<td><strong>{_esc(name.upper())}</strong></td>"
-            f"<td>{_esc(d.get('target_date', '-'))}</td>"
-            f"<td><code>{_esc(d.get('data_status', 'insufficient_data'))}</code></td>"
-            f"<td>{_esc(d.get('confidence_stars', 1))} ({_esc(d.get('stars_label', '★☆☆☆☆'))})</td>"
-            f"<td>{len(d.get('predictions', []))}</td>"
-            f"<td>{_esc(missing)}</td>"
-            f"<td>{_esc(d.get('recommendation', '建議跳過'))}</td>"
-            "</tr>"
-        )
-
-    sections: list[str] = []
-
-    # 539 section
-    d539 = datasets.get("539")
-    if d539:
-        eval_s = d539.get("evaluation_summary") or {}
-        ticket_rows = []
-        for t in d539.get("predictions", []):
-            fm = t.get("filter_metrics") or {}
-            ticket_rows.append(
-                "<tr>"
-                f"<td>#{_esc(t.get('ticket_index'))}</td>"
-                f"<td><code>{_esc(_fmt_balls(t.get('numbers')))}</code></td>"
-                f"<td>{_esc(fm.get('odd_even', '-'))}</td>"
-                f"<td>{_esc(fm.get('big_small', '-'))}</td>"
-                f"<td>{_esc(fm.get('sum', '-'))}</td>"
-                f"<td>{_esc(t.get('confidence_stars'))} ({_esc(t.get('stars_label'))})</td>"
-                "</tr>"
-            )
-        ticket_table = (
-            "<h3>當期 5 注縮水選號</h3>"
-            "<table><thead><tr><th>注次</th><th>選號</th><th>奇偶比</th><th>大小比</th><th>和值</th><th>星度</th></tr></thead>"
-            f"<tbody>{''.join(ticket_rows)}</tbody></table>"
-            if ticket_rows
-            else "<p>目前無有效推薦注組。</p>"
-        )
-
-        # Live reconciliation HTML
-        pred_hist = d539.get("prediction_history") or []
-        settled_539 = [e for e in pred_hist if isinstance(e, dict) and e.get("settled") is True]
-        live_sum = d539.get("live_reconciliation_summary") or {}
-        live_recon_blocks: list[str] = ["<h3>實際預測開獎對獎表</h3>"]
-        if settled_539:
-            live_recon_blocks.append(
-                f"<p>累計已對獎 {_esc(live_sum.get('total_settled_draws', 0))} 期（{_esc(live_sum.get('total_tickets_evaluated', 0))} 注）："
-                f"單注 &gt;=2 碼 {_esc(_fmt_pct(live_sum.get('ticket_ge_2_rate')))}、5 注組最佳 &gt;=2 碼 {_esc(_fmt_pct(live_sum.get('best_of_wheeled_ge_2_rate')))}</p>"
-            )
-            for entry in reversed(settled_539[-5:]):
-                c_rows = []
-                for chk in entry.get("ticket_checks", []):
-                    c_rows.append(
-                        "<tr>"
-                        f"<td>#{_esc(chk.get('ticket_index'))}</td>"
-                        f"<td><code>{_esc(_fmt_balls(chk.get('numbers')))}</code></td>"
-                        f"<td><code>{_esc(_fmt_balls(chk.get('matched_numbers')))}</code></td>"
-                        f"<td>{_esc(chk.get('hit_count'))}</td>"
-                        f"<td><strong>{_esc(chk.get('prize_tier'))}</strong></td>"
-                        "</tr>"
-                    )
-                live_recon_blocks.append(
-                    f"<p><strong>第 <code>{_esc(entry.get('actual_period'))}</code> 期（{_esc(entry.get('actual_draw_date'))}）</strong>｜"
-                    f"開獎號碼：<code>{_esc(_fmt_balls(entry.get('actual_numbers')))}</code>｜"
-                    f"最佳：<strong>{_esc(entry.get('best_prize_tier'))}</strong>（中 {_esc(entry.get('best_hit_count'))} 碼）</p>"
-                    "<table><thead><tr><th>注次</th><th>當時推薦號碼</th><th>對中號碼</th><th>中幾碼</th><th>獎項</th></tr></thead>"
-                    f"<tbody>{''.join(c_rows)}</tbody></table>"
-                )
-        else:
-            live_recon_blocks.append(
-                f"<p>目前有 {_esc(live_sum.get('pending_draws', 0))} 期已發出之預測等待台彩下一期開獎後自動對獎。</p>"
-            )
-
-        # Recent backtest checks HTML
-        recent_bt = eval_s.get("recent_backtest_checks") or []
-        bt_html = ""
-        if recent_bt:
-            bt_rows = []
-            for chk in recent_bt:
-                t1 = (chk.get("ticket_checks") or [{}])[0]
-                bt_rows.append(
-                    "<tr>"
-                    f"<td><code>{_esc(chk.get('actual_period'))}</code></td>"
-                    f"<td>{_esc(chk.get('actual_draw_date'))}</td>"
-                    f"<td><code>{_esc(_fmt_balls(chk.get('actual_numbers')))}</code></td>"
-                    f"<td><code>{_esc(_fmt_balls(t1.get('numbers')))}</code></td>"
-                    f"<td><code>{_esc(_fmt_balls(t1.get('matched_numbers')))}</code></td>"
-                    f"<td>{_esc(chk.get('best_prize_tier'))}（中 {_esc(chk.get('best_hit_count'))} 碼）</td>"
-                    "</tr>"
-                )
-            bt_html = (
-                "<h3>近 5 期無前視回測逐期對獎對照</h3>"
-                "<table><thead><tr><th>開獎期別</th><th>開獎日期</th><th>實際開獎號碼</th><th>Top-1 推薦</th><th>對中號碼</th><th>5 注最佳成績</th></tr></thead>"
-                f"<tbody>{''.join(bt_rows)}</tbody></table>"
-            )
-
-        sections.append(
-            "<section>"
-            f"<h2>今彩 539（更新：{_esc(d539.get('updated_at_taipei', '-'))}）</h2>"
-            f"<p><strong>狀態：</strong><code>{_esc(d539.get('data_status'))}</code> ｜ "
-            f"<strong>星度：</strong>{_esc(d539.get('confidence_stars'))}/5（{_esc(d539.get('stars_label'))}）</p>"
-            f"<p><strong>說明：</strong>{_esc(d539.get('confidence_reason'))}</p>"
-            f"<p><strong>無前視回測（{_esc(eval_s.get('evaluated_draws', 0))} 期）：</strong>"
-            f"單注 &gt;=2 碼 {_esc(_fmt_pct(eval_s.get('ge_2_rate')))}、&gt;=3 碼 {_esc(_fmt_pct(eval_s.get('ge_3_rate')))}；"
-            f"5 注縮水組最佳 &gt;=2 碼 {_esc(_fmt_pct(eval_s.get('best_of_wheeled_ge_2_rate')))}</p>"
-            f"{ticket_table}"
-            f"{''.join(live_recon_blocks)}"
-            f"{bt_html}"
-            "</section>"
-        )
-
-    # Sports sections
-    for name in ("mlb", "nba", "nhl"):
-        ds = datasets.get(name)
-        if not ds:
-            continue
-        ev = ds.get("evaluation_summary") or {}
-        rows = []
-        for p in ds.get("predictions", []):
-            matchup = f"{p.get('away_team')} @ {p.get('home_team')}"
-            winner = p.get("predicted_team") or "建議跳過"
-            prob = _fmt_pct(p.get("predicted_win_probability"))
-            edge = _fmt_signed_pct((p.get("market_reference") or {}).get("model_edge"))
-            sr = p.get("expected_score_ref") or {}
-            score_vals = [
-                v for k, v in sr.items() if k.endswith("_ref") and k != "projected_pace_ref"
-            ]
-            score_txt = f"主 {score_vals[0]} : 客 {score_vals[1]}" if len(score_vals) >= 2 else "-"
-            miss = ", ".join(p.get("missing_fields") or []) or "-"
-            rows.append(
-                "<tr>"
-                f"<td>{_esc(matchup)}</td>"
-                f"<td><strong>{_esc(winner)}</strong></td>"
-                f"<td>{_esc(prob)}</td>"
-                f"<td>{_esc(edge)}</td>"
-                f"<td>{_esc(score_txt)}</td>"
-                f"<td><code>{_esc(p.get('data_status'))}</code></td>"
-                f"<td>{_esc(p.get('confidence_stars'))} ({_esc(p.get('stars_label'))})</td>"
-                f"<td>{_esc(miss)}</td>"
-                "</tr>"
-            )
-        games_table = (
-            "<h3>當日賽事預測</h3>"
-            "<table><thead><tr><th>對戰（客 @ 主）</th><th>預測勝方</th><th>勝率</th><th>市場邊際</th>"
-            "<th>參考比分（非主 KPI）</th><th>狀態</th><th>星度</th><th>缺漏</th></tr></thead>"
-            f"<tbody>{''.join(rows)}</tbody></table>"
-            if rows
-            else "<p>當日無賽事或資料不足（建議跳過）。</p>"
-        )
-
-        settled = _settled_sport_records(ds, limit=15)
-        settled_rows = []
-        for rec in settled:
-            matchup = f"{rec.get('away_team')} @ {rec.get('home_team')}"
-            pred_t = rec.get("predicted_team") or "跳過"
-            act_w = rec.get("actual_winner")
-            act_t = rec.get("actual_winner_team") or (
-                rec.get("home_team") if act_w == "home" else rec.get("away_team")
-            )
-            settled_rows.append(
-                "<tr>"
-                f"<td><code>{_esc(rec.get('game_date', '-'))}</code></td>"
-                f"<td>{_esc(matchup)}</td>"
-                f"<td>{_esc(pred_t)}</td>"
-                f"<td><strong>{_esc(act_t)}</strong></td>"
-                f"<td>{_esc(_fmt_final_score(rec))}</td>"
-                f"<td>{_esc(rec.get('confidence_stars', 1))} ({_esc(rec.get('stars_label', '★☆☆☆☆'))})</td>"
-                f"<td>{_esc(_fmt_outcome_badge(rec))}</td>"
-                "</tr>"
-            )
-        settled_table = (
-            "<h3>近期已結算賽果逐場對獎表</h3>"
-            "<table><thead><tr><th>賽程日</th><th>對戰（客 @ 主）</th><th>當時預測</th><th>實際勝方</th>"
-            "<th>終場比分</th><th>原評星度</th><th>對獎結果</th></tr></thead>"
-            f"<tbody>{''.join(settled_rows)}</tbody></table>"
-            if settled_rows
-            else "<h3>近期已結算賽果逐場對獎表</h3><p>目前尚無已終場結算之追蹤賽事（待已記錄場次打完後自動回填比對）。</p>"
-        )
-
-        acc_text = (
-            f"{_fmt_pct(ev.get('winner_accuracy'))} ({ev.get('correct_picks')}/{ev.get('total_evaluated')})"
-            if ev.get("total_evaluated")
-            else "尚無已結算樣本"
-        )
-        sections.append(
-            "<section>"
-            f"<h2>{_esc(name.upper())}（美東賽程日：{_esc(ds.get('target_date', '-'))}｜更新：{_esc(ds.get('updated_at_taipei', '-'))}）</h2>"
-            f"<p><strong>狀態：</strong><code>{_esc(ds.get('data_status'))}</code> ｜ "
-            f"<strong>星度：</strong>{_esc(ds.get('confidence_stars'))}/5（{_esc(ds.get('stars_label'))}） ｜ "
-            f"<strong>歷史勝負準確率：</strong>{_esc(acc_text)}</p>"
-            f"<p><strong>說明：</strong>{_esc(ds.get('confidence_reason'))}</p>"
-            f"{games_table}"
-            f"{settled_table}"
-            "</section>"
-        )
-
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sports-539-tracker 每日純數據基準與對獎總覽</title>
-  <style>
-    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; line-height: 1.6; color: #1f2937; background: #f9fafb; }}
-    h1, h2, h3 {{ color: #111827; }}
-    h3 {{ margin-top: 18px; font-size: 16px; }}
-    section {{ background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 20px; margin: 16px 0; overflow-x: auto; }}
-    table {{ width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }}
-    th, td {{ border: 1px solid #e5e7eb; padding: 7px 10px; text-align: left; }}
-    th {{ background: #f3f4f6; }}
-    code {{ background: #f3f4f6; padding: 2px 5px; border-radius: 4px; }}
-    .meta {{ color: #4b5563; font-size: 14px; }}
-  </style>
-</head>
-<body>
-  <h1>sports-539-tracker 每日純數據基準與對獎總覽</h1>
-  <p class="meta">頁面產生時間（Asia/Taipei）：{_esc(updated_now)} ｜ 四項目各自獨立計算，資料不足或未鎖定關鍵欄位一律強制降級為 1 顆星。</p>
-  <section>
-    <h2>四項目總表</h2>
-    <table>
-      <thead>
-        <tr><th>項目</th><th>目標日期</th><th>狀態</th><th>星度</th><th>場次／注數</th><th>缺漏欄位</th><th>建議</th></tr>
-      </thead>
-      <tbody>
-        {''.join(overview_rows)}
-      </tbody>
-    </table>
-  </section>
-  {''.join(sections)}
-</body>
-</html>
-"""
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def update_readme(md_summary: str) -> None:
@@ -500,6 +676,28 @@ def main() -> int:
     datasets = {name: load_json_file(DATA_DIR / f"{name}.json") for name in TARGETS}
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    (DOCS_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {PAGES_BASE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    today_str = today_taipei_str()
+    sitemap_urls = ["index.html", "today.html", "history.html"]
+    sitemap_items = "\n".join(
+        f"  <url><loc>{PAGES_BASE_URL}/{u}</loc><lastmod>{today_str}</lastmod></url>"
+        for u in sitemap_urls
+    )
+    (DOCS_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{sitemap_items}\n"
+        "</urlset>\n",
+        encoding="utf-8",
+    )
+
+    _write_json(DOCS_DIR / "today.json", build_today_payload(datasets))
+    _write_json(DOCS_DIR / "history.json", build_history_payload(datasets))
+    (DOCS_DIR / "today.html").write_text(build_today_html(datasets), encoding="utf-8")
+    (DOCS_DIR / "history.html").write_text(build_history_html(datasets), encoding="utf-8")
     (DOCS_DIR / "index.html").write_text(build_html_page(datasets), encoding="utf-8")
     update_readme(build_markdown_summary(datasets))
     return 0

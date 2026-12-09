@@ -40,7 +40,10 @@ python -m unittest discover -s tests -v
 - `https://raw.githubusercontent.com/kai0957/sports-539-tracker/main/data/nhl.json`
 
 <!-- DAILY_SUMMARY_START -->
-## 最新評估與對獎總覽（自動更新：2026-12-09T12:14:11+08:00）
+## 最新評估與對獎總覽（自動更新：2026-12-09T13:14:36+08:00）
+
+- **當天預測資料**：[today.html](https://kai0957.github.io/sports-539-tracker/today.html) ｜ [today.json](https://kai0957.github.io/sports-539-tracker/today.json)
+- **歷史對獎紀錄檔**：[history.html](https://kai0957.github.io/sports-539-tracker/history.html) ｜ [history.json](https://kai0957.github.io/sports-539-tracker/history.json)
 
 | 項目 | 目標日期 | 狀態 (`data_status`) | 信心星度 | 場次／注數 | 缺漏欄位 | 建議 |
 |------|----------|----------------------|----------|------------|----------|------|
@@ -52,7 +55,6 @@ python -m unittest discover -s tests -v
 ### 今彩 539（更新：2026-12-09T12:13:36+08:00）
 - 狀態：`ok`｜星度：3/5（★★★☆☆）
 - 理由：欄位完整（基準強度 0.58）；有效歷史開獎 111 期（最新期別：115000296）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星
-- 歷史樣本：共 111 期（近20=20 / 近50=50 / 近100=100）
 - 無前視歷史回測（57 期）：單注 `>=2` 碼 10.5%、`>=3` 碼 0.0%；5 注縮水組最佳 `>=2` 碼 33.3%
 
 #### 當期 5 注縮水選號
@@ -65,7 +67,7 @@ python -m unittest discover -s tests -v
 | #5 | `03 07 20 28 32` | 2:3 | 3:2 | 90 | 2 (★★☆☆☆) |
 
 #### 539 實際預測開獎對獎表
-- 目前有 1 期已發出之預測等待台彩下一期開獎後自動對獎（已鎖定於 `prediction_history`，開獎後下次排程即自動結算）。
+- 目前有 1 期已發出之預測等待台彩下一期開獎後自動對獎。
 
 #### 近 5 期無前視回測逐期對獎對照
 | 開獎期別 | 開獎日期 | 實際開獎號碼 | Top-1 推薦 | 對中號碼 | 5 注最佳成績 |
@@ -78,14 +80,12 @@ python -m unittest discover -s tests -v
 
 ### MLB（美東賽程日：2026-12-08｜更新：2026-12-09T12:13:38+08:00）
 - 狀態：`insufficient_data`｜星度：1/5（★☆☆☆☆）
-- 理由：資料不足，建議跳過（強制降級為 1 顆星）；2026-12-08 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：當日 MLB 無排定賽事（可能為休賽季或無賽程）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds
 
 #### 近期已結算賽果逐場對獎表
-- 目前尚無已終場結算之追蹤賽事（待已記錄場次打完後自動回填比對）。
+- 目前尚無已終場結算之追蹤賽事。
 
 ### NBA（美東賽程日：2026-12-08｜更新：2026-12-09T12:13:41+08:00）
 - 狀態：`partial`｜星度：1/5（★☆☆☆☆）
-- 理由：資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 2 場（完整 0 場、部分缺漏 2 場、資料不足 0 場）
 - 歷史勝負準確率（主 KPI）：**100.0%**（1/1，Brier=0.1532）
 
 #### 當日賽事預測
@@ -101,7 +101,6 @@ python -m unittest discover -s tests -v
 
 ### NHL（美東賽程日：2026-12-08｜更新：2026-12-09T12:13:59+08:00）
 - 狀態：`partial`｜星度：1/5（★☆☆☆☆）
-- 理由：資料不完整（上限壓低至 2 顆星）；缺漏欄位：starting_goalies, market_odds；共 10 場（完整 0 場、部分缺漏 8 場、資料不足 2 場）
 - 歷史勝負準確率（主 KPI）：**75.0%**（6/8，Brier=0.1757）
 
 #### 當日賽事預測

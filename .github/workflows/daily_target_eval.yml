@@ -81,17 +81,10 @@ jobs:
           PY
           rm -f eval_output.json
 
-      - name: Render static HTML and README summary
+      - name: Render split today/history files and README summary
         run: python render_report.py
 
-      - name: Send optional Gmail report (for Gemini @Gmail live reading)
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          GMAIL_TO: ${{ secrets.GMAIL_TO }}
-        run: python send_email.py
-
-      - name: Commit updated data/*.json and rendered summary safely
+      - name: Commit updated data/*.json and rendered docs safely
         env:
           SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
         run: |
@@ -100,7 +93,12 @@ jobs:
 
           # Only stage allowed data JSON files and rendered summary files
           files=()
-          for f in data/539.json data/mlb.json data/nba.json data/nhl.json docs/index.html docs/.nojekyll README.md; do
+          for f in \
+            data/539.json data/mlb.json data/nba.json data/nhl.json \
+            docs/index.html docs/today.html docs/history.html \
+            docs/today.json docs/history.json \
+            docs/robots.txt docs/sitemap.xml docs/.nojekyll \
+            README.md; do
             if [ -f "$f" ]; then
               files+=("$f")
             fi

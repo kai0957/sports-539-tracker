@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kai0957.github.io/sports-539-tracker/sitemap.xml
