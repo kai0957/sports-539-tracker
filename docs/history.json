@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-10T09:39:14+08:00",
+  "generated_at_taipei": "2026-12-10T23:04:45+08:00",
   "targets": {
     "539": {
-      "updated_at_taipei": "2026-12-10T09:39:11+08:00",
+      "updated_at_taipei": "2026-12-10T23:04:38+08:00",
       "live_reconciliation_summary": {
         "total_settled_draws": 0,
         "pending_draws": 1,
@@ -545,7 +545,7 @@
       ]
     },
     "mlb": {
-      "updated_at_taipei": "2026-12-10T09:39:11+08:00",
+      "updated_at_taipei": "2026-12-10T23:04:38+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 0,
@@ -576,7 +576,7 @@
       "settled_games": []
     },
     "nba": {
-      "updated_at_taipei": "2026-12-10T09:39:12+08:00",
+      "updated_at_taipei": "2026-12-10T23:04:41+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 2,
@@ -647,7 +647,7 @@
       ]
     },
     "nhl": {
-      "updated_at_taipei": "2026-12-10T09:39:14+08:00",
+      "updated_at_taipei": "2026-12-10T23:04:45+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 8,
@@ -674,24 +674,66 @@
       },
       "tallies": {
         "daily": {
-          "date": "2026-12-08",
-          "correct": 6,
-          "wrong": 2,
-          "skipped": 2,
-          "evaluated": 8,
-          "accuracy": 0.75
+          "date": "2026-12-09",
+          "correct": 0,
+          "wrong": 0,
+          "skipped": 3,
+          "evaluated": 0,
+          "accuracy": null
         },
         "cumulative": {
           "correct": 6,
           "wrong": 2,
-          "skipped": 2,
+          "skipped": 5,
           "evaluated": 8,
           "accuracy": 0.75
         },
-        "daily_text": "當日對錯（2026-12-08）：對 6 場／錯 2 場（跳過 2 場，勝率 75.0%）",
-        "cumulative_text": "累計對錯：對 6 場／錯 2 場（跳過 2 場，勝率 75.0%）"
+        "daily_text": "當日對錯（2026-12-09）：對 0 場／錯 0 場（跳過 3 場，勝率 -）",
+        "cumulative_text": "累計對錯：對 6 場／錯 2 場（跳過 5 場，勝率 75.0%）"
       },
       "settled_games": [
+        {
+          "game_id": "nhl-2026020498",
+          "game_date": "2026-12-09",
+          "away_team": "聖荷西鯊魚",
+          "home_team": "洛杉磯國王",
+          "predicted_team": null,
+          "actual_winner_team": "洛杉磯國王",
+          "actual_away_score": 3,
+          "actual_home_score": 6,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": null,
+          "result_label": "⏭️ 跳過（1星未推）"
+        },
+        {
+          "game_id": "nhl-2026020497",
+          "game_date": "2026-12-09",
+          "away_team": "多倫多楓葉",
+          "home_team": "達拉斯星辰",
+          "predicted_team": null,
+          "actual_winner_team": "達拉斯星辰",
+          "actual_away_score": 0,
+          "actual_home_score": 3,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": null,
+          "result_label": "⏭️ 跳過（1星未推）"
+        },
+        {
+          "game_id": "nhl-2026020496",
+          "game_date": "2026-12-09",
+          "away_team": "底特律紅翼",
+          "home_team": "紐澤西魔鬼",
+          "predicted_team": null,
+          "actual_winner_team": "紐澤西魔鬼",
+          "actual_away_score": 1,
+          "actual_home_score": 7,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": null,
+          "result_label": "⏭️ 跳過（1星未推）"
+        },
         {
           "game_id": "nhl-2026020495",
           "game_date": "2026-12-08",
