@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-09T12:22:26+00:00",
-  "updated_at_taipei": "2026-12-09T20:22:26+08:00",
-  "target_date": "2026-12-09",
+  "updated_at_utc": "2026-12-10T01:39:11+00:00",
+  "updated_at_taipei": "2026-12-10T09:39:11+08:00",
+  "target_date": "2026-12-10",
   "fetch_status": {
     "mode": "live_fetch",
-    "target_date": "2026-12-09",
+    "target_date": "2026-12-10",
     "error": "2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 2026-08: HTTP 403: Forbidden",
     "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
     "fetched_count": 0,
@@ -903,7 +903,7 @@
   },
   "prediction_history": [
     {
-      "issued_date": "2026-12-09",
+      "issued_date": "2026-12-10",
       "base_latest_period": "115000296",
       "base_latest_draw_date": "2026-12-08",
       "confidence_stars": 3,

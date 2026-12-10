@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-09T20:22:29+08:00",
+  "generated_at_taipei": "2026-12-10T09:39:14+08:00",
   "targets": {
     "539": {
-      "target_date": "2026-12-09",
-      "updated_at_taipei": "2026-12-09T20:22:26+08:00",
+      "target_date": "2026-12-10",
+      "updated_at_taipei": "2026-12-10T09:39:11+08:00",
       "data_status": "ok",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
@@ -120,7 +120,7 @@
     },
     "mlb": {
       "target_date": "2026-12-09",
-      "updated_at_taipei": "2026-12-09T20:22:27+08:00",
+      "updated_at_taipei": "2026-12-10T09:39:11+08:00",
       "primary_kpi": "winner_accuracy",
       "data_status": "insufficient_data",
       "confidence_stars": 1,
@@ -139,7 +139,7 @@
     },
     "nba": {
       "target_date": "2026-12-09",
-      "updated_at_taipei": "2026-12-09T20:22:27+08:00",
+      "updated_at_taipei": "2026-12-10T09:39:12+08:00",
       "primary_kpi": "winner_accuracy",
       "data_status": "insufficient_data",
       "confidence_stars": 1,
@@ -158,14 +158,15 @@
     },
     "nhl": {
       "target_date": "2026-12-09",
-      "updated_at_taipei": "2026-12-09T20:22:29+08:00",
+      "updated_at_taipei": "2026-12-10T09:39:14+08:00",
       "primary_kpi": "winner_accuracy",
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；當日 3 場賽事均缺少關鍵特徵欄位；缺少關鍵欄位：starting_goalies",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；當日 3 場賽事均缺少關鍵特徵欄位；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds",
       "missing_fields": [
-        "starting_goalies"
+        "starting_goalies",
+        "market_odds"
       ],
       "recommendation": "建議跳過",
       "predictions": [
@@ -179,7 +180,7 @@
           "predicted_winner": null,
           "predicted_team": null,
           "predicted_win_probability": 0.7014,
-          "model_edge": 0.0371,
+          "model_edge": null,
           "expected_score_ref": {
             "home_goals_ref": 3.76,
             "away_goals_ref": 2.47,
@@ -189,9 +190,10 @@
           "data_status": "insufficient_data",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.71；近 10 場走勢差 +0.500；相對去水市場機率具正向邊際 +3.7%",
+          "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；缺少關鍵欄位：starting_goalies；其他缺漏欄位：market_odds；先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星；場均淨勝球差 +1.71；近 10 場走勢差 +0.500",
           "missing_fields": [
-            "starting_goalies"
+            "starting_goalies",
+            "market_odds"
           ],
           "recommendation": "建議跳過"
         },
@@ -205,7 +207,7 @@
           "predicted_winner": null,
           "predicted_team": null,
           "predicted_win_probability": 0.6283,
-          "model_edge": 0.0015,
+          "model_edge": -0.0056,
           "expected_score_ref": {
             "home_goals_ref": 3.41,
             "away_goals_ref": 2.55,
@@ -231,7 +233,7 @@
           "predicted_winner": null,
           "predicted_team": null,
           "predicted_win_probability": 0.6438,
-          "model_edge": -0.0119,
+          "model_edge": 0.0191,
           "expected_score_ref": {
             "home_goals_ref": 3.63,
             "away_goals_ref": 2.88,

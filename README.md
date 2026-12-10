@@ -40,19 +40,19 @@ python -m unittest discover -s tests -v
 - `https://raw.githubusercontent.com/kai0957/sports-539-tracker/main/data/nhl.json`
 
 <!-- DAILY_SUMMARY_START -->
-## 最新評估與對獎總覽（自動更新：2026-12-09T20:22:29+08:00）
+## 最新評估與對獎總覽（自動更新：2026-12-10T09:39:14+08:00）
 
 - **當天預測資料**：[today.html](https://kai0957.github.io/sports-539-tracker/today.html) ｜ [today.json](https://kai0957.github.io/sports-539-tracker/today.json)
 - **歷史對獎紀錄檔**：[history.html](https://kai0957.github.io/sports-539-tracker/history.html) ｜ [history.json](https://kai0957.github.io/sports-539-tracker/history.json)
 
 | 項目 | 目標日期 | 狀態 (`data_status`) | 信心星度 | 場次／注數 | 缺漏欄位 | 建議 |
 |------|----------|----------------------|----------|------------|----------|------|
-| **539** | `2026-12-09` | `ok` | 3 (★★★☆☆) | 5 | - | 基準訊號中等，可參考 |
+| **539** | `2026-12-10` | `ok` | 3 (★★★☆☆) | 5 | - | 基準訊號中等，可參考 |
 | **MLB** | `2026-12-09` | `insufficient_data` | 1 (★☆☆☆☆) | 0 | schedule_games, starting_pitchers, lineup_offense, home_away_records, bullpen, market_odds | 建議跳過 |
 | **NBA** | `2026-12-09` | `insufficient_data` | 1 (★☆☆☆☆) | 0 | schedule_games, off_def_pace_ratings, rest_and_b2b, injury_status, home_away_records, market_odds | 建議跳過 |
-| **NHL** | `2026-12-09` | `insufficient_data` | 1 (★☆☆☆☆) | 3 | starting_goalies | 建議跳過 |
+| **NHL** | `2026-12-09` | `insufficient_data` | 1 (★☆☆☆☆) | 3 | starting_goalies, market_odds | 建議跳過 |
 
-### 今彩 539（更新：2026-12-09T20:22:26+08:00）
+### 今彩 539（更新：2026-12-10T09:39:11+08:00）
 - 狀態：`ok`｜星度：3/5（★★★☆☆）
 - 理由：欄位完整（基準強度 0.58）；有效歷史開獎 111 期（最新期別：115000296）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星
 - 無前視歷史回測（57 期）：單注 `>=2` 碼 10.5%、`>=3` 碼 0.0%；5 注縮水組最佳 `>=2` 碼 33.3%
@@ -78,7 +78,7 @@ python -m unittest discover -s tests -v
 | `115000293` | 2026-12-04 | `08 09 26 32 38` | `02 07 30 32 39` | `32` | 未中獎（中 1 碼） |
 | `115000292` | 2026-12-03 | `20 22 27 33 39` | `02 18 25 32 39` | `39` | 肆獎 (2碼)（中 2 碼） |
 
-### MLB（美東賽程日：2026-12-09｜更新：2026-12-09T20:22:27+08:00）
+### MLB（美東賽程日：2026-12-09｜更新：2026-12-10T09:39:11+08:00）
 - 狀態：`insufficient_data`｜星度：1/5（★☆☆☆☆）
 
 #### 近期已結算賽果逐場對獎表
@@ -87,7 +87,7 @@ python -m unittest discover -s tests -v
 - **當日對錯：尚無已結算場次**
 - **累計對錯：對 0 場／錯 0 場（尚無已結算場次）**
 
-### NBA（美東賽程日：2026-12-09｜更新：2026-12-09T20:22:27+08:00）
+### NBA（美東賽程日：2026-12-09｜更新：2026-12-10T09:39:12+08:00）
 - 狀態：`insufficient_data`｜星度：1/5（★☆☆☆☆）
 - 歷史勝負準確率（主 KPI）：**100.0%**（2/2，Brier=0.1998）
 
@@ -100,16 +100,16 @@ python -m unittest discover -s tests -v
 - **當日對錯（2026-12-08）：對 2 場／錯 0 場（勝率 100.0%）**
 - **累計對錯：對 2 場／錯 0 場（勝率 100.0%）**
 
-### NHL（美東賽程日：2026-12-09｜更新：2026-12-09T20:22:29+08:00）
+### NHL（美東賽程日：2026-12-09｜更新：2026-12-10T09:39:14+08:00）
 - 狀態：`insufficient_data`｜星度：1/5（★☆☆☆☆）
 - 歷史勝負準確率（主 KPI）：**75.0%**（6/8，Brier=0.1757）
 
 #### 當日賽事預測
 | 對戰（客 @ 主） | 預測勝方 | 勝率 | 市場邊際 | 參考比分（非主 KPI） | 狀態 | 星度 | 缺漏 |
 |----------------|----------|------|----------|----------------------|------|------|------|
-| 底特律紅翼 @ 紐澤西魔鬼 | 建議跳過 | 70.1% | +3.7% | 主 3.76 : 客 2.47 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies |
-| 多倫多楓葉 @ 達拉斯星辰 | 建議跳過 | 62.8% | +0.1% | 主 3.41 : 客 2.55 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies |
-| 聖荷西鯊魚 @ 洛杉磯國王 | 建議跳過 | 64.4% | -1.2% | 主 3.63 : 客 2.88 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies |
+| 底特律紅翼 @ 紐澤西魔鬼 | 建議跳過 | 70.1% | - | 主 3.76 : 客 2.47 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies, market_odds |
+| 多倫多楓葉 @ 達拉斯星辰 | 建議跳過 | 62.8% | -0.6% | 主 3.41 : 客 2.55 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies |
+| 聖荷西鯊魚 @ 洛杉磯國王 | 建議跳過 | 64.4% | +1.9% | 主 3.63 : 客 2.88 | `insufficient_data` | 1 (★☆☆☆☆) | starting_goalies |
 
 #### 近期已結算賽果逐場對獎表
 | 賽程日 | 對戰（客 @ 主） | 當時預測 | 實際勝方 | 終場比分 | 原評星度 | 對獎結果 |
