@@ -1,20 +1,20 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-11T21:09:27+08:00",
+  "generated_at_taipei": "2026-12-12T00:06:34+08:00",
   "targets": {
     "539": {
-      "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-11T21:09:22+08:00",
+      "target_date": "2026-12-12",
+      "updated_at_taipei": "2026-12-12T00:06:32+08:00",
       "data_status": "ok",
       "is_stale": false,
-      "live_fetch_failed": true,
+      "live_fetch_failed": false,
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.58）；有效歷史開獎 113 期（最新期別：115000298）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
+      "confidence_reason": "欄位完整（基準強度 0.58）；有效歷史開獎 114 期（最新期別：115000299）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
       "missing_fields": [],
       "recommendation": "基準訊號中等，可參考",
-      "total_draws_analyzed": 113,
+      "total_draws_analyzed": 114,
       "candidate_pool": [
         3,
         6,
@@ -122,7 +122,7 @@
     },
     "mlb": {
       "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-11T21:09:22+08:00",
+      "updated_at_taipei": "2026-12-12T00:06:32+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": "休季",
       "skipped_count": 0,
@@ -143,7 +143,7 @@
     },
     "nba": {
       "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-11T21:09:23+08:00",
+      "updated_at_taipei": "2026-12-12T00:06:33+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
@@ -183,7 +183,7 @@
     },
     "nhl": {
       "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-11T21:09:27+08:00",
+      "updated_at_taipei": "2026-12-12T00:06:34+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
@@ -204,7 +204,7 @@
           "predicted_winner": "away",
           "predicted_team": "紐約遊騎兵",
           "predicted_win_probability": 0.626,
-          "model_edge": 0.1416,
+          "model_edge": 0.1546,
           "expected_score_ref": {
             "home_goals_ref": 2.88,
             "away_goals_ref": 2.95,
@@ -214,7 +214,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.64）；先發門將未確認，以出賽最多門將估算（主 SV% 0.861 vs 客 0.901），星度上限 2 顆；場均淨勝球差 -0.38；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +14.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.64）；先發門將未確認，以出賽最多門將估算（主 SV% 0.861 vs 客 0.901），星度上限 2 顆；場均淨勝球差 -0.38；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +15.5%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
@@ -228,7 +228,7 @@
           "predicted_winner": "home",
           "predicted_team": "費城飛人",
           "predicted_win_probability": 0.5856,
-          "model_edge": -0.0455,
+          "model_edge": -0.0473,
           "expected_score_ref": {
             "home_goals_ref": 3.25,
             "away_goals_ref": 2.89,
@@ -276,7 +276,7 @@
           "predicted_winner": "away",
           "predicted_team": "洛杉磯國王",
           "predicted_win_probability": 0.5858,
-          "model_edge": 0.0331,
+          "model_edge": 0.0357,
           "expected_score_ref": {
             "home_goals_ref": 3.12,
             "away_goals_ref": 3.49,
@@ -286,7 +286,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.54）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.889），星度上限 2 顆；場均淨勝球差 -1.09；近 10 場走勢差 -0.450；相對去水市場機率具正向邊際 +3.3%",
+          "confidence_reason": "欄位完整（基準強度 0.54）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.889），星度上限 2 顆；場均淨勝球差 -1.09；近 10 場走勢差 -0.450；相對去水市場機率具正向邊際 +3.6%",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
         }
