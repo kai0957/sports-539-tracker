@@ -81,6 +81,51 @@ jobs:
           PY
           rm -f eval_output.json
 
+      - name: Check fetch failures and report to step summary
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+
+          failures = []
+          lines = ["### Fetch health check", ""]
+          for name in ("539", "mlb", "nba", "nhl"):
+              path = f"data/{name}.json"
+              try:
+                  with open(path, "r", encoding="utf-8") as fh:
+                      ds = json.load(fh)
+              except Exception as exc:  # noqa: BLE001 - report as failure
+                  failures.append(f"{name}: 無法讀取 {path}（{exc}）")
+                  lines.append(f"- `{name}`: ❌ 無法讀取（{exc}）")
+                  continue
+              fs = ds.get("fetch_status") or {}
+              status = ds.get("data_status", "-")
+              err = fs.get("error")
+              # Off-season (e.g. MLB 11-2 月) is expected, not a failure.
+              if fs.get("season_status") == "休季":
+                  lines.append(f"- `{name}`: ⏸️ 休季中（{err or '無賽程'}），非失敗")
+                  continue
+              # Fail only when the fetch error actually degraded the output:
+              # insufficient_data or stale. A transient error with a fresh cache
+              # (539 backup OK / cached draw still current) is a warning only.
+              if err and status in ("insufficient_data", "stale"):
+                  failures.append(f"{name}: {err}")
+                  lines.append(f"- `{name}`: ❌ `{status}` — {err}")
+              elif err:
+                  lines.append(f"- `{name}`: ⚠️ 取回警告（狀態 `{status}`，快取仍可用）：{err}")
+              else:
+                  lines.append(f"- `{name}`: ✅ `{status}`")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as out:
+                  out.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          if failures:
+              print("::error::Fetch failures detected: " + "; ".join(failures))
+              sys.exit(1)
+          PY
+
       - name: Render split today/history files and README summary
         run: python render_report.py
 
