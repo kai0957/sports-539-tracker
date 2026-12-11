@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import gzip
+
 import json
 import ssl
 import urllib.error
@@ -19,11 +21,13 @@ except ImportError:  # pragma: no cover
 DATA_STATUS_OK = "ok"
 DATA_STATUS_PARTIAL = "partial"
 DATA_STATUS_INSUFFICIENT = "insufficient_data"
+DATA_STATUS_STALE = "stale"
 
 VALID_DATA_STATUSES = {
     DATA_STATUS_OK,
     DATA_STATUS_PARTIAL,
     DATA_STATUS_INSUFFICIENT,
+    DATA_STATUS_STALE,
 }
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
@@ -226,10 +230,21 @@ def fetch_json_url(
     timeout: float = 8.0,
     headers: dict[str, str] | None = None,
 ) -> tuple[Any | None, str | None]:
-    """Fetch JSON from a public HTTP(S) endpoint using stdlib urllib with safe error capture."""
+    """Fetch JSON from a public HTTP(S) endpoint using stdlib urllib with safe error capture.
+
+    Sends `Accept-Encoding: gzip, deflate` and decompresses gzip bodies: some
+    Cloudflare-fronted hosts (e.g. api-web.nhle.com) drop connections that
+    announce `Accept-Encoding: identity` (urllib's default) and only answer
+    gzip — without this, NHL live fetch fails with IncompleteRead(0 bytes).
+    Transient errors (IncompleteRead / remote closed / timeout) are retried
+    up to 3 attempts; a partial body that still parses as JSON is accepted.
+    """
+    import time
+
     req_headers = {
         "User-Agent": "TargetEvalBaseline/1.0 (+https://github.com/actions)",
         "Accept": "application/json",
+        "Accept-Encoding": "gzip, deflate",
     }
     if headers:
         req_headers.update(headers)
@@ -237,32 +252,97 @@ def fetch_json_url(
 
     def _do_open(context: ssl.SSLContext | None) -> Any:
         with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            return json.loads(raw)
+            raw = resp.read()
+            if resp.info().get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            return json.loads(raw.decode("utf-8", errors="replace"))
 
+    def _is_transient(err_text: str) -> bool:
+        return any(
+            token in err_text
+            for token in (
+                "IncompleteRead",
+                "Remote end closed connection",
+                "timed out",
+                "Connection reset",
+                "Temporary failure",
+            )
+        )
+
+    last_error: str | None = None
+    for attempt in range(3):
+        try:
+            return _do_open(ssl.create_default_context()), None
+        except urllib.error.HTTPError as exc:
+            return None, f"HTTP {exc.code}: {exc.reason}"
+        except urllib.error.URLError as exc:
+            # Python 3.13 enables VERIFY_X509_STRICT by default, which rejects some legacy CA/server
+            # certs (e.g., Taiwan Lottery API) missing Subject Key Identifier. Retry with full
+            # CERT_REQUIRED + hostname verification, only relaxing VERIFY_X509_STRICT.
+            reason_str = str(exc.reason)
+            if isinstance(exc.reason, ssl.SSLCertVerificationError) and (
+                "Missing Subject Key Identifier" in reason_str
+                or "Basic Constraints" in reason_str
+            ):
+                try:
+                    compat_ctx = ssl.create_default_context()
+                    compat_ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
+                    return _do_open(compat_ctx), None
+                except Exception as retry_exc:
+                    return None, f"Network error: {retry_exc}"
+            last_error = f"Network error: {exc.reason}"
+        except TimeoutError:
+            last_error = "Request timed out"
+        except json.JSONDecodeError as exc:
+            return None, f"Invalid JSON response: {exc.msg}"
+        except Exception as exc:  # pragma: no cover - defensive fallback
+            # Some hosts close the connection just before the final chunk; the
+            # partial body is often a complete JSON document already.
+            partial = getattr(exc, "partial", None)
+            if partial:
+                try:
+                    raw = partial
+                    if raw[:2] == b"\x1f\x8b":
+                        raw = gzip.decompress(raw)
+                    return json.loads(raw.decode("utf-8", errors="replace")), None
+                except Exception:
+                    pass
+            last_error = f"Unexpected fetch error: {exc}"
+        if last_error is not None and _is_transient(last_error) and attempt < 2:
+            time.sleep(0.5 * (attempt + 1))
+            continue
+        return None, last_error
+    return None, last_error
+
+
+def fetch_text_url(
+    url: str,
+    *,
+    timeout: float = 8.0,
+    headers: dict[str, str] | None = None,
+) -> tuple[str | None, str | None]:
+    """Fetch raw HTML/text from a public endpoint (used by HTML backup sources)."""
+    req_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
     try:
-        return _do_open(ssl.create_default_context()), None
+        with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context()) as resp:
+            return resp.read().decode("utf-8", errors="replace"), None
     except urllib.error.HTTPError as exc:
         return None, f"HTTP {exc.code}: {exc.reason}"
-    except urllib.error.URLError as exc:
-        # Python 3.13 enables VERIFY_X509_STRICT by default, which rejects some legacy CA/server
-        # certs (e.g., Taiwan Lottery API) missing Subject Key Identifier. Retry with full
-        # CERT_REQUIRED + hostname verification, only relaxing VERIFY_X509_STRICT.
-        reason_str = str(exc.reason)
-        if isinstance(exc.reason, ssl.SSLCertVerificationError) and (
-            "Missing Subject Key Identifier" in reason_str
-            or "Basic Constraints" in reason_str
-        ):
+    except Exception as exc:
+        # Some hosts close the connection just before the final chunk;
+        # the partial body usually already contains the meta description.
+        partial = getattr(exc, "partial", None)
+        if partial:
             try:
-                compat_ctx = ssl.create_default_context()
-                compat_ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
-                return _do_open(compat_ctx), None
-            except Exception as retry_exc:
-                return None, f"Network error: {retry_exc}"
-        return None, f"Network error: {exc.reason}"
-    except TimeoutError:
-        return None, "Request timed out"
-    except json.JSONDecodeError as exc:
-        return None, f"Invalid JSON response: {exc.msg}"
-    except Exception as exc:  # pragma: no cover - defensive fallback
-        return None, f"Unexpected fetch error: {exc}"
+                text = partial.decode("utf-8", errors="replace")
+                if len(text) > 1000:
+                    return text, None
+            except Exception:
+                pass
+        return None, f"Network error: {exc}"

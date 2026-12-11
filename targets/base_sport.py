@@ -16,10 +16,12 @@ from pathlib import Path
 from typing import Any
 
 from .common import (
+    ConfidenceAssessment,
     DATA_STATUS_INSUFFICIENT,
     DATA_STATUS_OK,
     DATA_STATUS_PARTIAL,
     assess_confidence,
+    format_stars,
     load_json_file,
     now_taipei_iso,
     now_utc_iso,
@@ -123,6 +125,25 @@ class BaseSportEvaluator(ABC):
             critical_fields=self.critical_feature_groups,
             extra_reasons=extra_reasons,
         )
+
+        # Unconfirmed-goalie fallback estimate (NHL): count the feature, but
+        # never allow more than 2 stars for that game.
+        if (
+            confidence.data_status != DATA_STATUS_INSUFFICIENT
+            and isinstance(feature_breakdown, dict)
+            and isinstance(feature_breakdown.get("starting_goalies"), dict)
+            and feature_breakdown["starting_goalies"].get("goalie_source") == "most_started_fallback"
+            and confidence.confidence_stars > 2
+        ):
+            confidence = ConfidenceAssessment(
+                data_status=confidence.data_status,
+                confidence_stars=2,
+                stars_label=format_stars(2),
+                confidence_reason=confidence.confidence_reason
+                + "；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+                missing_fields=list(confidence.missing_fields),
+                recommendation="謹慎參考（先發門將未確認）",
+            )
 
         # When insufficient_data, do not overclaim strong edge in probabilities
         if confidence.data_status == DATA_STATUS_INSUFFICIENT:
@@ -370,6 +391,7 @@ class BaseSportEvaluator(ABC):
                 "critical_feature_groups": self.critical_feature_groups,
             },
             "fetch_status": fetch_meta,
+            "season_status": fetch_meta.get("season_status"),
             **top_confidence.to_dict(),
             "evaluation_summary": evaluation_metrics,
             "predictions": predictions,

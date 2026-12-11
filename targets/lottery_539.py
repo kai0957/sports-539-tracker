@@ -17,15 +17,22 @@ Includes:
 
 from __future__ import annotations
 
+import re
 from collections import Counter
+from dataclasses import replace as _dc_replace
+from datetime import date, timedelta
 from itertools import combinations
+from math import comb
 from pathlib import Path
 from typing import Any
 
 from .common import (
     DATA_STATUS_INSUFFICIENT,
+    DATA_STATUS_STALE,
     assess_confidence,
     fetch_json_url,
+    fetch_text_url,
+    format_stars,
     load_json_file,
     now_taipei_iso,
     now_utc_iso,
@@ -58,6 +65,18 @@ CRITICAL_539_FIELDS = [
 TAIWAN_LOTTERY_539_API = (
     "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result"
 )
+# Backup source (verified 2026-12-11): top-lottery.com per-period pages, e.g.
+# https://top-lottery.com/open/539/115000298 — meta description carries
+# "今彩539第 115000298 期於 2026 年 12 月 10 日（四） 開獎，獎號為 02、14、30、32、39。"
+TOP_LOTTERY_539_URL = "https://top-lottery.com/open/539/{period}"
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Referer": "https://www.taiwanlottery.com/",
+}
+# Official 539 fixed prizes (NT$) by matched balls: 2->50, 3->300, 4->20000, 5->8000000.
+PRIZE_539 = {2: 50, 3: 300, 4: 20000, 5: 8000000}
+TICKET_COST_539 = 50
 
 
 def classify_539_prize(hit_count: int) -> str:
@@ -114,8 +133,94 @@ def _dedup_sort_draws(draws: list[dict[str, Any]]) -> list[dict[str, Any]]:
     )
 
 
-def fetch_taiwan_539_draws(target_date: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Attempt lightweight fetch from Taiwan Lottery public Daily539Result API."""
+
+def _random_539_baseline() -> dict[str, Any]:
+    """Hypergeometric random-selection baseline for 5/39 pick-5 (no skill).
+
+    P(exactly k matches) = C(5,k) * C(34,5-k) / C(39,5).
+    Best-of-5 tickets >=2 = 1 - (1 - P(>=2))^5 (independent tickets).
+    Expected payout per ticket = sum_k P(k) * prize(k).
+    """
+    total = comb(39, 5)
+
+    def p_exact(k: int) -> float:
+        return comb(5, k) * comb(34, 5 - k) / total
+
+    p_ge2 = sum(p_exact(k) for k in range(2, 6))
+    p_ge3 = sum(p_exact(k) for k in range(3, 6))
+    expected_payout = round(sum(p_exact(k) * PRIZE_539.get(k, 0) for k in range(6)), 2)
+    return {
+        "method": "hypergeometric_random_baseline_5_of_39",
+        "single_ticket_ge_2_rate": round(p_ge2, 4),
+        "single_ticket_ge_3_rate": round(p_ge3, 4),
+        "best_of_5_ge_2_rate": round(1.0 - (1.0 - p_ge2) ** 5, 4),
+        "expected_payout_per_ticket_twd": expected_payout,
+        "ticket_cost_twd": TICKET_COST_539,
+        "expected_return_rate": round(expected_payout / TICKET_COST_539, 4),
+        "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.4%。若回測低於此基準，代表選號方法未優於隨機。",
+    }
+
+
+def _parse_top_lottery_page(html_text: str, period: str) -> dict[str, Any] | None:
+    """Parse one top-lottery.com 539 period page via its meta description."""
+    m = re.search(
+        r"今彩539第\s*"
+        + re.escape(period)
+        + r"\s*期於\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日[^>]*?獎號為\s*([0-9]{2}(?:[、，,\s]+[0-9]{2}){4})",
+        html_text,
+    )
+    if m is None:
+        return None
+    nums = [int(x) for x in re.findall(r"\d{2}", m.group(4))]
+    if len(nums) != DRAW_SIZE:
+        return None
+    return {
+        "period": period,
+        "draw_date": f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}",
+        "numbers": sorted(nums),
+    }
+
+
+def _fetch_top_lottery_draws(latest_cached_period: str | None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Backup fetch: walk forward from the cached latest period on top-lottery.com.
+
+    Stops at the first period page that 404s / fails to parse (not yet drawn).
+    Only recent draws are fetched here; the 5-month history lives in the cache.
+    """
+    if not latest_cached_period or not str(latest_cached_period).isdigit():
+        return [], {"source": TOP_LOTTERY_539_URL, "fetched_count": 0, "error": "無快取期別可推算備援起始期"}
+    collected: list[dict[str, Any]] = []
+    errors: list[str] = []
+    start = int(latest_cached_period)
+    for period_int in range(start + 1, start + 15):
+        period = str(period_int)
+        html_text, err = fetch_text_url(TOP_LOTTERY_539_URL.format(period=period), timeout=8.0)
+        if err or html_text is None:
+            # Transient hiccup (e.g. IncompleteRead): retry once before giving up.
+            html_text, err = fetch_text_url(TOP_LOTTERY_539_URL.format(period=period), timeout=8.0)
+        if err or html_text is None:
+            # First missing period = not drawn yet (or source down); stop probing.
+            errors.append(f"{period}: {err}")
+            break
+        norm = _parse_top_lottery_page(html_text, period)
+        if norm is None:
+            errors.append(f"{period}: 備援頁面解析失敗")
+            break
+        collected.append(norm)
+    return _dedup_sort_draws(collected), {
+        "source": TOP_LOTTERY_539_URL,
+        "fetched_count": len(collected),
+        "error": "; ".join(errors) if errors and not collected else None,
+        "warnings": errors if errors and collected else [],
+    }
+
+
+def fetch_taiwan_539_draws(target_date: str, latest_cached_period: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch 539 draws: official API first (browser-like headers), top-lottery.com backup.
+
+    Returns (draws, meta) where meta always carries `live_fetch_failed`:
+    True only when BOTH primary and backup returned no new draws.
+    """
     year_month = target_date[:7] if len(target_date) >= 7 else today_taipei_str()[:7]
     try:
         year = int(year_month[:4])
@@ -135,7 +240,7 @@ def fetch_taiwan_539_draws(target_date: str) -> tuple[list[dict[str, Any]], dict
             y -= 1
         ym = f"{y:04d}-{m:02d}"
         url = f"{TAIWAN_LOTTERY_539_API}?period&month={ym}&pageSize=50"
-        data, err = fetch_json_url(url, timeout=6.0)
+        data, err = fetch_json_url(url, timeout=6.0, headers=BROWSER_HEADERS)
         if err:
             errors.append(f"{ym}: {err}")
             if "Network error" in err or "timed out" in err:
@@ -159,13 +264,36 @@ def fetch_taiwan_539_draws(target_date: str) -> tuple[list[dict[str, Any]], dict
                 collected.append(norm)
 
     deduped = _dedup_sort_draws(collected)
-    meta = {
+    if deduped:
+        return deduped, {
+            "source": TAIWAN_LOTTERY_539_API,
+            "fetched_count": len(deduped),
+            "error": None,
+            "warnings": errors,
+            "live_fetch_failed": False,
+            "backup_source": None,
+        }
+
+    # Primary returned nothing: try the HTML backup source.
+    backup_draws, backup_meta = _fetch_top_lottery_draws(latest_cached_period)
+    if backup_draws:
+        return backup_draws, {
+            "source": TOP_LOTTERY_539_URL,
+            "fetched_count": len(backup_draws),
+            "error": None,
+            "warnings": errors + [f"台彩官方 API 失敗，已改用備援來源：{'; '.join(errors)}"],
+            "live_fetch_failed": False,
+            "backup_source": TOP_LOTTERY_539_URL,
+        }
+    all_errors = errors + ([backup_meta.get("error")] if backup_meta.get("error") else [])
+    return [], {
         "source": TAIWAN_LOTTERY_539_API,
-        "fetched_count": len(deduped),
-        "error": "; ".join(errors) if errors and not deduped else None,
-        "warnings": errors if errors and deduped else [],
+        "fetched_count": 0,
+        "error": "; ".join(all_errors) if all_errors else "官方與備援來源皆未取回開獎",
+        "warnings": [],
+        "live_fetch_failed": True,
+        "backup_source": TOP_LOTTERY_539_URL,
     }
-    return deduped, meta
 
 
 def compute_five_dimensions(draws: list[dict[str, Any]]) -> dict[str, Any]:
@@ -609,6 +737,7 @@ def run_walk_forward_hit_backtest(
             "best_of_wheeled_ge_2_rate": None,
             "best_of_wheeled_ge_3_rate": None,
             "recent_backtest_checks": [],
+            "random_baseline": _random_539_baseline(),
             "note": f"歷史期數 {total} 期不足以進行無前視偏差回測（至少需 {min_history + 1} 期）",
         }
 
@@ -648,6 +777,7 @@ def run_walk_forward_hit_backtest(
             "best_of_wheeled_ge_2_rate": None,
             "best_of_wheeled_ge_3_rate": None,
             "recent_backtest_checks": [],
+            "random_baseline": _random_539_baseline(),
             "note": "回測期間無通過常態過濾之有效注組",
         }
 
@@ -673,6 +803,7 @@ def run_walk_forward_hit_backtest(
         },
         "best_of_wheeled_ge_2_rate": round(best_ge_2 / evaluated, 4),
         "best_of_wheeled_ge_3_rate": round(best_ge_3 / evaluated, 4),
+        "random_baseline": _random_539_baseline(),
         "recent_backtest_checks": list(reversed(recent_checks)),
     }
 
@@ -721,11 +852,30 @@ class Lottery539Evaluator:
             fetch_meta["fetched_count"] = 0
             merged_draws = _dedup_sort_draws(existing_draws)
         else:
-            live_draws, live_meta = fetch_taiwan_539_draws(run_date)
+            latest_cached_period = None
+            if existing_draws:
+                last_period = str(existing_draws[-1].get("period", ""))
+                if last_period.isdigit():
+                    latest_cached_period = last_period
+            live_draws, live_meta = fetch_taiwan_539_draws(run_date, latest_cached_period)
             fetch_meta.update(live_meta)
             merged_draws = _dedup_sort_draws(existing_draws + live_draws)
 
         n_draws = len(merged_draws)
+
+        # Stale detection: live fetch (primary + backup) failed AND the cached
+        # latest draw is older than yesterday (Taipei) -> data is expired.
+        live_fetch_failed = bool(fetch_meta.get("live_fetch_failed"))
+        is_stale = False
+        if live_fetch_failed and merged_draws:
+            latest_date = str(merged_draws[-1].get("draw_date") or "")
+            try:
+                yesterday = (date.fromisoformat(today_taipei_str()) - timedelta(days=1)).isoformat()
+                is_stale = latest_date < yesterday
+            except ValueError:
+                is_stale = False
+        fetch_meta["is_stale"] = is_stale
+        max_stars = 2 if is_stale else 3
 
         present_fields: list[str] = []
         if n_draws > 0:
@@ -815,10 +965,22 @@ class Lottery539Evaluator:
             sample_size=n_draws,
             min_samples_partial=20,
             min_samples_ok=100,
-            max_stars_when_ok=3,
+            max_stars_when_ok=max_stars,
             extra_reasons=extra_notes,
             force_insufficient_reason=force_insufficient,
         )
+        if is_stale:
+            top_confidence = _dc_replace(
+                top_confidence,
+                data_status=DATA_STATUS_STALE,
+                confidence_stars=min(top_confidence.confidence_stars, 2),
+                stars_label=format_stars(min(top_confidence.confidence_stars, 2)),
+                confidence_reason=(
+                    "即時來源失敗（台彩官方 API 與備援皆未取回新開獎），資料已過期（stale），星度上限 2 顆；"
+                    + top_confidence.confidence_reason
+                ),
+                recommendation="謹慎參考（資料已過期）",
+            )
 
         predictions: list[dict[str, Any]] = []
         if top_confidence.data_status != DATA_STATUS_INSUFFICIENT:
@@ -831,7 +993,7 @@ class Lottery539Evaluator:
                     sample_size=n_draws,
                     min_samples_partial=20,
                     min_samples_ok=100,
-                    max_stars_when_ok=3,
+                    max_stars_when_ok=max_stars,
                     extra_reasons=[
                         f"通過常態過濾（奇偶 {t['filter_metrics']['odd_even']}、大小 {t['filter_metrics']['big_small']}、和值 {t['filter_metrics']['sum']}）"
                     ],

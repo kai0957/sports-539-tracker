@@ -20,15 +20,18 @@ from targets.common import (  # noqa: E402
     DATA_STATUS_INSUFFICIENT,
     DATA_STATUS_OK,
     DATA_STATUS_PARTIAL,
+    DATA_STATUS_STALE,
     assess_confidence,
     format_stars,
+    save_json_file,
 )
-from targets.lottery_539 import Lottery539Evaluator, SUM_MAX, SUM_MIN, classify_539_prize  # noqa: E402
-from targets.mlb import MLBEvaluator  # noqa: E402
+from targets.lottery_539 import Lottery539Evaluator, SUM_MAX, SUM_MIN, _random_539_baseline, classify_539_prize  # noqa: E402
+from targets.mlb import MLBEvaluator, is_mlb_offseason  # noqa: E402
 from targets.nba import NBAEvaluator  # noqa: E402
 from targets.nhl import NHLEvaluator  # noqa: E402
 from targets.odds_feed import attach_odds_to_games, fetch_consensus_moneylines  # noqa: E402
-from targets.odds_utils import compute_no_vig_probs  # noqa: E402
+from targets.common import fetch_json_url  # noqa: E402
+from targets.odds_utils import compute_no_vig_probs, small_sample_note, wilson_score_interval  # noqa: E402
 from targets.team_names_zh import translate_team_name  # noqa: E402
 
 
@@ -484,9 +487,16 @@ class TestSportsBaselineEvaluators(unittest.TestCase):
             self.assertEqual(preds["nhl-ok"]["predicted_winner"], "home")
             self.assertGreaterEqual(preds["nhl-ok"]["confidence_stars"], 4)
 
-            self.assertEqual(preds["nhl-unconfirmed-goalie"]["data_status"], DATA_STATUS_INSUFFICIENT)
-            self.assertEqual(preds["nhl-unconfirmed-goalie"]["confidence_stars"], 1)
-            self.assertIn("starting_goalies", preds["nhl-unconfirmed-goalie"]["missing_fields"])
+            # Unconfirmed starter with fallback goalie stats: the feature counts
+            # as present (most-started goalie estimate), but stars cap at 2.
+            self.assertEqual(preds["nhl-unconfirmed-goalie"]["data_status"], DATA_STATUS_PARTIAL)
+            self.assertLessEqual(preds["nhl-unconfirmed-goalie"]["confidence_stars"], 2)
+            self.assertNotIn("starting_goalies", preds["nhl-unconfirmed-goalie"]["missing_fields"])
+            self.assertEqual(
+                preds["nhl-unconfirmed-goalie"]["features"]["starting_goalies"]["goalie_source"],
+                "most_started_fallback",
+            )
+            self.assertIn("先發門將未確認", preds["nhl-unconfirmed-goalie"]["confidence_reason"])
 
 
 class TestTargetIsolationAndCLI(unittest.TestCase):
@@ -550,3 +560,224 @@ class TestTargetIsolationAndCLI(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestRandomBaselineAndWilson(unittest.TestCase):
+    def test_random_539_baseline_matches_hypergeometric(self) -> None:
+        rb = _random_539_baseline()
+        self.assertAlmostEqual(rb["single_ticket_ge_2_rate"], 0.114, places=3)
+        self.assertAlmostEqual(rb["single_ticket_ge_3_rate"], 0.010, places=3)
+        self.assertAlmostEqual(rb["best_of_5_ge_2_rate"], 0.4539, places=3)
+        self.assertAlmostEqual(rb["expected_payout_per_ticket_twd"], 27.92, places=1)
+        self.assertEqual(rb["ticket_cost_twd"], 50)
+        self.assertAlmostEqual(rb["expected_return_rate"], 0.5584, places=3)
+
+    def test_wilson_interval_and_small_sample_note(self) -> None:
+        self.assertIsNone(wilson_score_interval(0, 0))
+        ci = wilson_score_interval(2, 2)
+        assert ci is not None
+        self.assertAlmostEqual(ci["upper"], 1.0, places=3)
+        self.assertGreater(ci["lower"], 0.3)
+        self.assertLess(ci["lower"], 0.4)
+        ci2 = wilson_score_interval(6, 8)
+        assert ci2 is not None
+        self.assertLess(ci2["lower"], 0.75)
+        self.assertLess(0.75, ci2["upper"])
+        self.assertIn("樣本過小", small_sample_note(2))
+        self.assertEqual(small_sample_note(30), "")
+        self.assertEqual(small_sample_note(0), "")
+
+
+class TestStale539AndOffseason(unittest.TestCase):
+    def test_live_fetch_failed_with_old_cache_marks_stale_capped_at_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_path = Path(tmp) / "539.json"
+            old_draws = _make_deterministic_539_draws(30)
+            save_json_file(
+                data_path,
+                {"historical_draws": old_draws, "prediction_history": []},
+            )
+            ev = Lottery539Evaluator(data_path=data_path)
+            with patch(
+                "targets.lottery_539.fetch_taiwan_539_draws",
+                return_value=(
+                    [],
+                    {
+                        "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
+                        "fetched_count": 0,
+                        "error": "2026-12: HTTP 403: Forbidden",
+                        "live_fetch_failed": True,
+                    },
+                ),
+            ):
+                out = ev.run(target_date="2026-12-11", save=False)
+            self.assertEqual(out["data_status"], DATA_STATUS_STALE)
+            self.assertLessEqual(out["confidence_stars"], 2)
+            self.assertTrue(out["fetch_status"]["live_fetch_failed"])
+            self.assertTrue(out["fetch_status"]["is_stale"])
+            self.assertIn("stale", out["confidence_reason"])
+
+    def test_mlb_offseason_detection(self) -> None:
+        self.assertTrue(is_mlb_offseason("2026-12-10"))
+        self.assertTrue(is_mlb_offseason("2027-01-15"))
+        self.assertTrue(is_mlb_offseason("2026-02-01"))
+        self.assertFalse(is_mlb_offseason("2026-07-10"))
+        self.assertFalse(is_mlb_offseason("2026-04-01"))
+
+    def test_mlb_offseason_fetch_reports_season_status(self) -> None:
+        ev = MLBEvaluator(data_path=Path("/tmp/nope-mlb.json"))
+        with patch(
+            "targets.mlb.fetch_json_url",
+            return_value=({"dates": []}, None),
+        ):
+            games, meta = ev.fetch_live_games("2026-12-10")
+        self.assertEqual(games, [])
+        self.assertEqual(meta.get("season_status"), "休季")
+        self.assertIn("休季", meta.get("error", ""))
+
+    def test_nhl_unconfirmed_goalie_counts_as_present_with_fallback_source(self) -> None:
+        ev = NHLEvaluator(data_path=Path("/tmp/nope-nhl.json"))
+        game = {
+            "goalie_confirmed": False,
+            "home_goalie_sv_pct": 0.915,
+            "away_goalie_sv_pct": 0.910,
+            "home_goalie_gaa": 2.50,
+            "away_goalie_gaa": 2.65,
+            "home_gf_per_game": 3.20,
+            "home_ga_per_game": 2.75,
+            "away_gf_per_game": 3.10,
+            "away_ga_per_game": 2.80,
+            "home_win_pct": 0.60,
+            "away_win_pct": 0.58,
+            "home_recent_10_pts_pct": 0.55,
+            "away_recent_10_pts_pct": 0.50,
+            "home_rest_days": 2,
+            "away_rest_days": 1,
+            "home_is_b2b": False,
+            "away_is_b2b": False,
+        }
+        _, features, present, _, notes = ev.score_game_features(game)
+        self.assertIn("starting_goalies", present)
+        self.assertEqual(features["starting_goalies"]["goalie_source"], "most_started_fallback")
+        self.assertTrue(any("未確認" in n for n in notes))
+
+    def test_render_skips_insufficient_games_and_labels_offseason(self) -> None:
+        datasets = {
+            "539": None,
+            "mlb": {
+                "target_date": "2026-12-10",
+                "updated_at_taipei": "2026-12-10T23:00:00+08:00",
+                "data_status": "insufficient_data",
+                "confidence_stars": 1,
+                "stars_label": "★☆☆☆☆",
+                "confidence_reason": "MLB 休季中（11–2 月無例行賽）",
+                "missing_fields": ["schedule_games"],
+                "recommendation": "建議跳過",
+                "season_status": "休季",
+                "predictions": [],
+            },
+            "nba": {
+                "target_date": "2026-12-10",
+                "updated_at_taipei": "2026-12-10T23:00:00+08:00",
+                "data_status": "ok",
+                "confidence_stars": 2,
+                "stars_label": "★★☆☆☆",
+                "confidence_reason": "ok",
+                "missing_fields": [],
+                "recommendation": "謹慎參考",
+                "evaluation_summary": {"winner_accuracy": 1.0, "correct_picks": 2, "total_evaluated": 2, "brier_score": 0.1998},
+                "predictions": [
+                    {
+                        "game_id": "nba-ok",
+                        "game_date": "2026-12-10",
+                        "away_team": "A",
+                        "home_team": "B",
+                        "predicted_winner": "home",
+                        "predicted_team": "B",
+                        "predicted_win_probability": 0.6,
+                        "market_reference": {"model_edge": 0.01},
+                        "expected_score_ref": {"home_points_ref": 110.0, "away_points_ref": 105.0},
+                        "data_status": "ok",
+                        "confidence_stars": 2,
+                        "stars_label": "★★☆☆☆",
+                        "confidence_reason": "ok",
+                        "missing_fields": [],
+                        "recommendation": "謹慎參考",
+                    },
+                    {
+                        "game_id": "nba-skipped",
+                        "game_date": "2026-12-10",
+                        "away_team": "C",
+                        "home_team": "D",
+                        "predicted_winner": None,
+                        "predicted_team": None,
+                        "predicted_win_probability": 0.6,
+                        "market_reference": {},
+                        "expected_score_ref": {},
+                        "data_status": "insufficient_data",
+                        "confidence_stars": 1,
+                        "stars_label": "★☆☆☆☆",
+                        "confidence_reason": "資料不足",
+                        "missing_fields": ["starting_pitchers"],
+                        "recommendation": "建議跳過",
+                    },
+                ],
+                "history": [],
+            },
+            "nhl": None,
+        }
+        payload = render_report.build_today_payload(datasets)
+        self.assertEqual(len(payload["targets"]["nba"]["predictions"]), 1)
+        self.assertEqual(payload["targets"]["nba"]["skipped_count"], 1)
+        md = render_report.build_markdown_summary(datasets)
+        self.assertIn("MLB 休季中", md)
+        self.assertIn("未推送", md)
+        self.assertIn("樣本過小，僅供參考", md)
+        self.assertNotIn("nba-skipped", md)
+
+
+class TestFetchJsonUrlGzip(unittest.TestCase):
+    def test_gzip_response_is_decompressed(self) -> None:
+        import gzip as _gzip
+        import io
+
+        body = _gzip.compress(b'{"games": [{"id": 1}]}')
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return body
+
+            def info(self):
+                return {"Content-Encoding": "gzip"}
+
+        with patch("targets.common.urllib.request.urlopen", return_value=_FakeResp()):
+            data, err = fetch_json_url("https://example.invalid/x", timeout=5.0)
+        self.assertIsNone(err)
+        self.assertEqual(data, {"games": [{"id": 1}]})
+
+    def test_partial_incomplete_read_body_is_accepted_when_valid_json(self) -> None:
+        import http.client
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                raise http.client.IncompleteRead(b'{"games": []}', 0)
+
+            def info(self):
+                return {}
+
+        with patch("targets.common.urllib.request.urlopen", return_value=_FakeResp()):
+            data, err = fetch_json_url("https://example.invalid/x", timeout=5.0)
+        self.assertIsNone(err)
+        self.assertEqual(data, {"games": []})
