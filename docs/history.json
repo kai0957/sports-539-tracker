@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-11T08:30:48+08:00",
+  "generated_at_taipei": "2026-12-11T09:03:32+08:00",
   "targets": {
     "539": {
-      "updated_at_taipei": "2026-12-11T08:30:02+08:00",
+      "updated_at_taipei": "2026-12-11T09:03:19+08:00",
       "live_reconciliation_summary": {
         "total_settled_draws": 1,
         "pending_draws": 1,
@@ -480,7 +480,7 @@
           "expected_payout_per_ticket_twd": 27.92,
           "ticket_cost_twd": 50,
           "expected_return_rate": 0.5584,
-          "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.3%。若回測低於此基準，代表選號方法未優於隨機。"
+          "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.4%。若回測低於此基準，代表選號方法未優於隨機。"
         }
       },
       "recent_backtest_checks": [
@@ -923,7 +923,7 @@
       ]
     },
     "mlb": {
-      "updated_at_taipei": "2026-12-11T08:30:04+08:00",
+      "updated_at_taipei": "2026-12-11T09:03:19+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 0,
@@ -956,7 +956,7 @@
       "settled_games": []
     },
     "nba": {
-      "updated_at_taipei": "2026-12-11T08:30:33+08:00",
+      "updated_at_taipei": "2026-12-11T09:03:26+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 2,
@@ -1037,7 +1037,7 @@
       ]
     },
     "nhl": {
-      "updated_at_taipei": "2026-12-11T08:30:48+08:00",
+      "updated_at_taipei": "2026-12-11T09:03:32+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 8,

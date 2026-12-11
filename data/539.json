@@ -2,20 +2,17 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-11T00:30:02+00:00",
-  "updated_at_taipei": "2026-12-11T08:30:02+08:00",
+  "updated_at_utc": "2026-12-11T01:03:19+00:00",
+  "updated_at_taipei": "2026-12-11T09:03:19+08:00",
   "target_date": "2026-12-11",
   "fetch_status": {
     "mode": "live_fetch",
     "target_date": "2026-12-11",
-    "error": null,
-    "source": "https://top-lottery.com/open/539/{period}",
-    "fetched_count": 2,
-    "warnings": [
-      "2026-12: Network error: 403 Client Error: Forbidden for url: https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result?period&month=2026-12&pageSize=50",
-      "台彩官方 API 失敗，已改用備援來源：2026-12: Network error: 403 Client Error: Forbidden for url: https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result?period&month=2026-12&pageSize=50"
-    ],
-    "live_fetch_failed": false,
+    "error": "2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 2026-08: HTTP 403: Forbidden; 115000299: 備援頁面解析失敗",
+    "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
+    "fetched_count": 0,
+    "warnings": [],
+    "live_fetch_failed": true,
     "backup_source": "https://top-lottery.com/open/539/{period}",
     "is_stale": false
   },
@@ -484,7 +481,7 @@
       "expected_payout_per_ticket_twd": 27.92,
       "ticket_cost_twd": 50,
       "expected_return_rate": 0.5584,
-      "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.3%。若回測低於此基準，代表選號方法未優於隨機。"
+      "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.4%。若回測低於此基準，代表選號方法未優於隨機。"
     },
     "recent_backtest_checks": [
       {
