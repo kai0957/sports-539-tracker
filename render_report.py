@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from targets.common import load_json_file, now_taipei_iso, today_taipei_str
+from targets.odds_utils import small_sample_note, wilson_interval_text, wilson_score_interval
 from targets.team_names_zh import translate_team_name
 
 ROOT = Path(__file__).resolve().parent
@@ -102,6 +103,8 @@ def compute_sport_tallies(ds: dict[str, Any]) -> dict[str, Any]:
             "skipped": skipped,
             "evaluated": evaluated,
             "accuracy": acc,
+            "accuracy_ci": wilson_score_interval(correct, evaluated),
+            "small_sample_note": small_sample_note(evaluated),
         }
 
     cum = _tally(settled)
@@ -112,6 +115,7 @@ def compute_sport_tallies(ds: dict[str, Any]) -> dict[str, Any]:
         daily_text = (
             f"當日對錯（{latest_date}）：對 {daily['correct']} 場／錯 {daily['wrong']} 場"
             + (f"（跳過 {daily['skipped']} 場，勝率 {_fmt_pct(daily['accuracy'])}）" if daily["skipped"] else f"（勝率 {_fmt_pct(daily['accuracy'])}）")
+            + (f"；{daily['small_sample_note']}，{wilson_interval_text(daily['correct'], daily['evaluated'])}" if daily["small_sample_note"] else "")
         )
     else:
         daily = {"date": None, "correct": 0, "wrong": 0, "skipped": 0, "evaluated": 0, "accuracy": None}
@@ -121,6 +125,7 @@ def compute_sport_tallies(ds: dict[str, Any]) -> dict[str, Any]:
         cumulative_text = (
             f"累計對錯：對 {cum['correct']} 場／錯 {cum['wrong']} 場"
             + (f"（跳過 {cum['skipped']} 場，勝率 {_fmt_pct(cum['accuracy'])}）" if cum["skipped"] else f"（勝率 {_fmt_pct(cum['accuracy'])}）")
+            + (f"；{cum['small_sample_note']}，{wilson_interval_text(cum['correct'], cum['evaluated'])}" if cum["small_sample_note"] else "")
         )
     else:
         cumulative_text = "累計對錯：對 0 場／錯 0 場（尚無已結算場次）"
@@ -145,6 +150,8 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
             "target_date": d539.get("target_date"),
             "updated_at_taipei": d539.get("updated_at_taipei"),
             "data_status": d539.get("data_status"),
+            "is_stale": (d539.get("fetch_status") or {}).get("is_stale", False),
+            "live_fetch_failed": (d539.get("fetch_status") or {}).get("live_fetch_failed", False),
             "confidence_stars": d539.get("confidence_stars"),
             "stars_label": d539.get("stars_label"),
             "confidence_reason": d539.get("confidence_reason"),
@@ -168,8 +175,14 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
         ds = datasets.get(name)
         if not ds:
             continue
+        # Kai's rule: games missing key fields (insufficient_data, no predicted
+        # winner) are NOT pushed — exclude them from today's picks, count them.
+        all_preds = ds.get("predictions") or []
+        skipped_preds = [p for p in all_preds if p.get("data_status") == "insufficient_data"]
         compact_preds = []
-        for p in ds.get("predictions") or []:
+        for p in all_preds:
+            if p.get("data_status") == "insufficient_data":
+                continue
             away_en = p.get("away_team")
             home_en = p.get("home_team")
             pred_en = p.get("predicted_team")
@@ -198,6 +211,8 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
             "target_date": ds.get("target_date"),
             "updated_at_taipei": ds.get("updated_at_taipei"),
             "primary_kpi": "winner_accuracy",
+            "season_status": ds.get("season_status"),
+            "skipped_count": len(skipped_preds),
             "data_status": ds.get("data_status"),
             "confidence_stars": ds.get("confidence_stars"),
             "stars_label": ds.get("stars_label"),
@@ -238,6 +253,7 @@ def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[st
                 "ge_3_rate": eval_s.get("ge_3_rate"),
                 "best_of_wheeled_ge_2_rate": eval_s.get("best_of_wheeled_ge_2_rate"),
                 "best_of_wheeled_ge_3_rate": eval_s.get("best_of_wheeled_ge_3_rate"),
+                "random_baseline": eval_s.get("random_baseline") or {},
             },
             "recent_backtest_checks": eval_s.get("recent_backtest_checks", []),
         }
@@ -384,8 +400,18 @@ def _render_today_sections_html(datasets: dict[str, dict[str, Any] | None]) -> s
         ds = datasets.get(name)
         if not ds:
             continue
+        if ds.get("season_status") == "休季":
+            sections.append(
+                "<section>"
+                f"<h2>{_esc(name.upper())} 當天預測</h2>"
+                "<p><strong>MLB 休季中</strong>（11–2 月無例行賽），本日無賽事預測。</p>"
+                "</section>"
+            )
+            continue
         rows = []
         for p in ds.get("predictions", []):
+            if p.get("data_status") == "insufficient_data":
+                continue
             away_zh = _zh(name, p.get("away_team"))
             home_zh = _zh(name, p.get("home_team"))
             matchup = f"{away_zh} @ {home_zh}"
@@ -417,6 +443,10 @@ def _render_today_sections_html(datasets: dict[str, dict[str, Any] | None]) -> s
             if rows
             else "<p>當日無賽事或資料不足（建議跳過）。</p>"
         )
+        skipped_n = sum(1 for p in ds.get("predictions", []) if p.get("data_status") == "insufficient_data")
+        if skipped_n:
+            g_table += f"<p>另有 {skipped_n} 場因關鍵欄位缺漏未推送（已跳過）。</p>"
+
         sections.append(
             "<section>"
             f"<h2>{_esc(name.upper())} 當天預測（美東賽程日：{_esc(ds.get('target_date', '-'))}｜更新：{_esc(ds.get('updated_at_taipei', '-'))}）</h2>"
@@ -484,11 +514,22 @@ def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) ->
                     f"<td>{_esc(chk.get('best_prize_tier'))}（中 {_esc(chk.get('best_hit_count'))} 碼）</td>"
                     "</tr>"
                 )
+            _rb = eval_s.get("random_baseline") or {}
+            _rb_html = ""
+            if _rb:
+                _rb_html = (
+                    f"<p>隨機基準（超幾何期望）：單注 &gt;=2 碼 {_esc(_fmt_pct(_rb.get('single_ticket_ge_2_rate')))}、"
+                    f"&gt;=3 碼 {_esc(_fmt_pct(_rb.get('single_ticket_ge_3_rate')))}；"
+                    f"5 注最佳 &gt;=2 碼 {_esc(_fmt_pct(_rb.get('best_of_5_ge_2_rate')))}；"
+                    f"隨機每注期望獎金約 NT${_esc(_rb.get('expected_payout_per_ticket_twd'))}（成本 NT$50，回報率約 "
+                    f"{_esc(_fmt_pct(_rb.get('expected_return_rate')))}）。若回測低於此基準，代表選號未優於隨機。</p>"
+                )
             bt_html = (
                 "<h3>近 5 期無前視回測逐期對獎對照</h3>"
                 f"<p>歷史回測（{_esc(eval_s.get('evaluated_draws', 0))} 期）：單注 &gt;=2 碼 {_esc(_fmt_pct(eval_s.get('ge_2_rate')))}、&gt;=3 碼 {_esc(_fmt_pct(eval_s.get('ge_3_rate')))}；"
                 f"5 注縮水組最佳 &gt;=2 碼 {_esc(_fmt_pct(eval_s.get('best_of_wheeled_ge_2_rate')))}</p>"
-                "<table><thead><tr><th>開獎期別</th><th>開獎日期</th><th>實際開獎號碼</th><th>Top-1 推薦</th><th>對中號碼</th><th>5 注最佳成績</th></tr></thead>"
+                + _rb_html
+                + "<table><thead><tr><th>開獎期別</th><th>開獎日期</th><th>實際開獎號碼</th><th>Top-1 推薦</th><th>對中號碼</th><th>5 注最佳成績</th></tr></thead>"
                 f"<tbody>{''.join(bt_rows)}</tbody></table>"
             )
 
@@ -506,6 +547,12 @@ def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) ->
         tallies = compute_sport_tallies(ds)
         acc_text = (
             f"{_fmt_pct(ev.get('winner_accuracy'))} ({ev.get('correct_picks')}/{ev.get('total_evaluated')}，Brier={ev.get('brier_score')})"
+            + (
+                f"；{small_sample_note(ev.get('total_evaluated') or 0)}，"
+                f"{wilson_interval_text(ev.get('correct_picks') or 0, ev.get('total_evaluated') or 0)}"
+                if small_sample_note(ev.get("total_evaluated") or 0)
+                else ""
+            )
             if ev.get("total_evaluated")
             else "尚無已結算樣本"
         )
@@ -617,6 +664,14 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                 f"- 無前視歷史回測（{eval_s['evaluated_draws']} 期）：單注 `>=2` 碼 {_fmt_pct(eval_s.get('ge_2_rate'))}、`>=3` 碼 {_fmt_pct(eval_s.get('ge_3_rate'))}；"
                 f"5 注縮水組最佳 `>=2` 碼 {_fmt_pct(eval_s.get('best_of_wheeled_ge_2_rate'))}"
             )
+            rb = eval_s.get("random_baseline") or {}
+            if rb:
+                lines.append(
+                    f"- 隨機基準（超幾何期望）：單注 `>=2` 碼 {_fmt_pct(rb.get('single_ticket_ge_2_rate'))}、`>=3` 碼 {_fmt_pct(rb.get('single_ticket_ge_3_rate'))}；"
+                    f"5 注最佳 `>=2` 碼 {_fmt_pct(rb.get('best_of_5_ge_2_rate'))}；"
+                    f"隨機每注期望獎金約 NT${rb.get('expected_payout_per_ticket_twd')}（成本 NT$50，回報率約 {_fmt_pct(rb.get('expected_return_rate'))}）。"
+                    f"若回測低於此基準，代表選號未優於隨機。"
+                )
         preds = d539.get("predictions") or []
         if preds:
             lines.append("")
@@ -684,10 +739,17 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
         )
         ev = ds.get("evaluation_summary") or {}
         if ev.get("total_evaluated"):
+            _note = small_sample_note(ev.get("total_evaluated") or 0)
             lines.append(
                 f"- 歷史勝負準確率（主 KPI）：**{_fmt_pct(ev.get('winner_accuracy'))}**（{ev.get('correct_picks')}/{ev.get('total_evaluated')}，Brier={ev.get('brier_score')}）"
+                + (f"；{_note}，{wilson_interval_text(ev.get('correct_picks') or 0, ev.get('total_evaluated') or 0)}" if _note else "")
             )
-        preds = ds.get("predictions") or []
+        if ds.get("season_status") == "休季":
+            lines.append("- **MLB 休季中**（11–2 月無例行賽），本日無賽事預測。")
+        preds = [p for p in (ds.get("predictions") or []) if p.get("data_status") != "insufficient_data"]
+        _skipped_n = sum(1 for p in (ds.get("predictions") or []) if p.get("data_status") == "insufficient_data")
+        if _skipped_n:
+            lines.append(f"- 另有 {_skipped_n} 場因關鍵欄位缺漏未推送（已跳過）。")
         if preds:
             lines.append("")
             lines.append("#### 當日賽事預測")
@@ -709,7 +771,7 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
                     f"`{p.get('data_status')}` | {p.get('confidence_stars')} ({p.get('stars_label')}) | {miss} |"
                 )
 
-        settled = _settled_sport_records(ds, limit=15)
+        settled = _settled_sport_records(ds, limit=10)
         lines.append("")
         lines.append("#### 近期已結算賽果逐場對獎表")
         if settled:

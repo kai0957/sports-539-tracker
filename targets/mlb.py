@@ -99,6 +99,17 @@ def _fetch_mlb_pitcher_season_stats(person_id: int, season: int) -> dict[str, fl
     return {}
 
 
+MLB_OFFSEASON_MONTHS = {11, 12, 1, 2}  # MLB 例行賽為 3–10 月；11–2 月為休季
+
+
+def is_mlb_offseason(target_date: str) -> bool:
+    """True when the date falls in the MLB off-season (Nov–Feb)."""
+    try:
+        return int(target_date[5:7]) in MLB_OFFSEASON_MONTHS
+    except (ValueError, IndexError):
+        return False
+
+
 class MLBEvaluator(BaseSportEvaluator):
     target_name = "mlb"
     league_label = "MLB"
@@ -163,9 +174,15 @@ class MLBEvaluator(BaseSportEvaluator):
             pass
 
         if not raw_games:
+            offseason = is_mlb_offseason(target_date)
             return [], {
                 "source": MLB_SCHEDULE_API,
-                "error": "當日 MLB 無排定賽事（可能為休賽季或無賽程）",
+                "season_status": "休季" if offseason else None,
+                "error": (
+                    "MLB 休季中（11–2 月無例行賽）"
+                    if offseason
+                    else "當日 MLB 無排定賽事（可能為休賽季或無賽程）"
+                ),
                 "settled_outcomes": settled_outcomes,
             }
 

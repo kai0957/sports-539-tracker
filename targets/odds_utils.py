@@ -50,6 +50,43 @@ def parse_odds_to_decimal(raw_value: Any) -> float | None:
     return None
 
 
+SMALL_SAMPLE_THRESHOLD = 30
+
+
+def wilson_score_interval(
+    correct: int, total: int, z: float = 1.96
+) -> dict[str, float] | None:
+    """Wilson 95% confidence interval for a win rate (correct/total).
+
+    Returns {"lower": .., "upper": ..} as proportions, or None when total == 0.
+    """
+    if total <= 0:
+        return None
+    p = correct / total
+    denom = 1.0 + z * z / total
+    centre = p + z * z / (2.0 * total)
+    margin = z * math.sqrt(p * (1.0 - p) / total + z * z / (4.0 * total * total))
+    return {
+        "lower": round(max(0.0, (centre - margin) / denom), 4),
+        "upper": round(min(1.0, (centre + margin) / denom), 4),
+    }
+
+
+def small_sample_note(total: int) -> str:
+    """Warning text shown next to any win rate with fewer than 30 samples."""
+    if 0 < total < SMALL_SAMPLE_THRESHOLD:
+        return f"樣本過小，僅供參考（n={total}，未滿 {SMALL_SAMPLE_THRESHOLD} 場）"
+    return ""
+
+
+def wilson_interval_text(correct: int, total: int) -> str:
+    """Human-readable Wilson 95% CI, e.g. '95% CI 22.4%–88.8%'."""
+    ci = wilson_score_interval(correct, total)
+    if ci is None:
+        return ""
+    return f"95% CI {ci['lower'] * 100:.1f}%–{ci['upper'] * 100:.1f}%"
+
+
 def compute_no_vig_probs(
     home_odds: Any,
     away_odds: Any,

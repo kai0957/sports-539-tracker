@@ -299,24 +299,33 @@ class NHLEvaluator(BaseSportEvaluator):
         notes: list[str] = []
         logit = 0.0
 
-        # 1. Starting goalies (SV% & GAA; require confirmed starter)
+        # 1. Starting goalies (SV% & GAA). When the official starter is not yet
+        # locked, use the club's most-started goalie (roster[0]) as an estimate:
+        # it counts as present, but the game is capped at 2 stars (see
+        # BaseSportEvaluator._evaluate_single_game) and labelled as unconfirmed.
         goalie_confirmed = game.get("goalie_confirmed", True)
         h_sv = _num(game.get("home_goalie_sv_pct"))
         a_sv = _num(game.get("away_goalie_sv_pct"))
         h_gaa = _num(game.get("home_goalie_gaa"))
         a_gaa = _num(game.get("away_goalie_gaa"))
         goalie_contrib = None
-        if goalie_confirmed is not False and None not in (h_sv, a_sv, h_gaa, a_gaa):
+        goalie_source = "confirmed" if goalie_confirmed is not False else "most_started_fallback"
+        if None not in (h_sv, a_sv, h_gaa, a_gaa):
             present.append("starting_goalies")
             sv_edge = (h_sv - a_sv) * 24.0
             gaa_edge = (a_gaa - h_gaa) * 0.22
             goalie_contrib = round(sv_edge + gaa_edge, 4)
             logit += goalie_contrib
-            notes.append(
-                f"先發門將評分差 {goalie_contrib:+.2f}（主 SV% {h_sv:.3f} vs 客 {a_sv:.3f}）"
-            )
+            if goalie_confirmed is False:
+                notes.append(
+                    f"先發門將未確認，以出賽最多門將估算（主 SV% {h_sv:.3f} vs 客 {a_sv:.3f}），星度上限 2 顆"
+                )
+            else:
+                notes.append(
+                    f"先發門將評分差 {goalie_contrib:+.2f}（主 SV% {h_sv:.3f} vs 客 {a_sv:.3f}）"
+                )
         elif goalie_confirmed is False:
-            notes.append("先發門將尚未於官方賽前名單正式鎖定，已依規則強制降星")
+            notes.append("先發門將尚未於官方賽前名單正式鎖定，且無可用門將數據，已依規則強制降星")
 
         # 2. Team offense & defense (GF/G, GA/G)
         h_gf = _num(game.get("home_gf_per_game"))
@@ -384,6 +393,7 @@ class NHLEvaluator(BaseSportEvaluator):
         features = {
             "starting_goalies": {
                 "goalie_confirmed": bool(goalie_confirmed),
+                "goalie_source": goalie_source,
                 "home_goalie_name": game.get("home_goalie_name"),
                 "away_goalie_name": game.get("away_goalie_name"),
                 "home_sv_pct": h_sv,
