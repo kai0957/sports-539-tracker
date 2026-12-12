@@ -98,3 +98,24 @@ class TestLedgerAndBacktest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestVariantsAndAudit(unittest.TestCase):
+    def test_variants_produce_five_tickets(self):
+        from targets.strategy_539_variants import VARIANTS, backtest_variant
+        draws = make_draws()
+        for name, fn in VARIANTS.items():
+            gen = fn(draws)
+            self.assertEqual(len(gen["tickets"]), 5, name)
+            bt = backtest_variant(draws, fn)
+            self.assertEqual(bt["evaluated_draws"], 100, name)
+            self.assertIsNotNone(bt["best_of_5_ge_2_wilson95"], name)
+
+    def test_randomness_audit(self):
+        from targets.strategy_539_variants import randomness_audit, _gammaincc
+        audit = randomness_audit(make_draws())
+        self.assertEqual(audit["df"], 38)
+        self.assertTrue(0.0 <= audit["chi_square_p_value"] <= 1.0)
+        self.assertLessEqual(audit["shannon_entropy_bits"], audit["max_entropy_bits"])
+        # 卡方 df=38 臨界值 53.38 (p=0.05) 驗證不完全伽瑪實作
+        self.assertAlmostEqual(_gammaincc(19, 53.38 / 2), 0.05, places=2)

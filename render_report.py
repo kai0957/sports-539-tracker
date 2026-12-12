@@ -264,6 +264,8 @@ def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[st
                     "backtest_current_same_window": (d539.get("strategy_v2") or {}).get("backtest_current_same_window"),
                     "random_baseline": (d539.get("strategy_v2") or {}).get("random_baseline"),
                     "ledger_summary": (d539.get("strategy_v2") or {}).get("ledger_summary"),
+                    "variants_backtest": (d539.get("strategy_v2") or {}).get("variants_backtest"),
+                    "randomness_audit": (d539.get("strategy_v2") or {}).get("randomness_audit"),
                     "settled_entries": list(reversed(
                         [e for e in (d539.get("strategy_v2_history") or []) if e.get("settled")][-15:])),
                 }

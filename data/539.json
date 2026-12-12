@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-12T02:23:31+00:00",
-  "updated_at_taipei": "2026-12-12T10:23:31+08:00",
+  "updated_at_utc": "2026-12-12T02:29:07+00:00",
+  "updated_at_taipei": "2026-12-12T10:29:07+08:00",
   "target_date": "2026-12-12",
   "fetch_status": {
     "mode": "offline",
@@ -1531,6 +1531,109 @@
     }
   ],
   "strategy_v2": {
+    "tickets": [
+      {
+        "ticket_index": 1,
+        "numbers": [
+          2,
+          3,
+          7,
+          28,
+          39
+        ],
+        "hot": 2,
+        "warm": 2,
+        "cold": 1,
+        "structure": "2熱2溫1冷",
+        "odd_even": "3:2",
+        "big_small": "3:2",
+        "sum": 79,
+        "conformity_score": 100.0,
+        "relaxation_level": 0
+      },
+      {
+        "ticket_index": 2,
+        "numbers": [
+          6,
+          7,
+          32,
+          36,
+          39
+        ],
+        "hot": 2,
+        "warm": 2,
+        "cold": 1,
+        "structure": "2熱2溫1冷",
+        "odd_even": "2:3",
+        "big_small": "2:3",
+        "sum": 120,
+        "conformity_score": 100.0,
+        "relaxation_level": 0
+      },
+      {
+        "ticket_index": 3,
+        "numbers": [
+          2,
+          3,
+          32,
+          36,
+          39
+        ],
+        "hot": 2,
+        "warm": 2,
+        "cold": 1,
+        "structure": "2熱2溫1冷",
+        "odd_even": "2:3",
+        "big_small": "2:3",
+        "sum": 112,
+        "conformity_score": 100.0,
+        "relaxation_level": 0
+      },
+      {
+        "ticket_index": 4,
+        "numbers": [
+          3,
+          7,
+          28,
+          32,
+          36
+        ],
+        "hot": 2,
+        "warm": 2,
+        "cold": 1,
+        "structure": "2熱2溫1冷",
+        "odd_even": "2:3",
+        "big_small": "2:3",
+        "sum": 106,
+        "conformity_score": 100.0,
+        "relaxation_level": 0
+      },
+      {
+        "ticket_index": 5,
+        "numbers": [
+          2,
+          6,
+          7,
+          28,
+          39
+        ],
+        "hot": 2,
+        "warm": 2,
+        "cold": 1,
+        "structure": "2熱2溫1冷",
+        "odd_even": "2:3",
+        "big_small": "3:2",
+        "sum": 82,
+        "conformity_score": 100.0,
+        "relaxation_level": 0
+      }
+    ],
+    "relaxation_level": 0,
+    "relaxation_note": "全過濾（2熱2溫1冷＋奇偶3:2/2:3＋大小3:2/2:3＋和值75~125）",
+    "pair_coverage": "27/28",
+    "triple_coverage": "40/56",
+    "stake_twd": 250,
+    "conformity_note": "結構符合度為結構吻合程度（滿分100），不是中獎機率；539為獨立隨機開獎。",
     "strategy": "v2_core8_2hot2warm1cold",
     "core_pool": [
       2,
@@ -1645,109 +1748,6 @@
       "warm": 24,
       "hot": 7
     },
-    "tickets": [
-      {
-        "ticket_index": 1,
-        "numbers": [
-          2,
-          3,
-          7,
-          28,
-          39
-        ],
-        "hot": 2,
-        "warm": 2,
-        "cold": 1,
-        "structure": "2熱2溫1冷",
-        "odd_even": "3:2",
-        "big_small": "3:2",
-        "sum": 79,
-        "conformity_score": 100.0,
-        "relaxation_level": 0
-      },
-      {
-        "ticket_index": 2,
-        "numbers": [
-          6,
-          7,
-          32,
-          36,
-          39
-        ],
-        "hot": 2,
-        "warm": 2,
-        "cold": 1,
-        "structure": "2熱2溫1冷",
-        "odd_even": "2:3",
-        "big_small": "2:3",
-        "sum": 120,
-        "conformity_score": 100.0,
-        "relaxation_level": 0
-      },
-      {
-        "ticket_index": 3,
-        "numbers": [
-          2,
-          3,
-          32,
-          36,
-          39
-        ],
-        "hot": 2,
-        "warm": 2,
-        "cold": 1,
-        "structure": "2熱2溫1冷",
-        "odd_even": "2:3",
-        "big_small": "2:3",
-        "sum": 112,
-        "conformity_score": 100.0,
-        "relaxation_level": 0
-      },
-      {
-        "ticket_index": 4,
-        "numbers": [
-          3,
-          7,
-          28,
-          32,
-          36
-        ],
-        "hot": 2,
-        "warm": 2,
-        "cold": 1,
-        "structure": "2熱2溫1冷",
-        "odd_even": "2:3",
-        "big_small": "2:3",
-        "sum": 106,
-        "conformity_score": 100.0,
-        "relaxation_level": 0
-      },
-      {
-        "ticket_index": 5,
-        "numbers": [
-          2,
-          6,
-          7,
-          28,
-          39
-        ],
-        "hot": 2,
-        "warm": 2,
-        "cold": 1,
-        "structure": "2熱2溫1冷",
-        "odd_even": "2:3",
-        "big_small": "3:2",
-        "sum": 82,
-        "conformity_score": 100.0,
-        "relaxation_level": 0
-      }
-    ],
-    "relaxation_level": 0,
-    "relaxation_note": "全過濾（2熱2溫1冷＋奇偶3:2/2:3＋大小3:2/2:3＋和值75~125）",
-    "pair_coverage": "27/28",
-    "triple_coverage": "40/56",
-    "stake_twd": 250,
-    "conformity_note": "結構符合度為結構吻合程度（滿分100），不是中獎機率；539為獨立隨機開獎。",
     "backtest": {
       "evaluated_draws": 100,
       "tickets_evaluated": 500,
@@ -1808,7 +1808,110 @@
       "note": "每期投入 NT$250（5注），週日休市不計；累計僅含已結算期別。"
     },
     "history_draws_total": 200,
-    "conclusion": "回測與隨機/現行策略比較見 backtest 欄位；539為獨立隨機開獎，結構符合度不是中獎機率。"
+    "conclusion": "回測與隨機/現行策略比較見 backtest 欄位；539為獨立隨機開獎，結構符合度不是中獎機率。",
+    "variants_backtest": {
+      "bayesian": {
+        "evaluated_draws": 100,
+        "tickets_evaluated": 500,
+        "per_ticket_ge_2_rate": 0.144,
+        "per_ticket_ge_3_rate": 0.01,
+        "best_of_5_ge_2_rate": 0.32,
+        "best_of_5_ge_3_rate": 0.03,
+        "blank_draw_rate": 0.68,
+        "total_stake_twd": 25000,
+        "total_payout_twd": 4850,
+        "net_twd": -20150,
+        "return_rate": 0.194,
+        "best_of_5_ge_2_wilson95": [
+          0.2367,
+          0.4166
+        ],
+        "method": "walk_forward_no_lookahead",
+        "period_range": [
+          "115000200",
+          "115000299"
+        ]
+      },
+      "ewma": {
+        "evaluated_draws": 100,
+        "tickets_evaluated": 500,
+        "per_ticket_ge_2_rate": 0.12,
+        "per_ticket_ge_3_rate": 0.002,
+        "best_of_5_ge_2_rate": 0.25,
+        "best_of_5_ge_3_rate": 0.01,
+        "blank_draw_rate": 0.75,
+        "total_stake_twd": 25000,
+        "total_payout_twd": 3250,
+        "net_twd": -21750,
+        "return_rate": 0.13,
+        "best_of_5_ge_2_wilson95": [
+          0.1755,
+          0.343
+        ],
+        "method": "walk_forward_no_lookahead",
+        "period_range": [
+          "115000200",
+          "115000299"
+        ]
+      },
+      "zscore": {
+        "evaluated_draws": 100,
+        "tickets_evaluated": 500,
+        "per_ticket_ge_2_rate": 0.144,
+        "per_ticket_ge_3_rate": 0.01,
+        "best_of_5_ge_2_rate": 0.32,
+        "best_of_5_ge_3_rate": 0.03,
+        "blank_draw_rate": 0.68,
+        "total_stake_twd": 25000,
+        "total_payout_twd": 4850,
+        "net_twd": -20150,
+        "return_rate": 0.194,
+        "best_of_5_ge_2_wilson95": [
+          0.2367,
+          0.4166
+        ],
+        "method": "walk_forward_no_lookahead",
+        "period_range": [
+          "115000200",
+          "115000299"
+        ]
+      },
+      "pair_cooccurrence": {
+        "evaluated_draws": 100,
+        "tickets_evaluated": 500,
+        "per_ticket_ge_2_rate": 0.134,
+        "per_ticket_ge_3_rate": 0.012,
+        "best_of_5_ge_2_rate": 0.3,
+        "best_of_5_ge_3_rate": 0.04,
+        "blank_draw_rate": 0.7,
+        "total_stake_twd": 25000,
+        "total_payout_twd": 4850,
+        "net_twd": -20150,
+        "return_rate": 0.194,
+        "best_of_5_ge_2_wilson95": [
+          0.2189,
+          0.3959
+        ],
+        "method": "walk_forward_no_lookahead",
+        "period_range": [
+          "115000200",
+          "115000299"
+        ]
+      }
+    },
+    "randomness_audit": {
+      "draws": 200,
+      "chi_square": 29.132,
+      "df": 38,
+      "chi_square_p_value": 0.8488,
+      "serial_overlap_mean": 0.6181,
+      "serial_overlap_expected": 0.641,
+      "serial_overlap_z": -0.458,
+      "shannon_entropy_bits": 5.2646,
+      "max_entropy_bits": 5.2854,
+      "interpretation": "p 值不顯著（>0.05）表示號碼頻率與均勻隨機無統計差異；連期重疊 z 在 ±2 內表示無序列相關證據；熵接近最大值表示分布接近均勻。稽核通過只代表資料像隨機，不代表任何選號策略能贏過隨機。"
+    },
+    "multiple_comparison_warning": "同時比較多種變體再挑最好的是過擬合；約200期樣本下最佳變體看起來贏屬隨機預期，需看 Wilson 95% CI 與隨機基準，不以最大值單獨下結論。"
   },
   "strategy_v2_history": [
     {

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-12T10:23:31+08:00",
+  "generated_at_taipei": "2026-12-12T10:29:08+08:00",
   "targets": {
     "539": {
-      "updated_at_taipei": "2026-12-12T10:23:31+08:00",
+      "updated_at_taipei": "2026-12-12T10:29:07+08:00",
       "live_reconciliation_summary": {
         "total_settled_draws": 2,
         "pending_draws": 1,
@@ -1140,6 +1140,108 @@
           "cumulative_return_rate": null,
           "previous_settlement": null,
           "note": "每期投入 NT$250（5注），週日休市不計；累計僅含已結算期別。"
+        },
+        "variants_backtest": {
+          "bayesian": {
+            "evaluated_draws": 100,
+            "tickets_evaluated": 500,
+            "per_ticket_ge_2_rate": 0.144,
+            "per_ticket_ge_3_rate": 0.01,
+            "best_of_5_ge_2_rate": 0.32,
+            "best_of_5_ge_3_rate": 0.03,
+            "blank_draw_rate": 0.68,
+            "total_stake_twd": 25000,
+            "total_payout_twd": 4850,
+            "net_twd": -20150,
+            "return_rate": 0.194,
+            "best_of_5_ge_2_wilson95": [
+              0.2367,
+              0.4166
+            ],
+            "method": "walk_forward_no_lookahead",
+            "period_range": [
+              "115000200",
+              "115000299"
+            ]
+          },
+          "ewma": {
+            "evaluated_draws": 100,
+            "tickets_evaluated": 500,
+            "per_ticket_ge_2_rate": 0.12,
+            "per_ticket_ge_3_rate": 0.002,
+            "best_of_5_ge_2_rate": 0.25,
+            "best_of_5_ge_3_rate": 0.01,
+            "blank_draw_rate": 0.75,
+            "total_stake_twd": 25000,
+            "total_payout_twd": 3250,
+            "net_twd": -21750,
+            "return_rate": 0.13,
+            "best_of_5_ge_2_wilson95": [
+              0.1755,
+              0.343
+            ],
+            "method": "walk_forward_no_lookahead",
+            "period_range": [
+              "115000200",
+              "115000299"
+            ]
+          },
+          "zscore": {
+            "evaluated_draws": 100,
+            "tickets_evaluated": 500,
+            "per_ticket_ge_2_rate": 0.144,
+            "per_ticket_ge_3_rate": 0.01,
+            "best_of_5_ge_2_rate": 0.32,
+            "best_of_5_ge_3_rate": 0.03,
+            "blank_draw_rate": 0.68,
+            "total_stake_twd": 25000,
+            "total_payout_twd": 4850,
+            "net_twd": -20150,
+            "return_rate": 0.194,
+            "best_of_5_ge_2_wilson95": [
+              0.2367,
+              0.4166
+            ],
+            "method": "walk_forward_no_lookahead",
+            "period_range": [
+              "115000200",
+              "115000299"
+            ]
+          },
+          "pair_cooccurrence": {
+            "evaluated_draws": 100,
+            "tickets_evaluated": 500,
+            "per_ticket_ge_2_rate": 0.134,
+            "per_ticket_ge_3_rate": 0.012,
+            "best_of_5_ge_2_rate": 0.3,
+            "best_of_5_ge_3_rate": 0.04,
+            "blank_draw_rate": 0.7,
+            "total_stake_twd": 25000,
+            "total_payout_twd": 4850,
+            "net_twd": -20150,
+            "return_rate": 0.194,
+            "best_of_5_ge_2_wilson95": [
+              0.2189,
+              0.3959
+            ],
+            "method": "walk_forward_no_lookahead",
+            "period_range": [
+              "115000200",
+              "115000299"
+            ]
+          }
+        },
+        "randomness_audit": {
+          "draws": 200,
+          "chi_square": 29.132,
+          "df": 38,
+          "chi_square_p_value": 0.8488,
+          "serial_overlap_mean": 0.6181,
+          "serial_overlap_expected": 0.641,
+          "serial_overlap_z": -0.458,
+          "shannon_entropy_bits": 5.2646,
+          "max_entropy_bits": 5.2854,
+          "interpretation": "p 值不顯著（>0.05）表示號碼頻率與均勻隨機無統計差異；連期重疊 z 在 ±2 內表示無序列相關證據；熵接近最大值表示分布接近均勻。稽核通過只代表資料像隨機，不代表任何選號策略能贏過隨機。"
         },
         "settled_entries": []
       }

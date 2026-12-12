@@ -210,14 +210,17 @@ def _passes_level(meta: dict[str, Any], level: int) -> bool:
     return True
 
 
-def generate_v2_tickets(draws: list[dict[str, Any]]) -> dict[str, Any]:
-    """由歷史（時間序）產出 8 碼核心池 + 5 注。需至少 100 期才有完整窗口。"""
-    stats = ball_stats(draws)
-    pool = select_core_pool(stats)
+def tickets_from_pool(pool: list[int], stats: dict[int, dict[str, Any]],
+                      *, extra_combo_score=None) -> dict[str, Any]:
+    """由 8 碼池 + 分類統計產出 5 注（過濾/放寬/貪婪覆蓋，deterministic）。
+
+    extra_combo_score(combo)->float 可加注組層級加分（如 pair co-occurrence）。
+    """
     combos = []
     for combo in combinations(pool, DRAW_SIZE):
         meta = ticket_structure(combo, stats)
-        combos.append((combo, meta, conformity_score(meta)))
+        conf = conformity_score(meta) + (extra_combo_score(combo) if extra_combo_score else 0.0)
+        combos.append((combo, meta, round(conf, 1)))
     level = 0
     candidates = [c for c in combos if _passes_level(c[1], 0)]
     while len(candidates) < TICKETS_PER_DRAW and level < 4:
@@ -248,10 +251,6 @@ def generate_v2_tickets(draws: list[dict[str, Any]]) -> dict[str, Any]:
         for i, (combo, meta, conf) in enumerate(selected)
     ]
     return {
-        "strategy": "v2_core8_2hot2warm1cold",
-        "core_pool": pool,
-        "core_pool_detail": [stats[b] for b in pool],
-        "class_counts": dict(Counter(stats[b]["class"] for b in range(1, 40))),
         "tickets": tickets,
         "relaxation_level": level,
         "relaxation_note": RELAXATION_LEVELS[level],
@@ -260,6 +259,18 @@ def generate_v2_tickets(draws: list[dict[str, Any]]) -> dict[str, Any]:
         "stake_twd": STAKE_PER_DRAW,
         "conformity_note": "結構符合度為結構吻合程度（滿分100），不是中獎機率；539為獨立隨機開獎。",
     }
+
+
+def generate_v2_tickets(draws: list[dict[str, Any]]) -> dict[str, Any]:
+    """由歷史（時間序）產出 8 碼核心池 + 5 注。需至少 100 期才有完整窗口。"""
+    stats = ball_stats(draws)
+    pool = select_core_pool(stats)
+    result = tickets_from_pool(pool, stats)
+    result["strategy"] = "v2_core8_2hot2warm1cold"
+    result["core_pool"] = pool
+    result["core_pool_detail"] = [stats[b] for b in pool]
+    result["class_counts"] = dict(Counter(stats[b]["class"] for b in range(1, 40)))
+    return result
 
 
 def settle_tickets(tickets: list[dict[str, Any]], actual: dict[str, Any]) -> dict[str, Any]:

@@ -1066,6 +1066,15 @@ class Lottery539Evaluator:
                 "history_draws_total": n_draws,
                 "conclusion": "回測與隨機/現行策略比較見 backtest 欄位；539為獨立隨機開獎，結構符合度不是中獎機率。",
             }
+            from .strategy_539_variants import VARIANTS, backtest_variant, randomness_audit
+            strategy_v2["variants_backtest"] = {
+                name: backtest_variant(merged_draws, fn) for name, fn in VARIANTS.items()
+            }
+            strategy_v2["randomness_audit"] = randomness_audit(merged_draws)
+            strategy_v2["multiple_comparison_warning"] = (
+                "同時比較多種變體再挑最好的是過擬合；約200期樣本下最佳變體看起來贏屬隨機預期，"
+                "需看 Wilson 95% CI 與隨機基準，不以最大值單獨下結論。"
+            )
             if os.environ.get("STRATEGY_539") == "v2" and predictions:
                 for pred, t in zip(predictions, v2_gen["tickets"]):
                     pred["numbers"] = t["numbers"]
