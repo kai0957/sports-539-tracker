@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-12T10:29:08+08:00",
+  "generated_at_taipei": "2026-12-12T12:24:46+08:00",
   "targets": {
     "539": {
-      "updated_at_taipei": "2026-12-12T10:29:07+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:42+08:00",
       "live_reconciliation_summary": {
         "total_settled_draws": 2,
         "pending_draws": 1,
@@ -1247,7 +1247,7 @@
       }
     },
     "mlb": {
-      "updated_at_taipei": "2026-12-12T00:06:32+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:42+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 0,
@@ -1280,13 +1280,13 @@
       "settled_games": []
     },
     "nba": {
-      "updated_at_taipei": "2026-12-12T00:06:33+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:44+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
-        "total_evaluated": 15,
-        "correct_picks": 8,
-        "winner_accuracy": 0.5333,
-        "brier_score": 0.2612,
+        "total_evaluated": 16,
+        "correct_picks": 9,
+        "winner_accuracy": 0.5625,
+        "brier_score": 0.2534,
         "by_confidence_stars": {
           "1": {
             "total": 6,
@@ -1299,8 +1299,8 @@
             "accuracy": 0.8
           },
           "3": {
-            "total": 1,
-            "correct": 1,
+            "total": 2,
+            "correct": 2,
             "accuracy": 1.0
           },
           "4": {
@@ -1317,34 +1317,48 @@
       },
       "tallies": {
         "daily": {
-          "date": "2026-12-10",
-          "correct": 6,
-          "wrong": 7,
+          "date": "2026-12-11",
+          "correct": 1,
+          "wrong": 0,
           "skipped": 0,
-          "evaluated": 13,
-          "accuracy": 0.4615,
+          "evaluated": 1,
+          "accuracy": 1.0,
           "accuracy_ci": {
-            "lower": 0.2321,
-            "upper": 0.7086
+            "lower": 0.2065,
+            "upper": 1.0
           },
-          "small_sample_note": "樣本過小，僅供參考（n=13，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=1，未滿 30 場）"
         },
         "cumulative": {
-          "correct": 8,
+          "correct": 9,
           "wrong": 7,
           "skipped": 0,
-          "evaluated": 15,
-          "accuracy": 0.5333,
+          "evaluated": 16,
+          "accuracy": 0.5625,
           "accuracy_ci": {
-            "lower": 0.3012,
-            "upper": 0.7519
+            "lower": 0.3318,
+            "upper": 0.769
           },
-          "small_sample_note": "樣本過小，僅供參考（n=15，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=16，未滿 30 場）"
         },
-        "daily_text": "當日對錯（2026-12-10）：對 6 場／錯 7 場（勝率 46.2%）；樣本過小，僅供參考（n=13，未滿 30 場），95% CI 23.2%–70.9%",
-        "cumulative_text": "累計對錯：對 8 場／錯 7 場（勝率 53.3%）；樣本過小，僅供參考（n=15，未滿 30 場），95% CI 30.1%–75.2%"
+        "daily_text": "當日對錯（2026-12-11）：對 1 場／錯 0 場（勝率 100.0%）；樣本過小，僅供參考（n=1，未滿 30 場），95% CI 20.6%–100.0%",
+        "cumulative_text": "累計對錯：對 9 場／錯 7 場（勝率 56.2%）；樣本過小，僅供參考（n=16，未滿 30 場），95% CI 33.2%–76.9%"
       },
       "settled_games": [
+        {
+          "game_id": "nba-401909456",
+          "game_date": "2026-12-11",
+          "away_team": "聖安東尼奧馬刺",
+          "home_team": "波士頓塞爾提克",
+          "predicted_team": "波士頓塞爾提克",
+          "actual_winner_team": "波士頓塞爾提克",
+          "actual_away_score": 84,
+          "actual_home_score": 94,
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
         {
           "game_id": "nba-401938765",
           "game_date": "2026-12-10",
@@ -1558,61 +1572,103 @@
       ]
     },
     "nhl": {
-      "updated_at_taipei": "2026-12-12T00:06:34+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:46+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
-        "total_evaluated": 19,
-        "correct_picks": 14,
-        "winner_accuracy": 0.7368,
-        "brier_score": 0.2031,
+        "total_evaluated": 22,
+        "correct_picks": 16,
+        "winner_accuracy": 0.7273,
+        "brier_score": 0.199,
         "by_confidence_stars": {
           "1": {
-            "total": 3,
+            "total": 4,
             "correct": 3,
-            "accuracy": 1.0
+            "accuracy": 0.75
           },
           "2": {
-            "total": 7,
-            "correct": 4,
-            "accuracy": 0.5714
+            "total": 8,
+            "correct": 5,
+            "accuracy": 0.625
           },
           "3": {
-            "total": 9,
-            "correct": 7,
-            "accuracy": 0.7778
+            "total": 10,
+            "correct": 8,
+            "accuracy": 0.8
           }
         }
       },
       "tallies": {
         "daily": {
-          "date": "2026-12-10",
-          "correct": 8,
-          "wrong": 3,
+          "date": "2026-12-11",
+          "correct": 2,
+          "wrong": 1,
           "skipped": 0,
-          "evaluated": 11,
-          "accuracy": 0.7273,
+          "evaluated": 3,
+          "accuracy": 0.6667,
           "accuracy_ci": {
-            "lower": 0.4343,
-            "upper": 0.9025
+            "lower": 0.2077,
+            "upper": 0.9385
           },
-          "small_sample_note": "樣本過小，僅供參考（n=11，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=3，未滿 30 場）"
         },
         "cumulative": {
-          "correct": 14,
-          "wrong": 5,
+          "correct": 16,
+          "wrong": 6,
           "skipped": 5,
-          "evaluated": 19,
-          "accuracy": 0.7368,
+          "evaluated": 22,
+          "accuracy": 0.7273,
           "accuracy_ci": {
-            "lower": 0.5121,
-            "upper": 0.8819
+            "lower": 0.5185,
+            "upper": 0.8685
           },
-          "small_sample_note": "樣本過小，僅供參考（n=19，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=22，未滿 30 場）"
         },
-        "daily_text": "當日對錯（2026-12-10）：對 8 場／錯 3 場（勝率 72.7%）；樣本過小，僅供參考（n=11，未滿 30 場），95% CI 43.4%–90.2%",
-        "cumulative_text": "累計對錯：對 14 場／錯 5 場（跳過 5 場，勝率 73.7%）；樣本過小，僅供參考（n=19，未滿 30 場），95% CI 51.2%–88.2%"
+        "daily_text": "當日對錯（2026-12-11）：對 2 場／錯 1 場（勝率 66.7%）；樣本過小，僅供參考（n=3，未滿 30 場），95% CI 20.8%–93.8%",
+        "cumulative_text": "累計對錯：對 16 場／錯 6 場（跳過 5 場，勝率 72.7%）；樣本過小，僅供參考（n=22，未滿 30 場），95% CI 51.8%–86.9%"
       },
       "settled_games": [
+        {
+          "game_id": "nhl-2026020512",
+          "game_date": "2026-12-11",
+          "away_team": "紐約島人",
+          "home_team": "卡羅來納颶風",
+          "predicted_team": "卡羅來納颶風",
+          "actual_winner_team": "卡羅來納颶風",
+          "actual_away_score": 2,
+          "actual_home_score": 3,
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020511",
+          "game_date": "2026-12-11",
+          "away_team": "卡加利火焰",
+          "home_team": "費城飛人",
+          "predicted_team": "費城飛人",
+          "actual_winner_team": "費城飛人",
+          "actual_away_score": 0,
+          "actual_home_score": 4,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020510",
+          "game_date": "2026-12-11",
+          "away_team": "紐約遊騎兵",
+          "home_team": "底特律紅翼",
+          "predicted_team": "底特律紅翼",
+          "actual_winner_team": "紐約遊騎兵",
+          "actual_away_score": 5,
+          "actual_home_score": 4,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
         {
           "game_id": "nhl-2026020509",
           "game_date": "2026-12-10",

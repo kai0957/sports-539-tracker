@@ -1,14 +1,14 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-12T10:29:08+08:00",
+  "generated_at_taipei": "2026-12-12T12:24:46+08:00",
   "targets": {
     "539": {
       "target_date": "2026-12-12",
-      "updated_at_taipei": "2026-12-12T10:29:07+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:42+08:00",
       "data_status": "ok",
       "is_stale": false,
-      "live_fetch_failed": false,
+      "live_fetch_failed": true,
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
       "confidence_reason": "欄位完整（基準強度 0.58）；有效歷史開獎 200 期（最新期別：115000299）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
@@ -505,7 +505,7 @@
     },
     "mlb": {
       "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-12T00:06:32+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:42+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": "休季",
       "skipped_count": 0,
@@ -526,16 +526,18 @@
     },
     "nba": {
       "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-12T00:06:33+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:44+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
-      "data_status": "ok",
+      "data_status": "partial",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.56）；當日共 1 場賽事，所有關鍵與次要特徵齊全（平均星度 3.00）",
-      "missing_fields": [],
-      "recommendation": "訊號偏弱，謹慎參考",
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 1 場（完整 0 場、部分缺漏 1 場、資料不足 0 場）",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "建議跳過或極度保守參考",
       "predictions": [
         {
           "game_id": "nba-401909456",
@@ -547,7 +549,7 @@
           "predicted_winner": "home",
           "predicted_team": "波士頓塞爾提克",
           "predicted_win_probability": 0.6298,
-          "model_edge": 0.1724,
+          "model_edge": null,
           "expected_score_ref": {
             "home_points_ref": 110.6,
             "away_points_ref": 103.7,
@@ -555,27 +557,31 @@
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
+          "data_status": "partial",
           "confidence_stars": 3,
           "stars_label": "★★★☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.65）；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分；相對去水市場機率具正向邊際 +17.2%",
-          "missing_fields": [],
-          "recommendation": "基準訊號中等，可參考"
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "謹慎參考"
         }
       ]
     },
     "nhl": {
       "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-12T00:06:34+08:00",
+      "updated_at_taipei": "2026-12-12T12:24:46+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
-      "data_status": "ok",
+      "data_status": "partial",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；當日共 4 場賽事，所有關鍵與次要特徵齊全（平均星度 2.00）",
-      "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過",
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 4 場（完整 1 場、部分缺漏 3 場、資料不足 0 場）",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "建議跳過或極度保守參考",
       "predictions": [
         {
           "game_id": "nhl-2026020510",
@@ -584,22 +590,24 @@
           "home_team": "底特律紅翼",
           "away_team_en": "Rangers",
           "home_team_en": "Red Wings",
-          "predicted_winner": "away",
-          "predicted_team": "紐約遊騎兵",
-          "predicted_win_probability": 0.626,
-          "model_edge": 0.1546,
+          "predicted_winner": "home",
+          "predicted_team": "底特律紅翼",
+          "predicted_win_probability": 0.5282,
+          "model_edge": null,
           "expected_score_ref": {
-            "home_goals_ref": 2.88,
-            "away_goals_ref": 2.95,
+            "home_goals_ref": 3.04,
+            "away_goals_ref": 2.87,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.64）；先發門將未確認，以出賽最多門將估算（主 SV% 0.861 vs 客 0.901），星度上限 2 顆；場均淨勝球差 -0.38；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +15.5%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
-          "missing_fields": [],
-          "recommendation": "謹慎參考（先發門將未確認）"
+          "data_status": "partial",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.40（主 SV% 0.901 vs 客 0.892）；場均淨勝球差 -0.43；近 10 場走勢差 -0.100",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "建議跳過或極度保守參考"
         },
         {
           "game_id": "nhl-2026020511",
@@ -610,20 +618,22 @@
           "home_team_en": "Flyers",
           "predicted_winner": "home",
           "predicted_team": "費城飛人",
-          "predicted_win_probability": 0.5856,
-          "model_edge": -0.0473,
+          "predicted_win_probability": 0.5741,
+          "model_edge": null,
           "expected_score_ref": {
             "home_goals_ref": 3.25,
-            "away_goals_ref": 2.89,
+            "away_goals_ref": 2.78,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
+          "data_status": "partial",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.46）；先發門將未確認，以出賽最多門將估算（主 SV% 0.885 vs 客 0.879），星度上限 2 顆；場均淨勝球差 +0.15；近 10 場走勢差 -0.050；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
-          "missing_fields": [],
-          "recommendation": "訊號偏弱，謹慎參考"
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 -0.09（主 SV% 0.892 vs 客 0.898）；場均淨勝球差 +0.38；近 10 場走勢差 +0.000；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "建議跳過或極度保守參考"
         },
         {
           "game_id": "nhl-2026020512",
@@ -634,20 +644,22 @@
           "home_team_en": "Hurricanes",
           "predicted_winner": "home",
           "predicted_team": "卡羅來納颶風",
-          "predicted_win_probability": 0.7342,
-          "model_edge": -0.0352,
+          "predicted_win_probability": 0.7611,
+          "model_edge": null,
           "expected_score_ref": {
-            "home_goals_ref": 3.51,
-            "away_goals_ref": 2.19,
+            "home_goals_ref": 3.58,
+            "away_goals_ref": 2.29,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.84）；先發門將未確認，以出賽最多門將估算（主 SV% 0.913 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +1.93；近 10 場走勢差 +0.400；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
-          "missing_fields": [],
-          "recommendation": "謹慎參考（先發門將未確認）"
+          "data_status": "partial",
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.32（主 SV% 0.905 vs 客 0.895）；場均淨勝球差 +1.94；近 10 場走勢差 +0.450；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "謹慎參考"
         },
         {
           "game_id": "nhl-2026020513",
@@ -659,7 +671,7 @@
           "predicted_winner": "away",
           "predicted_team": "洛杉磯國王",
           "predicted_win_probability": 0.5858,
-          "model_edge": 0.0357,
+          "model_edge": 0.0553,
           "expected_score_ref": {
             "home_goals_ref": 3.12,
             "away_goals_ref": 3.49,
@@ -669,7 +681,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.54）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.889），星度上限 2 顆；場均淨勝球差 -1.09；近 10 場走勢差 -0.450；相對去水市場機率具正向邊際 +3.6%",
+          "confidence_reason": "欄位完整（基準強度 0.54）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.889），星度上限 2 顆；場均淨勝球差 -1.09；近 10 場走勢差 -0.450；相對去水市場機率具正向邊際 +5.5%",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
         }

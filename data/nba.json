@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-11T16:06:33+00:00",
-  "updated_at_taipei": "2026-12-12T00:06:33+08:00",
+  "updated_at_utc": "2026-12-12T04:24:44+00:00",
+  "updated_at_taipei": "2026-12-12T12:24:44+08:00",
   "target_date": "2026-12-11",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -42,24 +42,26 @@
     "odds_feed": {
       "enabled": true,
       "status": "ok",
-      "matched_events": 1,
-      "matched_games": 1
+      "matched_events": 8,
+      "matched_games": 0
     },
     "games_found": 1
   },
   "season_status": null,
-  "data_status": "ok",
+  "data_status": "partial",
   "confidence_stars": 2,
   "stars_label": "★★☆☆☆",
-  "confidence_reason": "欄位完整（基準強度 0.56）；當日共 1 場賽事，所有關鍵與次要特徵齊全（平均星度 3.00）",
-  "missing_fields": [],
-  "recommendation": "訊號偏弱，謹慎參考",
+  "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 1 場（完整 0 場、部分缺漏 1 場、資料不足 0 場）",
+  "missing_fields": [
+    "market_odds"
+  ],
+  "recommendation": "建議跳過或極度保守參考",
   "evaluation_summary": {
     "primary_kpi": "winner_accuracy",
-    "total_evaluated": 15,
-    "correct_picks": 8,
-    "winner_accuracy": 0.5333,
-    "brier_score": 0.2612,
+    "total_evaluated": 16,
+    "correct_picks": 9,
+    "winner_accuracy": 0.5625,
+    "brier_score": 0.2534,
     "by_confidence_stars": {
       "1": {
         "total": 6,
@@ -72,8 +74,8 @@
         "accuracy": 0.8
       },
       "3": {
-        "total": 1,
-        "correct": 1,
+        "total": 2,
+        "correct": 2,
         "accuracy": 1.0
       },
       "4": {
@@ -108,12 +110,7 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.1,
-        "away_decimal_odds": 1.77,
-        "overround": 0.0412,
-        "fair_home_prob": 0.4574,
-        "fair_away_prob": 0.5426,
-        "model_edge": 0.1724
+        "model_edge": null
       },
       "features": {
         "off_def_pace_ratings": {
@@ -137,7 +134,7 @@
           "home_injury_impact": 0.0,
           "away_injury_impact": -8.0,
           "home_injury_notes": "無傷兵通報",
-          "away_injury_notes": "Luke Kornet (Out), Tobias Harris (Out), Dylan Harper (Day-To-Day), Victor Wembanyama (Day-To-Day), Keldon Johnson (Out)",
+          "away_injury_notes": "De'Aaron Fox (Out), Luke Kornet (Out), Tobias Harris (Out), Keldon Johnson (Out), Jayden Quaintance (Out)",
           "logit_contribution": 0.8
         },
         "home_away_records": {
@@ -146,12 +143,19 @@
           "logit_contribution": -0.12
         }
       },
-      "data_status": "ok",
+      "data_status": "partial",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.65）；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分；相對去水市場機率具正向邊際 +17.2%",
-      "missing_fields": [],
-      "recommendation": "基準訊號中等，可參考"
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "謹慎參考",
+      "actual_winner": "home",
+      "actual_winner_team": "Boston Celtics",
+      "actual_home_score": 94,
+      "actual_away_score": 84,
+      "is_correct": true
     }
   ],
   "history": [
@@ -1176,12 +1180,7 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.1,
-        "away_decimal_odds": 1.77,
-        "overround": 0.0412,
-        "fair_home_prob": 0.4574,
-        "fair_away_prob": 0.5426,
-        "model_edge": 0.1724
+        "model_edge": null
       },
       "features": {
         "off_def_pace_ratings": {
@@ -1205,7 +1204,7 @@
           "home_injury_impact": 0.0,
           "away_injury_impact": -8.0,
           "home_injury_notes": "無傷兵通報",
-          "away_injury_notes": "Luke Kornet (Out), Tobias Harris (Out), Dylan Harper (Day-To-Day), Victor Wembanyama (Day-To-Day), Keldon Johnson (Out)",
+          "away_injury_notes": "De'Aaron Fox (Out), Luke Kornet (Out), Tobias Harris (Out), Keldon Johnson (Out), Jayden Quaintance (Out)",
           "logit_contribution": 0.8
         },
         "home_away_records": {
@@ -1214,12 +1213,19 @@
           "logit_contribution": -0.12
         }
       },
-      "data_status": "ok",
+      "data_status": "partial",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.65）；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分；相對去水市場機率具正向邊際 +17.2%",
-      "missing_fields": [],
-      "recommendation": "基準訊號中等，可參考"
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "謹慎參考",
+      "actual_winner": "home",
+      "actual_winner_team": "Boston Celtics",
+      "actual_home_score": 94,
+      "actual_away_score": 84,
+      "is_correct": true
     }
   ]
 }
