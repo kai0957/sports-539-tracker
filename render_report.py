@@ -169,6 +169,8 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
                 }
                 for t in (d539.get("predictions") or [])
             ],
+            # 策略 v2 平行輸出（8碼核心池/5注/符合度/損益帳本），舊欄位不變
+            "strategy_v2": d539.get("strategy_v2"),
         }
 
     for name in ("mlb", "nba", "nhl"):
@@ -256,6 +258,19 @@ def build_history_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[st
                 "random_baseline": eval_s.get("random_baseline") or {},
             },
             "recent_backtest_checks": eval_s.get("recent_backtest_checks", []),
+            "strategy_v2": (
+                {
+                    "backtest": (d539.get("strategy_v2") or {}).get("backtest"),
+                    "backtest_current_same_window": (d539.get("strategy_v2") or {}).get("backtest_current_same_window"),
+                    "random_baseline": (d539.get("strategy_v2") or {}).get("random_baseline"),
+                    "ledger_summary": (d539.get("strategy_v2") or {}).get("ledger_summary"),
+                    "variants_backtest": (d539.get("strategy_v2") or {}).get("variants_backtest"),
+                    "randomness_audit": (d539.get("strategy_v2") or {}).get("randomness_audit"),
+                    "settled_entries": list(reversed(
+                        [e for e in (d539.get("strategy_v2_history") or []) if e.get("settled")][-15:])),
+                }
+                if d539.get("strategy_v2") else None
+            ),
         }
 
     for name in ("mlb", "nba", "nhl"):
