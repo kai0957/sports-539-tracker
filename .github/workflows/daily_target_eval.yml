@@ -16,9 +16,9 @@ on:
           - nhl
   schedule:
     # 每日 01:00 UTC = 09:00 Asia/Taipei (UTC+8)：美東前日賽事結算與當日初盤基準更新
-    - cron: "0 1 * * *"
+    - cron: "7 1 * * *"
     # 每日 11:30 UTC = 19:30 Asia/Taipei (UTC+8)：今彩539開獎前五維篩選與晚間資料更新
-    - cron: "30 11 * * *"
+    - cron: "37 11 * * *"
 
 permissions:
   contents: write
