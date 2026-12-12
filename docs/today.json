@@ -1,20 +1,20 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-12T12:24:46+08:00",
+  "generated_at_taipei": "2026-12-12T23:23:15+08:00",
   "targets": {
     "539": {
       "target_date": "2026-12-12",
-      "updated_at_taipei": "2026-12-12T12:24:42+08:00",
+      "updated_at_taipei": "2026-12-12T23:23:05+08:00",
       "data_status": "ok",
       "is_stale": false,
-      "live_fetch_failed": true,
+      "live_fetch_failed": false,
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.58）；有效歷史開獎 200 期（最新期別：115000299）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
+      "confidence_reason": "欄位完整（基準強度 0.57）；有效歷史開獎 201 期（最新期別：115000300）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
       "missing_fields": [],
       "recommendation": "基準訊號中等，可參考",
-      "total_draws_analyzed": 200,
+      "total_draws_analyzed": 201,
       "candidate_pool": [
         3,
         6,
@@ -33,14 +33,14 @@
           "numbers": [
             7,
             12,
-            28,
+            30,
             32,
             39
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 118,
+            "sum": 120,
             "max_consecutive": 1
           },
           "confidence_stars": 3,
@@ -51,14 +51,14 @@
           "numbers": [
             3,
             6,
-            30,
+            28,
             34,
             39
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 112,
+            "sum": 110,
             "max_consecutive": 1
           },
           "confidence_stars": 2,
@@ -70,13 +70,13 @@
             3,
             7,
             24,
-            30,
+            28,
             32
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 96,
+            "sum": 94,
             "max_consecutive": 1
           },
           "confidence_stars": 2,
@@ -85,9 +85,9 @@
         {
           "ticket_index": 4,
           "numbers": [
-            6,
-            7,
-            30,
+            3,
+            12,
+            28,
             32,
             39
           ],
@@ -95,7 +95,7 @@
             "odd_even": "2:3",
             "big_small": "3:2",
             "sum": 114,
-            "max_consecutive": 2
+            "max_consecutive": 1
           },
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆"
@@ -103,17 +103,17 @@
         {
           "ticket_index": 5,
           "numbers": [
-            3,
-            12,
-            30,
+            6,
+            7,
+            28,
             32,
             39
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 116,
-            "max_consecutive": 1
+            "sum": 112,
+            "max_consecutive": 2
           },
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆"
@@ -124,19 +124,19 @@
           {
             "ticket_index": 1,
             "numbers": [
-              2,
               3,
               7,
-              28,
-              39
+              30,
+              31,
+              32
             ],
             "hot": 2,
             "warm": 2,
             "cold": 1,
             "structure": "2熱2溫1冷",
             "odd_even": "3:2",
-            "big_small": "3:2",
-            "sum": 79,
+            "big_small": "2:3",
+            "sum": 103,
             "conformity_score": 100.0,
             "relaxation_level": 0
           },
@@ -145,7 +145,7 @@
             "numbers": [
               6,
               7,
-              32,
+              30,
               36,
               39
             ],
@@ -155,15 +155,15 @@
             "structure": "2熱2溫1冷",
             "odd_even": "2:3",
             "big_small": "2:3",
-            "sum": 120,
+            "sum": 118,
             "conformity_score": 100.0,
             "relaxation_level": 0
           },
           {
             "ticket_index": 3,
             "numbers": [
-              2,
               3,
+              7,
               32,
               36,
               39
@@ -172,18 +172,37 @@
             "warm": 2,
             "cold": 1,
             "structure": "2熱2溫1冷",
-            "odd_even": "2:3",
+            "odd_even": "3:2",
             "big_small": "2:3",
-            "sum": 112,
+            "sum": 117,
             "conformity_score": 100.0,
             "relaxation_level": 0
           },
           {
             "ticket_index": 4,
             "numbers": [
+              6,
+              7,
+              31,
+              32,
+              39
+            ],
+            "hot": 2,
+            "warm": 2,
+            "cold": 1,
+            "structure": "2熱2溫1冷",
+            "odd_even": "3:2",
+            "big_small": "2:3",
+            "sum": 115,
+            "conformity_score": 100.0,
+            "relaxation_level": 0
+          },
+          {
+            "ticket_index": 5,
+            "numbers": [
               3,
               7,
-              28,
+              30,
               32,
               36
             ],
@@ -193,60 +212,29 @@
             "structure": "2熱2溫1冷",
             "odd_even": "2:3",
             "big_small": "2:3",
-            "sum": 106,
-            "conformity_score": 100.0,
-            "relaxation_level": 0
-          },
-          {
-            "ticket_index": 5,
-            "numbers": [
-              2,
-              6,
-              7,
-              28,
-              39
-            ],
-            "hot": 2,
-            "warm": 2,
-            "cold": 1,
-            "structure": "2熱2溫1冷",
-            "odd_even": "2:3",
-            "big_small": "3:2",
-            "sum": 82,
+            "sum": 108,
             "conformity_score": 100.0,
             "relaxation_level": 0
           }
         ],
         "relaxation_level": 0,
         "relaxation_note": "全過濾（2熱2溫1冷＋奇偶3:2/2:3＋大小3:2/2:3＋和值75~125）",
-        "pair_coverage": "27/28",
-        "triple_coverage": "40/56",
+        "pair_coverage": "26/28",
+        "triple_coverage": "37/56",
         "stake_twd": 250,
         "conformity_note": "結構符合度為結構吻合程度（滿分100），不是中獎機率；539為獨立隨機開獎。",
         "strategy": "v2_core8_2hot2warm1cold",
         "core_pool": [
-          2,
           3,
           6,
           7,
-          28,
+          30,
+          31,
           32,
           36,
           39
         ],
         "core_pool_detail": [
-          {
-            "ball": 2,
-            "freq_20": 2,
-            "freq_50": 7,
-            "freq_100": 18,
-            "heat_ratio": 0.9984,
-            "class": "warm",
-            "current_omission": 1,
-            "max_omission_100": 17,
-            "rebound_ratio": 0.0588,
-            "is_rebound_cold": false
-          },
           {
             "ball": 3,
             "freq_20": 1,
@@ -254,8 +242,8 @@
             "freq_100": 12,
             "heat_ratio": 0.5694,
             "class": "cold",
-            "current_omission": 18,
-            "max_omission_100": 18,
+            "current_omission": 19,
+            "max_omission_100": 19,
             "rebound_ratio": 1.0,
             "is_rebound_cold": true
           },
@@ -263,11 +251,11 @@
             "ball": 6,
             "freq_20": 1,
             "freq_50": 4,
-            "freq_100": 13,
-            "heat_ratio": 0.585,
+            "freq_100": 12,
+            "heat_ratio": 0.5694,
             "class": "cold",
-            "current_omission": 14,
-            "max_omission_100": 14,
+            "current_omission": 15,
+            "max_omission_100": 15,
             "rebound_ratio": 1.0,
             "is_rebound_cold": true
           },
@@ -278,33 +266,45 @@
             "freq_100": 12,
             "heat_ratio": 1.0062,
             "class": "warm",
-            "current_omission": 16,
-            "max_omission_100": 16,
+            "current_omission": 17,
+            "max_omission_100": 17,
             "rebound_ratio": 1.0,
             "is_rebound_cold": false
           },
           {
-            "ball": 28,
+            "ball": 30,
             "freq_20": 5,
-            "freq_50": 12,
-            "freq_100": 18,
-            "heat_ratio": 1.8174,
+            "freq_50": 11,
+            "freq_100": 25,
+            "heat_ratio": 1.8798,
             "class": "hot",
             "current_omission": 0,
-            "max_omission_100": 16,
+            "max_omission_100": 11,
             "rebound_ratio": 0.0,
             "is_rebound_cold": false
           },
           {
-            "ball": 32,
-            "freq_20": 5,
-            "freq_50": 14,
-            "freq_100": 19,
-            "heat_ratio": 1.9266,
-            "class": "hot",
+            "ball": 31,
+            "freq_20": 3,
+            "freq_50": 5,
+            "freq_100": 10,
+            "heat_ratio": 0.975,
+            "class": "warm",
             "current_omission": 1,
+            "max_omission_100": 23,
+            "rebound_ratio": 0.0435,
+            "is_rebound_cold": false
+          },
+          {
+            "ball": 32,
+            "freq_20": 6,
+            "freq_50": 14,
+            "freq_100": 20,
+            "heat_ratio": 2.1372,
+            "class": "hot",
+            "current_omission": 0,
             "max_omission_100": 20,
-            "rebound_ratio": 0.05,
+            "rebound_ratio": 0.0,
             "is_rebound_cold": false
           },
           {
@@ -314,66 +314,66 @@
             "freq_100": 8,
             "heat_ratio": 0.9906,
             "class": "warm",
-            "current_omission": 0,
+            "current_omission": 1,
             "max_omission_100": 37,
-            "rebound_ratio": 0.0,
+            "rebound_ratio": 0.027,
             "is_rebound_cold": false
           },
           {
             "ball": 39,
             "freq_20": 6,
             "freq_50": 10,
-            "freq_100": 15,
-            "heat_ratio": 1.872,
+            "freq_100": 14,
+            "heat_ratio": 1.8564,
             "class": "hot",
-            "current_omission": 1,
+            "current_omission": 2,
             "max_omission_100": 14,
-            "rebound_ratio": 0.0714,
+            "rebound_ratio": 0.1429,
             "is_rebound_cold": false
           }
         ],
         "class_counts": {
-          "cold": 8,
-          "warm": 24,
-          "hot": 7
+          "cold": 11,
+          "warm": 22,
+          "hot": 6
         },
         "backtest": {
-          "evaluated_draws": 100,
-          "tickets_evaluated": 500,
-          "per_ticket_ge_2_rate": 0.064,
+          "evaluated_draws": 101,
+          "tickets_evaluated": 505,
+          "per_ticket_ge_2_rate": 0.0634,
           "per_ticket_ge_3_rate": 0.004,
-          "best_of_5_ge_2_rate": 0.18,
-          "best_of_5_ge_3_rate": 0.02,
-          "blank_draw_rate": 0.82,
-          "total_stake_twd": 25000,
+          "best_of_5_ge_2_rate": 0.1782,
+          "best_of_5_ge_3_rate": 0.0198,
+          "blank_draw_rate": 0.8218,
+          "total_stake_twd": 25250,
           "total_payout_twd": 2100,
-          "net_twd": -22900,
-          "return_rate": 0.084,
+          "net_twd": -23150,
+          "return_rate": 0.0832,
           "method": "walk_forward_no_lookahead",
           "min_history": 100,
-          "history_draws_total": 200,
+          "history_draws_total": 201,
           "period_range": [
             "115000200",
-            "115000299"
+            "115000300"
           ]
         },
         "backtest_current_same_window": {
-          "evaluated_draws": 96,
-          "tickets_evaluated": 480,
-          "per_ticket_ge_2_rate": 0.1062,
-          "per_ticket_ge_3_rate": 0.0083,
-          "best_of_5_ge_2_rate": 0.2917,
-          "best_of_5_ge_3_rate": 0.0208,
-          "blank_draw_rate": 0.7083,
-          "total_stake_twd": 24000,
-          "total_payout_twd": 3550,
-          "net_twd": -20450,
-          "return_rate": 0.1479,
+          "evaluated_draws": 97,
+          "tickets_evaluated": 485,
+          "per_ticket_ge_2_rate": 0.1134,
+          "per_ticket_ge_3_rate": 0.0103,
+          "best_of_5_ge_2_rate": 0.299,
+          "best_of_5_ge_3_rate": 0.0309,
+          "blank_draw_rate": 0.701,
+          "total_stake_twd": 24250,
+          "total_payout_twd": 4000,
+          "net_twd": -20250,
+          "return_rate": 0.1649,
           "method": "walk_forward_no_lookahead_current_strategy",
           "min_history": 100,
           "period_range": [
             "115000200",
-            "115000299"
+            "115000300"
           ]
         },
         "random_baseline": {
@@ -387,116 +387,247 @@
           "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.4%。若回測低於此基準，代表選號方法未優於隨機。"
         },
         "ledger_summary": {
-          "settled_draws": 0,
+          "settled_draws": 1,
           "pending_draws": 1,
-          "cumulative_stake_twd": 0,
+          "cumulative_stake_twd": 250,
           "cumulative_payout_twd": 0,
-          "cumulative_net_twd": 0,
-          "cumulative_return_rate": null,
-          "previous_settlement": null,
+          "cumulative_net_twd": -250,
+          "cumulative_return_rate": 0.0,
+          "previous_settlement": {
+            "issued_date": "2026-12-12",
+            "base_latest_period": "115000299",
+            "tickets": [
+              {
+                "ticket_index": 1,
+                "numbers": [
+                  2,
+                  3,
+                  7,
+                  28,
+                  39
+                ]
+              },
+              {
+                "ticket_index": 2,
+                "numbers": [
+                  6,
+                  7,
+                  32,
+                  36,
+                  39
+                ]
+              },
+              {
+                "ticket_index": 3,
+                "numbers": [
+                  2,
+                  3,
+                  32,
+                  36,
+                  39
+                ]
+              },
+              {
+                "ticket_index": 4,
+                "numbers": [
+                  3,
+                  7,
+                  28,
+                  32,
+                  36
+                ]
+              },
+              {
+                "ticket_index": 5,
+                "numbers": [
+                  2,
+                  6,
+                  7,
+                  28,
+                  39
+                ]
+              }
+            ],
+            "settled": true,
+            "actual_period": "115000300",
+            "actual_draw_date": "2026-12-12",
+            "actual_numbers": [
+              12,
+              16,
+              30,
+              32,
+              33
+            ],
+            "ticket_checks": [
+              {
+                "ticket_index": 1,
+                "numbers": [
+                  2,
+                  3,
+                  7,
+                  28,
+                  39
+                ],
+                "hit_count": 0,
+                "prize_twd": 0
+              },
+              {
+                "ticket_index": 2,
+                "numbers": [
+                  6,
+                  7,
+                  32,
+                  36,
+                  39
+                ],
+                "hit_count": 1,
+                "prize_twd": 0
+              },
+              {
+                "ticket_index": 3,
+                "numbers": [
+                  2,
+                  3,
+                  32,
+                  36,
+                  39
+                ],
+                "hit_count": 1,
+                "prize_twd": 0
+              },
+              {
+                "ticket_index": 4,
+                "numbers": [
+                  3,
+                  7,
+                  28,
+                  32,
+                  36
+                ],
+                "hit_count": 1,
+                "prize_twd": 0
+              },
+              {
+                "ticket_index": 5,
+                "numbers": [
+                  2,
+                  6,
+                  7,
+                  28,
+                  39
+                ],
+                "hit_count": 0,
+                "prize_twd": 0
+              }
+            ],
+            "best_hit_count": 1,
+            "stake_twd": 250,
+            "payout_twd": 0,
+            "net_twd": -250
+          },
           "note": "每期投入 NT$250（5注），週日休市不計；累計僅含已結算期別。"
         },
-        "history_draws_total": 200,
+        "history_draws_total": 201,
         "conclusion": "回測與隨機/現行策略比較見 backtest 欄位；539為獨立隨機開獎，結構符合度不是中獎機率。",
         "variants_backtest": {
           "bayesian": {
-            "evaluated_draws": 100,
-            "tickets_evaluated": 500,
-            "per_ticket_ge_2_rate": 0.144,
-            "per_ticket_ge_3_rate": 0.01,
-            "best_of_5_ge_2_rate": 0.32,
-            "best_of_5_ge_3_rate": 0.03,
-            "blank_draw_rate": 0.68,
-            "total_stake_twd": 25000,
-            "total_payout_twd": 4850,
-            "net_twd": -20150,
-            "return_rate": 0.194,
+            "evaluated_draws": 101,
+            "tickets_evaluated": 505,
+            "per_ticket_ge_2_rate": 0.1485,
+            "per_ticket_ge_3_rate": 0.0119,
+            "best_of_5_ge_2_rate": 0.3267,
+            "best_of_5_ge_3_rate": 0.0396,
+            "blank_draw_rate": 0.6733,
+            "total_stake_twd": 25250,
+            "total_payout_twd": 5250,
+            "net_twd": -20000,
+            "return_rate": 0.2079,
             "best_of_5_ge_2_wilson95": [
-              0.2367,
-              0.4166
+              0.2431,
+              0.4231
             ],
             "method": "walk_forward_no_lookahead",
             "period_range": [
               "115000200",
-              "115000299"
+              "115000300"
             ]
           },
           "ewma": {
-            "evaluated_draws": 100,
-            "tickets_evaluated": 500,
-            "per_ticket_ge_2_rate": 0.12,
+            "evaluated_draws": 101,
+            "tickets_evaluated": 505,
+            "per_ticket_ge_2_rate": 0.1248,
             "per_ticket_ge_3_rate": 0.002,
-            "best_of_5_ge_2_rate": 0.25,
-            "best_of_5_ge_3_rate": 0.01,
-            "blank_draw_rate": 0.75,
-            "total_stake_twd": 25000,
-            "total_payout_twd": 3250,
-            "net_twd": -21750,
-            "return_rate": 0.13,
+            "best_of_5_ge_2_rate": 0.2574,
+            "best_of_5_ge_3_rate": 0.0099,
+            "blank_draw_rate": 0.7426,
+            "total_stake_twd": 25250,
+            "total_payout_twd": 3400,
+            "net_twd": -21850,
+            "return_rate": 0.1347,
             "best_of_5_ge_2_wilson95": [
-              0.1755,
-              0.343
+              0.1822,
+              0.3505
             ],
             "method": "walk_forward_no_lookahead",
             "period_range": [
               "115000200",
-              "115000299"
+              "115000300"
             ]
           },
           "zscore": {
-            "evaluated_draws": 100,
-            "tickets_evaluated": 500,
-            "per_ticket_ge_2_rate": 0.144,
-            "per_ticket_ge_3_rate": 0.01,
-            "best_of_5_ge_2_rate": 0.32,
-            "best_of_5_ge_3_rate": 0.03,
-            "blank_draw_rate": 0.68,
-            "total_stake_twd": 25000,
-            "total_payout_twd": 4850,
-            "net_twd": -20150,
-            "return_rate": 0.194,
+            "evaluated_draws": 101,
+            "tickets_evaluated": 505,
+            "per_ticket_ge_2_rate": 0.1485,
+            "per_ticket_ge_3_rate": 0.0119,
+            "best_of_5_ge_2_rate": 0.3267,
+            "best_of_5_ge_3_rate": 0.0396,
+            "blank_draw_rate": 0.6733,
+            "total_stake_twd": 25250,
+            "total_payout_twd": 5250,
+            "net_twd": -20000,
+            "return_rate": 0.2079,
             "best_of_5_ge_2_wilson95": [
-              0.2367,
-              0.4166
+              0.2431,
+              0.4231
             ],
             "method": "walk_forward_no_lookahead",
             "period_range": [
               "115000200",
-              "115000299"
+              "115000300"
             ]
           },
           "pair_cooccurrence": {
-            "evaluated_draws": 100,
-            "tickets_evaluated": 500,
-            "per_ticket_ge_2_rate": 0.134,
-            "per_ticket_ge_3_rate": 0.012,
-            "best_of_5_ge_2_rate": 0.3,
-            "best_of_5_ge_3_rate": 0.04,
-            "blank_draw_rate": 0.7,
-            "total_stake_twd": 25000,
-            "total_payout_twd": 4850,
-            "net_twd": -20150,
-            "return_rate": 0.194,
+            "evaluated_draws": 101,
+            "tickets_evaluated": 505,
+            "per_ticket_ge_2_rate": 0.1386,
+            "per_ticket_ge_3_rate": 0.0139,
+            "best_of_5_ge_2_rate": 0.3069,
+            "best_of_5_ge_3_rate": 0.0495,
+            "blank_draw_rate": 0.6931,
+            "total_stake_twd": 25250,
+            "total_payout_twd": 5250,
+            "net_twd": -20000,
+            "return_rate": 0.2079,
             "best_of_5_ge_2_wilson95": [
-              0.2189,
-              0.3959
+              0.2254,
+              0.4026
             ],
             "method": "walk_forward_no_lookahead",
             "period_range": [
               "115000200",
-              "115000299"
+              "115000300"
             ]
           }
         },
         "randomness_audit": {
-          "draws": 200,
-          "chi_square": 29.132,
+          "draws": 201,
+          "chi_square": 29.684,
           "df": 38,
-          "chi_square_p_value": 0.8488,
-          "serial_overlap_mean": 0.6181,
+          "chi_square_p_value": 0.8305,
+          "serial_overlap_mean": 0.615,
           "serial_overlap_expected": 0.641,
-          "serial_overlap_z": -0.458,
-          "shannon_entropy_bits": 5.2646,
+          "serial_overlap_z": -0.521,
+          "shannon_entropy_bits": 5.2645,
           "max_entropy_bits": 5.2854,
           "interpretation": "p 值不顯著（>0.05）表示號碼頻率與均勻隨機無統計差異；連期重疊 z 在 ±2 內表示無序列相關證據；熵接近最大值表示分布接近均勻。稽核通過只代表資料像隨機，不代表任何選號策略能贏過隨機。"
         },
@@ -504,15 +635,15 @@
       }
     },
     "mlb": {
-      "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-12T12:24:42+08:00",
+      "target_date": "2026-12-12",
+      "updated_at_taipei": "2026-12-12T23:23:06+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": "休季",
       "skipped_count": 0,
       "data_status": "insufficient_data",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-11 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：MLB 休季中（11–2 月無例行賽）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds",
+      "confidence_reason": "資料不足，建議跳過（強制降級為 1 顆星）；2026-12-12 無可評估之 MLB 賽事資料（休賽季、無賽程或資料抓取失敗）；來源訊息：MLB 休季中（11–2 月無例行賽）；缺少關鍵欄位：schedule_games, starting_pitchers, lineup_offense, home_away_records；其他缺漏欄位：bullpen, market_odds",
       "missing_fields": [
         "schedule_games",
         "starting_pitchers",
@@ -525,155 +656,342 @@
       "predictions": []
     },
     "nba": {
-      "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-12T12:24:44+08:00",
+      "target_date": "2026-12-12",
+      "updated_at_taipei": "2026-12-12T23:23:07+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
-      "data_status": "partial",
-      "confidence_stars": 2,
-      "stars_label": "★★☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 1 場（完整 0 場、部分缺漏 1 場、資料不足 0 場）",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "建議跳過或極度保守參考",
+      "data_status": "ok",
+      "confidence_stars": 1,
+      "stars_label": "★☆☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.42）；當日共 8 場賽事，所有關鍵與次要特徵齊全（平均星度 2.38）",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過",
       "predictions": [
         {
-          "game_id": "nba-401909456",
-          "game_date": "2026-12-11",
-          "away_team": "聖安東尼奧馬刺",
-          "home_team": "波士頓塞爾提克",
-          "away_team_en": "San Antonio Spurs",
-          "home_team_en": "Boston Celtics",
+          "game_id": "nba-401910090",
+          "game_date": "2026-12-12",
+          "away_team": "密爾瓦基公鹿",
+          "home_team": "曼斐斯灰熊",
+          "away_team_en": "Milwaukee Bucks",
+          "home_team_en": "Memphis Grizzlies",
           "predicted_winner": "home",
-          "predicted_team": "波士頓塞爾提克",
-          "predicted_win_probability": 0.6298,
-          "model_edge": null,
+          "predicted_team": "曼斐斯灰熊",
+          "predicted_win_probability": 0.7906,
+          "model_edge": 0.0401,
           "expected_score_ref": {
-            "home_points_ref": 110.6,
-            "away_points_ref": 103.7,
-            "projected_pace_ref": 99.8,
+            "home_points_ref": 114.1,
+            "away_points_ref": 105.1,
+            "projected_pace_ref": 100.5,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "partial",
+          "data_status": "ok",
+          "confidence_stars": 5,
+          "stars_label": "★★★★★",
+          "confidence_reason": "欄位完整（基準強度 1.00）；攻防淨效率差 +15.8（平均節奏 100.5）；體能/背靠背修正 +0.16（主休 3 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -3.1 分；相對去水市場機率具正向邊際 +4.0%",
+          "missing_fields": [],
+          "recommendation": "基準訊號較明確，可列為優先參考"
+        },
+        {
+          "game_id": "nba-401910091",
+          "game_date": "2026-12-12",
+          "away_team": "夏洛特黃蜂",
+          "home_team": "華盛頓巫師",
+          "away_team_en": "Charlotte Hornets",
+          "home_team_en": "Washington Wizards",
+          "predicted_winner": "home",
+          "predicted_team": "華盛頓巫師",
+          "predicted_win_probability": 0.5534,
+          "model_edge": 0.0613,
+          "expected_score_ref": {
+            "home_points_ref": 107.1,
+            "away_points_ref": 106.4,
+            "projected_pace_ref": 98.6,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.46）；攻防淨效率差 +2.4（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +6.1%",
+          "missing_fields": [],
+          "recommendation": "訊號偏弱，謹慎參考"
+        },
+        {
+          "game_id": "nba-401910092",
+          "game_date": "2026-12-12",
+          "away_team": "奧蘭多魔術",
+          "home_team": "費城76人",
+          "away_team_en": "Orlando Magic",
+          "home_team_en": "Philadelphia 76ers",
+          "predicted_winner": "home",
+          "predicted_team": "費城76人",
+          "predicted_win_probability": 0.6492,
+          "model_edge": 0.0767,
+          "expected_score_ref": {
+            "home_points_ref": 108.3,
+            "away_points_ref": 103.2,
+            "projected_pace_ref": 98.9,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 4,
+          "stars_label": "★★★★☆",
+          "confidence_reason": "欄位完整（基準強度 0.70）；攻防淨效率差 +2.5（平均節奏 98.9）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +1.4 分；相對去水市場機率具正向邊際 +7.7%",
+          "missing_fields": [],
+          "recommendation": "基準訊號較明確，可列為優先參考"
+        },
+        {
+          "game_id": "nba-401910093",
+          "game_date": "2026-12-12",
+          "away_team": "金州勇士",
+          "home_team": "克里夫蘭騎士",
+          "away_team_en": "Golden State Warriors",
+          "home_team_en": "Cleveland Cavaliers",
+          "predicted_winner": "home",
+          "predicted_team": "克里夫蘭騎士",
+          "predicted_win_probability": 0.5475,
+          "model_edge": -0.0152,
+          "expected_score_ref": {
+            "home_points_ref": 112.1,
+            "away_points_ref": 109.0,
+            "projected_pace_ref": 101.3,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.37）；攻防淨效率差 -3.0（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +2.6 分",
+          "missing_fields": [],
+          "recommendation": "訊號不足，建議跳過"
+        },
+        {
+          "game_id": "nba-401910094",
+          "game_date": "2026-12-12",
+          "away_team": "紐約尼克",
+          "home_team": "邁阿密熱火",
+          "away_team_en": "New York Knicks",
+          "home_team_en": "Miami Heat",
+          "predicted_winner": "home",
+          "predicted_team": "邁阿密熱火",
+          "predicted_win_probability": 0.6222,
+          "model_edge": 0.0744,
+          "expected_score_ref": {
+            "home_points_ref": 114.0,
+            "away_points_ref": 109.0,
+            "projected_pace_ref": 100.7,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
           "confidence_stars": 3,
           "stars_label": "★★★☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 -1.9（平均節奏 99.8）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 +8.0 分",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "謹慎參考"
+          "confidence_reason": "欄位完整（基準強度 0.64）；攻防淨效率差 -1.2（平均節奏 100.7）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +4.4 分；相對去水市場機率具正向邊際 +7.4%",
+          "missing_fields": [],
+          "recommendation": "基準訊號中等，可參考"
+        },
+        {
+          "game_id": "nba-401910095",
+          "game_date": "2026-12-12",
+          "away_team": "明尼蘇達灰狼",
+          "home_team": "鳳凰城太陽",
+          "away_team_en": "Minnesota Timberwolves",
+          "home_team_en": "Phoenix Suns",
+          "predicted_winner": "away",
+          "predicted_team": "明尼蘇達灰狼",
+          "predicted_win_probability": 0.5505,
+          "model_edge": 0.0166,
+          "expected_score_ref": {
+            "home_points_ref": 109.1,
+            "away_points_ref": 108.5,
+            "projected_pace_ref": 100.7,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.38）；攻防淨效率差 -11.1（平均節奏 100.7）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +5.3 分",
+          "missing_fields": [],
+          "recommendation": "訊號不足，建議跳過"
+        },
+        {
+          "game_id": "nba-401910096",
+          "game_date": "2026-12-12",
+          "away_team": "丹佛金塊",
+          "home_team": "猶他爵士",
+          "away_team_en": "Denver Nuggets",
+          "home_team_en": "Utah Jazz",
+          "predicted_winner": "away",
+          "predicted_team": "丹佛金塊",
+          "predicted_win_probability": 0.5659,
+          "model_edge": -0.0938,
+          "expected_score_ref": {
+            "home_points_ref": 110.1,
+            "away_points_ref": 111.8,
+            "projected_pace_ref": 100.9,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.29）；攻防淨效率差 -3.5（平均節奏 100.9）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -4.9 分；低於去水市場機率 -9.4%，已保守降權",
+          "missing_fields": [],
+          "recommendation": "訊號不足，建議跳過"
+        },
+        {
+          "game_id": "nba-401910097",
+          "game_date": "2026-12-12",
+          "away_team": "亞特蘭大老鷹",
+          "home_team": "波特蘭拓荒者",
+          "away_team_en": "Atlanta Hawks",
+          "home_team_en": "Portland Trail Blazers",
+          "predicted_winner": "home",
+          "predicted_team": "波特蘭拓荒者",
+          "predicted_win_probability": 0.5743,
+          "model_edge": 0.0521,
+          "expected_score_ref": {
+            "home_points_ref": 109.5,
+            "away_points_ref": 105.8,
+            "projected_pace_ref": 103.0,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.52）；攻防淨效率差 +1.2（平均節奏 103.0）；體能/背靠背修正 -0.16（主休 1 天 B2B=False vs 客休 3 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +5.2%",
+          "missing_fields": [],
+          "recommendation": "訊號偏弱，謹慎參考"
         }
       ]
     },
     "nhl": {
-      "target_date": "2026-12-11",
-      "updated_at_taipei": "2026-12-12T12:24:46+08:00",
+      "target_date": "2026-12-12",
+      "updated_at_taipei": "2026-12-12T23:23:15+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
-      "data_status": "partial",
+      "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 4 場（完整 1 場、部分缺漏 3 場、資料不足 0 場）",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "建議跳過或極度保守參考",
+      "confidence_reason": "欄位完整（基準強度 0.30）；當日共 13 場賽事，所有關鍵與次要特徵齊全（平均星度 1.85）",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過",
       "predictions": [
         {
-          "game_id": "nhl-2026020510",
-          "game_date": "2026-12-11",
-          "away_team": "紐約遊騎兵",
-          "home_team": "底特律紅翼",
-          "away_team_en": "Rangers",
-          "home_team_en": "Red Wings",
-          "predicted_winner": "home",
-          "predicted_team": "底特律紅翼",
-          "predicted_win_probability": 0.5282,
-          "model_edge": null,
+          "game_id": "nhl-2026020514",
+          "game_date": "2026-12-12",
+          "away_team": "紐澤西魔鬼",
+          "home_team": "波士頓棕熊",
+          "away_team_en": "Devils",
+          "home_team_en": "Bruins",
+          "predicted_winner": "away",
+          "predicted_team": "紐澤西魔鬼",
+          "predicted_win_probability": 0.6241,
+          "model_edge": 0.0357,
           "expected_score_ref": {
-            "home_goals_ref": 3.04,
-            "away_goals_ref": 2.87,
+            "home_goals_ref": 3.19,
+            "away_goals_ref": 3.45,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "partial",
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.40（主 SV% 0.901 vs 客 0.892）；場均淨勝球差 -0.43；近 10 場走勢差 -0.100",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
-        },
-        {
-          "game_id": "nhl-2026020511",
-          "game_date": "2026-12-11",
-          "away_team": "卡加利火焰",
-          "home_team": "費城飛人",
-          "away_team_en": "Flames",
-          "home_team_en": "Flyers",
-          "predicted_winner": "home",
-          "predicted_team": "費城飛人",
-          "predicted_win_probability": 0.5741,
-          "model_edge": null,
-          "expected_score_ref": {
-            "home_goals_ref": 3.25,
-            "away_goals_ref": 2.78,
-            "is_primary_kpi": false,
-            "note": "比分僅供參考，主 KPI 為勝負準確率"
-          },
-          "data_status": "partial",
+          "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 -0.09（主 SV% 0.892 vs 客 0.898）；場均淨勝球差 +0.38；近 10 場走勢差 +0.000；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "建議跳過或極度保守參考"
+          "confidence_reason": "欄位完整（基準強度 0.64）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.914），星度上限 2 顆；場均淨勝球差 -0.71；近 10 場走勢差 -0.400；相對去水市場機率具正向邊際 +3.6%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
         },
         {
-          "game_id": "nhl-2026020512",
-          "game_date": "2026-12-11",
-          "away_team": "紐約島人",
-          "home_team": "卡羅來納颶風",
-          "away_team_en": "Islanders",
-          "home_team_en": "Hurricanes",
+          "game_id": "nhl-2026020515",
+          "game_date": "2026-12-12",
+          "away_team": "蒙特婁加拿大人",
+          "home_team": "哥倫布藍衣",
+          "away_team_en": "Canadiens",
+          "home_team_en": "Blue Jackets",
           "predicted_winner": "home",
-          "predicted_team": "卡羅來納颶風",
-          "predicted_win_probability": 0.7611,
-          "model_edge": null,
+          "predicted_team": "哥倫布藍衣",
+          "predicted_win_probability": 0.5899,
+          "model_edge": 0.1121,
           "expected_score_ref": {
-            "home_goals_ref": 3.58,
-            "away_goals_ref": 2.29,
+            "home_goals_ref": 2.92,
+            "away_goals_ref": 2.72,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "partial",
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.32（主 SV% 0.905 vs 客 0.895）；場均淨勝球差 +1.94；近 10 場走勢差 +0.450；背靠背體能修正 +0.32（主 B2B=False vs 客 B2B=True）",
-          "missing_fields": [
-            "market_odds"
-          ],
-          "recommendation": "謹慎參考"
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.55）；先發門將未確認，以出賽最多門將估算（主 SV% 0.908 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.07；近 10 場走勢差 +0.550；相對去水市場機率具正向邊際 +11.2%",
+          "missing_fields": [],
+          "recommendation": "訊號偏弱，謹慎參考"
         },
         {
-          "game_id": "nhl-2026020513",
-          "game_date": "2026-12-11",
-          "away_team": "洛杉磯國王",
-          "home_team": "聖荷西鯊魚",
-          "away_team_en": "Kings",
-          "home_team_en": "Sharks",
-          "predicted_winner": "away",
-          "predicted_team": "洛杉磯國王",
-          "predicted_win_probability": 0.5858,
-          "model_edge": 0.0553,
+          "game_id": "nhl-2026020516",
+          "game_date": "2026-12-12",
+          "away_team": "匹茲堡企鵝",
+          "home_team": "坦帕灣閃電",
+          "away_team_en": "Penguins",
+          "home_team_en": "Lightning",
+          "predicted_winner": "home",
+          "predicted_team": "坦帕灣閃電",
+          "predicted_win_probability": 0.6522,
+          "model_edge": 0.0811,
           "expected_score_ref": {
-            "home_goals_ref": 3.12,
+            "home_goals_ref": 3.5,
+            "away_goals_ref": 2.83,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.71）；先發門將未確認，以出賽最多門將估算（主 SV% 0.897 vs 客 0.879），星度上限 2 顆；場均淨勝球差 +0.60；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +8.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020517",
+          "game_date": "2026-12-12",
+          "away_team": "溫尼伯噴射機",
+          "home_team": "明尼蘇達荒野",
+          "away_team_en": "Jets",
+          "home_team_en": "Wild",
+          "predicted_winner": "home",
+          "predicted_team": "明尼蘇達荒野",
+          "predicted_win_probability": 0.681,
+          "model_edge": 0.0381,
+          "expected_score_ref": {
+            "home_goals_ref": 3.55,
+            "away_goals_ref": 2.67,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.78）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.886），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +3.8%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020518",
+          "game_date": "2026-12-12",
+          "away_team": "安納罕鴨",
+          "home_team": "水牛城軍刀",
+          "away_team_en": "Ducks",
+          "home_team_en": "Sabres",
+          "predicted_winner": "home",
+          "predicted_team": "水牛城軍刀",
+          "predicted_win_probability": 0.6503,
+          "model_edge": 0.1063,
+          "expected_score_ref": {
+            "home_goals_ref": 3.79,
             "away_goals_ref": 3.49,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
@@ -681,9 +999,201 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.54）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.889），星度上限 2 顆；場均淨勝球差 -1.09；近 10 場走勢差 -0.450；相對去水市場機率具正向邊際 +5.5%",
+          "confidence_reason": "欄位完整（基準強度 0.71）；先發門將未確認，以出賽最多門將估算（主 SV% 0.884 vs 客 0.847），星度上限 2 顆；場均淨勝球差 -0.17；近 10 場走勢差 +0.100；相對去水市場機率具正向邊際 +10.6%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020519",
+          "game_date": "2026-12-12",
+          "away_team": "維加斯黃金騎士",
+          "home_team": "多倫多楓葉",
+          "away_team_en": "Golden Knights",
+          "home_team_en": "Maple Leafs",
+          "predicted_winner": "away",
+          "predicted_team": "維加斯黃金騎士",
+          "predicted_win_probability": 0.5759,
+          "model_edge": 0.0096,
+          "expected_score_ref": {
+            "home_goals_ref": 3.07,
+            "away_goals_ref": 3.4,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.44）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.883），星度上限 2 顆；場均淨勝球差 -0.92；近 10 場走勢差 -0.250",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
+        },
+        {
+          "game_id": "nhl-2026020520",
+          "game_date": "2026-12-12",
+          "away_team": "艾德蒙頓油人",
+          "home_team": "渥太華參議員",
+          "away_team_en": "Oilers",
+          "home_team_en": "Senators",
+          "predicted_winner": "home",
+          "predicted_team": "渥太華參議員",
+          "predicted_win_probability": 0.6203,
+          "model_edge": 0.0639,
+          "expected_score_ref": {
+            "home_goals_ref": 3.13,
+            "away_goals_ref": 2.89,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.63）；先發門將未確認，以出賽最多門將估算（主 SV% 0.930 vs 客 0.902），星度上限 2 顆；場均淨勝球差 -0.32；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +6.4%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020521",
+          "game_date": "2026-12-12",
+          "away_team": "佛羅里達美洲豹",
+          "home_team": "底特律紅翼",
+          "away_team_en": "Panthers",
+          "home_team_en": "Red Wings",
+          "predicted_winner": "away",
+          "predicted_team": "佛羅里達美洲豹",
+          "predicted_win_probability": 0.7419,
+          "model_edge": 0.1023,
+          "expected_score_ref": {
+            "home_goals_ref": 2.67,
+            "away_goals_ref": 3.2,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.93）；先發門將未確認，以出賽最多門將估算（主 SV% 0.861 vs 客 0.904），星度上限 2 顆；場均淨勝球差 -1.18；近 10 場走勢差 -0.450；背靠背體能修正 -0.28（主 B2B=True vs 客 B2B=False）；相對去水市場機率具正向邊際 +10.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020522",
+          "game_date": "2026-12-12",
+          "away_team": "猶他猛獁象",
+          "home_team": "芝加哥黑鷹",
+          "away_team_en": "Mammoth",
+          "home_team_en": "Blackhawks",
+          "predicted_winner": "away",
+          "predicted_team": "猶他猛獁象",
+          "predicted_win_probability": 0.5241,
+          "model_edge": -0.1316,
+          "expected_score_ref": {
+            "home_goals_ref": 3.14,
+            "away_goals_ref": 3.49,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.20）；先發門將未確認，以出賽最多門將估算（主 SV% 0.889 vs 客 0.880），星度上限 2 顆；場均淨勝球差 -1.06；近 10 場走勢差 -0.100；低於去水市場機率 -13.2%，已保守降權",
+          "missing_fields": [],
+          "recommendation": "訊號不足，建議跳過"
+        },
+        {
+          "game_id": "nhl-2026020523",
+          "game_date": "2026-12-12",
+          "away_team": "聖路易藍調",
+          "home_team": "達拉斯星辰",
+          "away_team_en": "Blues",
+          "home_team_en": "Stars",
+          "predicted_winner": "home",
+          "predicted_team": "達拉斯星辰",
+          "predicted_win_probability": 0.5579,
+          "model_edge": -0.0716,
+          "expected_score_ref": {
+            "home_goals_ref": 3.06,
+            "away_goals_ref": 2.63,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.27）；先發門將未確認，以出賽最多門將估算（主 SV% 0.913 vs 客 0.922），星度上限 2 顆；場均淨勝球差 +0.28；近 10 場走勢差 +0.050；低於去水市場機率 -7.2%，已保守降權",
+          "missing_fields": [],
+          "recommendation": "訊號不足，建議跳過"
+        },
+        {
+          "game_id": "nhl-2026020524",
+          "game_date": "2026-12-12",
+          "away_team": "華盛頓首都",
+          "home_team": "科羅拉多雪崩",
+          "away_team_en": "Capitals",
+          "home_team_en": "Avalanche",
+          "predicted_winner": "home",
+          "predicted_team": "科羅拉多雪崩",
+          "predicted_win_probability": 0.6895,
+          "model_edge": 0.1305,
+          "expected_score_ref": {
+            "home_goals_ref": 3.9,
+            "away_goals_ref": 3.08,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.80）；先發門將未確認，以出賽最多門將估算（主 SV% 0.906 vs 客 0.883），星度上限 2 顆；場均淨勝球差 +0.95；近 10 場走勢差 +0.200；相對去水市場機率具正向邊際 +13.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020525",
+          "game_date": "2026-12-12",
+          "away_team": "溫哥華加人",
+          "home_team": "洛杉磯國王",
+          "away_team_en": "Canucks",
+          "home_team_en": "Kings",
+          "predicted_winner": "home",
+          "predicted_team": "洛杉磯國王",
+          "predicted_win_probability": 0.7105,
+          "model_edge": 0.0151,
+          "expected_score_ref": {
+            "home_goals_ref": 4.03,
+            "away_goals_ref": 2.86,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.78）；先發門將未確認，以出賽最多門將估算（主 SV% 0.890 vs 客 0.875），星度上限 2 顆；場均淨勝球差 +1.62；近 10 場走勢差 +0.550；背靠背體能修正 -0.28（主 B2B=True vs 客 B2B=False）；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
+        },
+        {
+          "game_id": "nhl-2026020526",
+          "game_date": "2026-12-12",
+          "away_team": "納許維爾掠奪者",
+          "home_team": "西雅圖海怪",
+          "away_team_en": "Predators",
+          "home_team_en": "Kraken",
+          "predicted_winner": "away",
+          "predicted_team": "納許維爾掠奪者",
+          "predicted_win_probability": 0.6398,
+          "model_edge": 0.0544,
+          "expected_score_ref": {
+            "home_goals_ref": 3.18,
+            "away_goals_ref": 3.51,
+            "is_primary_kpi": false,
+            "note": "比分僅供參考，主 KPI 為勝負準確率"
+          },
+          "data_status": "ok",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.68）；先發門將未確認，以出賽最多門將估算（主 SV% 0.874 vs 客 0.913），星度上限 2 顆；場均淨勝球差 -0.65；近 10 場走勢差 -0.100；相對去水市場機率具正向邊際 +5.4%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "missing_fields": [],
+          "recommendation": "謹慎參考（先發門將未確認）"
         }
       ]
     }
