@@ -17,6 +17,7 @@ Includes:
 
 from __future__ import annotations
 
+import os
 import re
 from collections import Counter
 from dataclasses import replace as _dc_replace
@@ -213,6 +214,33 @@ def _fetch_top_lottery_draws(latest_cached_period: str | None) -> tuple[list[dic
         "error": "; ".join(errors) if errors and not collected else None,
         "warnings": errors if errors and collected else [],
     }
+
+
+
+def _fetch_top_lottery_backfill(earliest_cached_period: str | None, needed: int) -> list[dict[str, Any]]:
+    """往前補抓舊期別（top-lottery 逐期頁），直到補滿 needed 期或失敗。
+
+    2026-12-12 驗證可回溯至 115000100（2026-04-23），與快取連續銜接；
+    已知期別核對：115000298=02,14,30,32,39；115000299=28,29,31,36,37。
+    每期失敗重試一次，連續失敗即停，不編造資料。
+    """
+    if not earliest_cached_period or not str(earliest_cached_period).isdigit() or needed <= 0:
+        return []
+    collected: list[dict[str, Any]] = []
+    start = int(earliest_cached_period)
+    for period_int in range(start - 1, start - 1 - min(needed, 150), -1):
+        period = str(period_int)
+        norm = None
+        for _ in range(2):
+            html_text, err = fetch_text_url(TOP_LOTTERY_539_URL.format(period=period), timeout=8.0)
+            if html_text:
+                norm = _parse_top_lottery_page(html_text, period)
+                if norm:
+                    break
+        if norm is None:
+            break
+        collected.append(norm)
+    return _dedup_sort_draws(collected)
 
 
 def fetch_taiwan_539_draws(target_date: str, latest_cached_period: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -832,6 +860,9 @@ class Lottery539Evaluator:
         existing_pred_history = existing.get("prediction_history", [])
         if not isinstance(existing_pred_history, list):
             existing_pred_history = []
+        existing_v2_history = existing.get("strategy_v2_history", [])
+        if not isinstance(existing_v2_history, list):
+            existing_v2_history = []
 
         fetch_meta: dict[str, Any] = {
             "mode": "input_payload" if input_payload is not None else ("offline" if offline else "live_fetch"),
@@ -860,6 +891,13 @@ class Lottery539Evaluator:
             live_draws, live_meta = fetch_taiwan_539_draws(run_date, latest_cached_period)
             fetch_meta.update(live_meta)
             merged_draws = _dedup_sort_draws(existing_draws + live_draws)
+            # 歷史不足 200 期時往前補抓（策略 v2 需 100 期窗口 + 回測樣本）
+            if len(merged_draws) < 200 and merged_draws:
+                older = _fetch_top_lottery_backfill(
+                    str(merged_draws[0]["period"]), 200 - len(merged_draws))
+                if older:
+                    merged_draws = _dedup_sort_draws(older + merged_draws)
+                    fetch_meta["backfilled_count"] = len(older)
 
         n_draws = len(merged_draws)
 
@@ -1009,6 +1047,34 @@ class Lottery539Evaluator:
             top_stars_label=top_confidence.stars_label,
         )
 
+        # 策略 v2（8碼核心池）平行輸出；STRATEGY_539=v2 時改為主預測，預設不影響現行輸出
+        from .strategy_539_v2 import (
+            backtest_current, backtest_v2, generate_v2_tickets, update_v2_ledger,
+        )
+        v2_gen = generate_v2_tickets(merged_draws) if n_draws >= 100 else None
+        v2_history, v2_ledger = update_v2_ledger(
+            existing_v2_history, merged_draws,
+            (v2_gen or {}).get("tickets", []), run_date=run_date)
+        strategy_v2 = None
+        if v2_gen is not None:
+            strategy_v2 = {
+                **v2_gen,
+                "backtest": backtest_v2(merged_draws),
+                "backtest_current_same_window": backtest_current(merged_draws),
+                "random_baseline": _random_539_baseline(),
+                "ledger_summary": v2_ledger,
+                "history_draws_total": n_draws,
+                "conclusion": "回測與隨機/現行策略比較見 backtest 欄位；539為獨立隨機開獎，結構符合度不是中獎機率。",
+            }
+            if os.environ.get("STRATEGY_539") == "v2" and predictions:
+                for pred, t in zip(predictions, v2_gen["tickets"]):
+                    pred["numbers"] = t["numbers"]
+                    pred["filter_metrics"] = {
+                        "odd_even": t["odd_even"], "big_small": t["big_small"],
+                        "sum": t["sum"], "structure": t["structure"],
+                        "conformity_score": t["conformity_score"],
+                    }
+
         public_dims = {k: v for k, v in dims.items() if not k.startswith("_")}
         public_wheeling = {k: v for k, v in wheeled.items() if k != "tickets"}
 
@@ -1027,6 +1093,8 @@ class Lottery539Evaluator:
             "evaluation_summary": backtest,
             "live_reconciliation_summary": live_recon_summary,
             "prediction_history": pred_history,
+            "strategy_v2": strategy_v2,
+            "strategy_v2_history": v2_history,
             "historical_draws": merged_draws[-300:],
         }
 
