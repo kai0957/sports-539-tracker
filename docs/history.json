@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-12T23:23:15+08:00",
+  "generated_at_taipei": "2026-12-13T22:21:40+08:00",
   "targets": {
     "539": {
-      "updated_at_taipei": "2026-12-12T23:23:05+08:00",
+      "updated_at_taipei": "2026-12-13T22:21:35+08:00",
       "live_reconciliation_summary": {
         "total_settled_draws": 3,
         "pending_draws": 1,
@@ -736,7 +736,7 @@
       ],
       "pending_predictions": [
         {
-          "issued_date": "2026-12-12",
+          "issued_date": "2026-12-13",
           "base_latest_period": "115000300",
           "base_latest_draw_date": "2026-12-12",
           "confidence_stars": 3,
@@ -1723,7 +1723,7 @@
       }
     },
     "mlb": {
-      "updated_at_taipei": "2026-12-12T23:23:06+08:00",
+      "updated_at_taipei": "2026-12-13T22:21:36+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 0,
@@ -1756,71 +1756,183 @@
       "settled_games": []
     },
     "nba": {
-      "updated_at_taipei": "2026-12-12T23:23:07+08:00",
+      "updated_at_taipei": "2026-12-13T22:21:38+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
-        "total_evaluated": 16,
-        "correct_picks": 9,
-        "winner_accuracy": 0.5625,
-        "brier_score": 0.2534,
+        "total_evaluated": 24,
+        "correct_picks": 13,
+        "winner_accuracy": 0.5417,
+        "brier_score": 0.2496,
         "by_confidence_stars": {
           "1": {
-            "total": 6,
-            "correct": 2,
-            "accuracy": 0.3333
+            "total": 9,
+            "correct": 4,
+            "accuracy": 0.4444
           },
           "2": {
-            "total": 5,
+            "total": 7,
             "correct": 4,
-            "accuracy": 0.8
+            "accuracy": 0.5714
           },
           "3": {
-            "total": 2,
-            "correct": 2,
+            "total": 3,
+            "correct": 3,
             "accuracy": 1.0
           },
           "4": {
-            "total": 1,
+            "total": 2,
             "correct": 1,
-            "accuracy": 1.0
+            "accuracy": 0.5
           },
           "5": {
-            "total": 2,
-            "correct": 0,
-            "accuracy": 0.0
+            "total": 3,
+            "correct": 1,
+            "accuracy": 0.3333
           }
         }
       },
       "tallies": {
         "daily": {
-          "date": "2026-12-11",
-          "correct": 1,
-          "wrong": 0,
+          "date": "2026-12-12",
+          "correct": 4,
+          "wrong": 4,
           "skipped": 0,
-          "evaluated": 1,
-          "accuracy": 1.0,
+          "evaluated": 8,
+          "accuracy": 0.5,
           "accuracy_ci": {
-            "lower": 0.2065,
-            "upper": 1.0
+            "lower": 0.2152,
+            "upper": 0.7848
           },
-          "small_sample_note": "樣本過小，僅供參考（n=1，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=8，未滿 30 場）"
         },
         "cumulative": {
-          "correct": 9,
-          "wrong": 7,
+          "correct": 13,
+          "wrong": 11,
           "skipped": 0,
-          "evaluated": 16,
-          "accuracy": 0.5625,
+          "evaluated": 24,
+          "accuracy": 0.5417,
           "accuracy_ci": {
-            "lower": 0.3318,
-            "upper": 0.769
+            "lower": 0.3507,
+            "upper": 0.7211
           },
-          "small_sample_note": "樣本過小，僅供參考（n=16，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=24，未滿 30 場）"
         },
-        "daily_text": "當日對錯（2026-12-11）：對 1 場／錯 0 場（勝率 100.0%）；樣本過小，僅供參考（n=1，未滿 30 場），95% CI 20.6%–100.0%",
-        "cumulative_text": "累計對錯：對 9 場／錯 7 場（勝率 56.2%）；樣本過小，僅供參考（n=16，未滿 30 場），95% CI 33.2%–76.9%"
+        "daily_text": "當日對錯（2026-12-12）：對 4 場／錯 4 場（勝率 50.0%）；樣本過小，僅供參考（n=8，未滿 30 場），95% CI 21.5%–78.5%",
+        "cumulative_text": "累計對錯：對 13 場／錯 11 場（勝率 54.2%）；樣本過小，僅供參考（n=24，未滿 30 場），95% CI 35.1%–72.1%"
       },
       "settled_games": [
+        {
+          "game_id": "nba-401910097",
+          "game_date": "2026-12-12",
+          "away_team": "亞特蘭大老鷹",
+          "home_team": "波特蘭拓荒者",
+          "predicted_team": "波特蘭拓荒者",
+          "actual_winner_team": "亞特蘭大老鷹",
+          "actual_away_score": 121,
+          "actual_home_score": 114,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nba-401910096",
+          "game_date": "2026-12-12",
+          "away_team": "丹佛金塊",
+          "home_team": "猶他爵士",
+          "predicted_team": "丹佛金塊",
+          "actual_winner_team": "丹佛金塊",
+          "actual_away_score": 137,
+          "actual_home_score": 123,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nba-401910095",
+          "game_date": "2026-12-12",
+          "away_team": "明尼蘇達灰狼",
+          "home_team": "鳳凰城太陽",
+          "predicted_team": "明尼蘇達灰狼",
+          "actual_winner_team": "明尼蘇達灰狼",
+          "actual_away_score": 131,
+          "actual_home_score": 119,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nba-401910094",
+          "game_date": "2026-12-12",
+          "away_team": "紐約尼克",
+          "home_team": "邁阿密熱火",
+          "predicted_team": "邁阿密熱火",
+          "actual_winner_team": "邁阿密熱火",
+          "actual_away_score": 98,
+          "actual_home_score": 104,
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nba-401910093",
+          "game_date": "2026-12-12",
+          "away_team": "金州勇士",
+          "home_team": "克里夫蘭騎士",
+          "predicted_team": "克里夫蘭騎士",
+          "actual_winner_team": "金州勇士",
+          "actual_away_score": 116,
+          "actual_home_score": 106,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nba-401910092",
+          "game_date": "2026-12-12",
+          "away_team": "奧蘭多魔術",
+          "home_team": "費城76人",
+          "predicted_team": "費城76人",
+          "actual_winner_team": "奧蘭多魔術",
+          "actual_away_score": 118,
+          "actual_home_score": 100,
+          "confidence_stars": 4,
+          "stars_label": "★★★★☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nba-401910091",
+          "game_date": "2026-12-12",
+          "away_team": "夏洛特黃蜂",
+          "home_team": "華盛頓巫師",
+          "predicted_team": "華盛頓巫師",
+          "actual_winner_team": "夏洛特黃蜂",
+          "actual_away_score": 96,
+          "actual_home_score": 90,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nba-401910090",
+          "game_date": "2026-12-12",
+          "away_team": "密爾瓦基公鹿",
+          "home_team": "曼斐斯灰熊",
+          "predicted_team": "曼斐斯灰熊",
+          "actual_winner_team": "曼斐斯灰熊",
+          "actual_away_score": 103,
+          "actual_home_score": 136,
+          "confidence_stars": 5,
+          "stars_label": "★★★★★",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
         {
           "game_id": "nba-401909456",
           "game_date": "2026-12-11",
@@ -2048,23 +2160,23 @@
       ]
     },
     "nhl": {
-      "updated_at_taipei": "2026-12-12T23:23:15+08:00",
+      "updated_at_taipei": "2026-12-13T22:21:40+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
-        "total_evaluated": 23,
-        "correct_picks": 16,
-        "winner_accuracy": 0.6957,
-        "brier_score": 0.2052,
+        "total_evaluated": 36,
+        "correct_picks": 23,
+        "winner_accuracy": 0.6389,
+        "brier_score": 0.2271,
         "by_confidence_stars": {
           "1": {
-            "total": 4,
-            "correct": 3,
-            "accuracy": 0.75
+            "total": 6,
+            "correct": 5,
+            "accuracy": 0.8333
           },
           "2": {
-            "total": 9,
-            "correct": 5,
-            "accuracy": 0.5556
+            "total": 20,
+            "correct": 10,
+            "accuracy": 0.5
           },
           "3": {
             "total": 10,
@@ -2075,34 +2187,216 @@
       },
       "tallies": {
         "daily": {
-          "date": "2026-12-11",
-          "correct": 2,
-          "wrong": 2,
+          "date": "2026-12-12",
+          "correct": 7,
+          "wrong": 6,
           "skipped": 0,
-          "evaluated": 4,
-          "accuracy": 0.5,
+          "evaluated": 13,
+          "accuracy": 0.5385,
           "accuracy_ci": {
-            "lower": 0.15,
-            "upper": 0.85
+            "lower": 0.2914,
+            "upper": 0.7679
           },
-          "small_sample_note": "樣本過小，僅供參考（n=4，未滿 30 場）"
+          "small_sample_note": "樣本過小，僅供參考（n=13，未滿 30 場）"
         },
         "cumulative": {
-          "correct": 16,
-          "wrong": 7,
+          "correct": 23,
+          "wrong": 13,
           "skipped": 5,
-          "evaluated": 23,
-          "accuracy": 0.6957,
+          "evaluated": 36,
+          "accuracy": 0.6389,
           "accuracy_ci": {
-            "lower": 0.4913,
-            "upper": 0.844
+            "lower": 0.4757,
+            "upper": 0.7752
           },
-          "small_sample_note": "樣本過小，僅供參考（n=23，未滿 30 場）"
+          "small_sample_note": ""
         },
-        "daily_text": "當日對錯（2026-12-11）：對 2 場／錯 2 場（勝率 50.0%）；樣本過小，僅供參考（n=4，未滿 30 場），95% CI 15.0%–85.0%",
-        "cumulative_text": "累計對錯：對 16 場／錯 7 場（跳過 5 場，勝率 69.6%）；樣本過小，僅供參考（n=23，未滿 30 場），95% CI 49.1%–84.4%"
+        "daily_text": "當日對錯（2026-12-12）：對 7 場／錯 6 場（勝率 53.8%）；樣本過小，僅供參考（n=13，未滿 30 場），95% CI 29.1%–76.8%",
+        "cumulative_text": "累計對錯：對 23 場／錯 13 場（跳過 5 場，勝率 63.9%）"
       },
       "settled_games": [
+        {
+          "game_id": "nhl-2026020526",
+          "game_date": "2026-12-12",
+          "away_team": "納許維爾掠奪者",
+          "home_team": "西雅圖海怪",
+          "predicted_team": "納許維爾掠奪者",
+          "actual_winner_team": "納許維爾掠奪者",
+          "actual_away_score": 3,
+          "actual_home_score": 2,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020525",
+          "game_date": "2026-12-12",
+          "away_team": "溫哥華加人",
+          "home_team": "洛杉磯國王",
+          "predicted_team": "洛杉磯國王",
+          "actual_winner_team": "溫哥華加人",
+          "actual_away_score": 3,
+          "actual_home_score": 2,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nhl-2026020524",
+          "game_date": "2026-12-12",
+          "away_team": "華盛頓首都",
+          "home_team": "科羅拉多雪崩",
+          "predicted_team": "科羅拉多雪崩",
+          "actual_winner_team": "華盛頓首都",
+          "actual_away_score": 2,
+          "actual_home_score": 0,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nhl-2026020523",
+          "game_date": "2026-12-12",
+          "away_team": "聖路易藍調",
+          "home_team": "達拉斯星辰",
+          "predicted_team": "達拉斯星辰",
+          "actual_winner_team": "達拉斯星辰",
+          "actual_away_score": 4,
+          "actual_home_score": 8,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020522",
+          "game_date": "2026-12-12",
+          "away_team": "猶他猛獁象",
+          "home_team": "芝加哥黑鷹",
+          "predicted_team": "猶他猛獁象",
+          "actual_winner_team": "猶他猛獁象",
+          "actual_away_score": 7,
+          "actual_home_score": 1,
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020521",
+          "game_date": "2026-12-12",
+          "away_team": "佛羅里達美洲豹",
+          "home_team": "底特律紅翼",
+          "predicted_team": "佛羅里達美洲豹",
+          "actual_winner_team": "佛羅里達美洲豹",
+          "actual_away_score": 5,
+          "actual_home_score": 4,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020520",
+          "game_date": "2026-12-12",
+          "away_team": "艾德蒙頓油人",
+          "home_team": "渥太華參議員",
+          "predicted_team": "渥太華參議員",
+          "actual_winner_team": "艾德蒙頓油人",
+          "actual_away_score": 1,
+          "actual_home_score": 0,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nhl-2026020519",
+          "game_date": "2026-12-12",
+          "away_team": "維加斯黃金騎士",
+          "home_team": "多倫多楓葉",
+          "predicted_team": "維加斯黃金騎士",
+          "actual_winner_team": "多倫多楓葉",
+          "actual_away_score": 3,
+          "actual_home_score": 4,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nhl-2026020518",
+          "game_date": "2026-12-12",
+          "away_team": "安納罕鴨",
+          "home_team": "水牛城軍刀",
+          "predicted_team": "水牛城軍刀",
+          "actual_winner_team": "水牛城軍刀",
+          "actual_away_score": 2,
+          "actual_home_score": 3,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020517",
+          "game_date": "2026-12-12",
+          "away_team": "溫尼伯噴射機",
+          "home_team": "明尼蘇達荒野",
+          "predicted_team": "明尼蘇達荒野",
+          "actual_winner_team": "明尼蘇達荒野",
+          "actual_away_score": 1,
+          "actual_home_score": 3,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
+        {
+          "game_id": "nhl-2026020516",
+          "game_date": "2026-12-12",
+          "away_team": "匹茲堡企鵝",
+          "home_team": "坦帕灣閃電",
+          "predicted_team": "坦帕灣閃電",
+          "actual_winner_team": "匹茲堡企鵝",
+          "actual_away_score": 2,
+          "actual_home_score": 1,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nhl-2026020515",
+          "game_date": "2026-12-12",
+          "away_team": "蒙特婁加拿大人",
+          "home_team": "哥倫布藍衣",
+          "predicted_team": "哥倫布藍衣",
+          "actual_winner_team": "蒙特婁加拿大人",
+          "actual_away_score": 5,
+          "actual_home_score": 2,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": false,
+          "result_label": "❌ 未中"
+        },
+        {
+          "game_id": "nhl-2026020514",
+          "game_date": "2026-12-12",
+          "away_team": "紐澤西魔鬼",
+          "home_team": "波士頓棕熊",
+          "predicted_team": "紐澤西魔鬼",
+          "actual_winner_team": "紐澤西魔鬼",
+          "actual_away_score": 5,
+          "actual_home_score": 3,
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "is_correct": true,
+          "result_label": "✅ 命中"
+        },
         {
           "game_id": "nhl-2026020513",
           "game_date": "2026-12-11",
@@ -2340,160 +2634,6 @@
           "stars_label": "★☆☆☆☆",
           "is_correct": null,
           "result_label": "⏭️ 跳過（1星未推）"
-        },
-        {
-          "game_id": "nhl-2026020496",
-          "game_date": "2026-12-09",
-          "away_team": "底特律紅翼",
-          "home_team": "紐澤西魔鬼",
-          "predicted_team": null,
-          "actual_winner_team": "紐澤西魔鬼",
-          "actual_away_score": 1,
-          "actual_home_score": 7,
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "is_correct": null,
-          "result_label": "⏭️ 跳過（1星未推）"
-        },
-        {
-          "game_id": "nhl-2026020495",
-          "game_date": "2026-12-08",
-          "away_team": "西雅圖海怪",
-          "home_team": "聖荷西鯊魚",
-          "predicted_team": null,
-          "actual_winner_team": "聖荷西鯊魚",
-          "actual_away_score": 4,
-          "actual_home_score": 5,
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "is_correct": null,
-          "result_label": "⏭️ 跳過（1星未推）"
-        },
-        {
-          "game_id": "nhl-2026020494",
-          "game_date": "2026-12-08",
-          "away_team": "艾德蒙頓油人",
-          "home_team": "明尼蘇達荒野",
-          "predicted_team": "明尼蘇達荒野",
-          "actual_winner_team": "艾德蒙頓油人",
-          "actual_away_score": 5,
-          "actual_home_score": 1,
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "is_correct": false,
-          "result_label": "❌ 未中"
-        },
-        {
-          "game_id": "nhl-2026020493",
-          "game_date": "2026-12-08",
-          "away_team": "納許維爾掠奪者",
-          "home_team": "卡加利火焰",
-          "predicted_team": "納許維爾掠奪者",
-          "actual_winner_team": "卡加利火焰",
-          "actual_away_score": 5,
-          "actual_home_score": 6,
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "is_correct": false,
-          "result_label": "❌ 未中"
-        },
-        {
-          "game_id": "nhl-2026020492",
-          "game_date": "2026-12-08",
-          "away_team": "費城飛人",
-          "home_team": "溫尼伯噴射機",
-          "predicted_team": "溫尼伯噴射機",
-          "actual_winner_team": "溫尼伯噴射機",
-          "actual_away_score": 3,
-          "actual_home_score": 4,
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "is_correct": true,
-          "result_label": "✅ 命中"
-        },
-        {
-          "game_id": "nhl-2026020491",
-          "game_date": "2026-12-08",
-          "away_team": "科羅拉多雪崩",
-          "home_team": "聖路易藍調",
-          "predicted_team": null,
-          "actual_winner_team": "聖路易藍調",
-          "actual_away_score": 2,
-          "actual_home_score": 5,
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "is_correct": null,
-          "result_label": "⏭️ 跳過（1星未推）"
-        },
-        {
-          "game_id": "nhl-2026020490",
-          "game_date": "2026-12-08",
-          "away_team": "紐約遊騎兵",
-          "home_team": "卡羅來納颶風",
-          "predicted_team": "卡羅來納颶風",
-          "actual_winner_team": "卡羅來納颶風",
-          "actual_away_score": 0,
-          "actual_home_score": 6,
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "is_correct": true,
-          "result_label": "✅ 命中"
-        },
-        {
-          "game_id": "nhl-2026020489",
-          "game_date": "2026-12-08",
-          "away_team": "芝加哥黑鷹",
-          "home_team": "匹茲堡企鵝",
-          "predicted_team": "匹茲堡企鵝",
-          "actual_winner_team": "匹茲堡企鵝",
-          "actual_away_score": 3,
-          "actual_home_score": 5,
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "is_correct": true,
-          "result_label": "✅ 命中"
-        },
-        {
-          "game_id": "nhl-2026020488",
-          "game_date": "2026-12-08",
-          "away_team": "波士頓棕熊",
-          "home_team": "佛羅里達美洲豹",
-          "predicted_team": "佛羅里達美洲豹",
-          "actual_winner_team": "佛羅里達美洲豹",
-          "actual_away_score": 3,
-          "actual_home_score": 7,
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "is_correct": true,
-          "result_label": "✅ 命中"
-        },
-        {
-          "game_id": "nhl-2026020487",
-          "game_date": "2026-12-08",
-          "away_team": "安納罕鴨",
-          "home_team": "渥太華參議員",
-          "predicted_team": "渥太華參議員",
-          "actual_winner_team": "渥太華參議員",
-          "actual_away_score": 1,
-          "actual_home_score": 6,
-          "confidence_stars": 3,
-          "stars_label": "★★★☆☆",
-          "is_correct": true,
-          "result_label": "✅ 命中"
-        },
-        {
-          "game_id": "nhl-2026020486",
-          "game_date": "2026-12-08",
-          "away_team": "維加斯黃金騎士",
-          "home_team": "蒙特婁加拿大人",
-          "predicted_team": "維加斯黃金騎士",
-          "actual_winner_team": "維加斯黃金騎士",
-          "actual_away_score": 5,
-          "actual_home_score": 3,
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "is_correct": true,
-          "result_label": "✅ 命中"
         }
       ]
     }
