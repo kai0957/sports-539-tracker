@@ -2,28 +2,35 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-13T14:21:35+00:00",
-  "updated_at_taipei": "2026-12-13T22:21:35+08:00",
-  "target_date": "2026-12-13",
+  "updated_at_utc": "2026-12-14T15:31:23+00:00",
+  "updated_at_taipei": "2026-12-14T23:31:23+08:00",
+  "target_date": "2026-12-14",
   "fetch_status": {
     "mode": "live_fetch",
-    "target_date": "2026-12-13",
-    "error": "2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 2026-08: HTTP 403: Forbidden; 115000301: 備援頁面解析失敗",
-    "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-    "fetched_count": 0,
-    "warnings": [],
-    "live_fetch_failed": true,
+    "target_date": "2026-12-14",
+    "error": null,
+    "source": "https://top-lottery.com/open/539/{period}",
+    "fetched_count": 1,
+    "warnings": [
+      "2026-12: HTTP 403: Forbidden",
+      "2026-11: HTTP 403: Forbidden",
+      "2026-10: HTTP 403: Forbidden",
+      "2026-09: HTTP 403: Forbidden",
+      "2026-08: HTTP 403: Forbidden",
+      "台彩官方 API 失敗，已改用備援來源：2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 2026-08: HTTP 403: Forbidden"
+    ],
+    "live_fetch_failed": false,
     "backup_source": "https://top-lottery.com/open/539/{period}",
     "is_stale": false
   },
   "data_status": "ok",
   "confidence_stars": 3,
   "stars_label": "★★★☆☆",
-  "confidence_reason": "欄位完整（基準強度 0.57）；有效歷史開獎 201 期（最新期別：115000300）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
+  "confidence_reason": "欄位完整（基準強度 0.58）；有效歷史開獎 202 期（最新期別：115000301）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
   "missing_fields": [],
   "recommendation": "基準訊號中等，可參考",
   "dimensions_summary": {
-    "total_draws": 201,
+    "total_draws": 202,
     "window_counts": {
       "last_20": 20,
       "last_50": 50,
@@ -32,146 +39,146 @@
     "hot_cold_frequency": {
       "top_hot_10": [
         {
-          "ball": 32,
-          "freq_20": 6,
-          "freq_50": 14,
-          "freq_100": 20,
-          "composite_score": 0.273
+          "ball": 39,
+          "freq_20": 7,
+          "freq_50": 11,
+          "freq_100": 15,
+          "composite_score": 0.2645
         },
         {
-          "ball": 39,
+          "ball": 32,
           "freq_20": 6,
-          "freq_50": 10,
-          "freq_100": 14,
-          "composite_score": 0.2377
+          "freq_50": 13,
+          "freq_100": 19,
+          "composite_score": 0.26734
         },
         {
           "ball": 12,
           "freq_20": 6,
           "freq_50": 8,
           "freq_100": 15,
-          "composite_score": 0.221
+          "composite_score": 0.22408
         },
         {
           "ball": 28,
           "freq_20": 5,
           "freq_50": 12,
           "freq_100": 17,
-          "composite_score": 0.2355
+          "composite_score": 0.2405
         },
         {
           "ball": 30,
           "freq_20": 5,
           "freq_50": 11,
           "freq_100": 25,
-          "composite_score": 0.2395
+          "composite_score": 0.24246
         },
         {
           "ball": 19,
           "freq_20": 4,
           "freq_50": 7,
           "freq_100": 16,
-          "composite_score": 0.18181
-        },
-        {
-          "ball": 38,
-          "freq_20": 3,
-          "freq_50": 8,
-          "freq_100": 17,
-          "composite_score": 0.17416
+          "composite_score": 0.18398
         },
         {
           "ball": 14,
           "freq_20": 3,
           "freq_50": 8,
           "freq_100": 16,
-          "composite_score": 0.1635
+          "composite_score": 0.1675
+        },
+        {
+          "ball": 38,
+          "freq_20": 3,
+          "freq_50": 8,
+          "freq_100": 16,
+          "composite_score": 0.1755
         },
         {
           "ball": 17,
           "freq_20": 3,
           "freq_50": 8,
           "freq_100": 15,
-          "composite_score": 0.17196
+          "composite_score": 0.17504
         },
         {
-          "ball": 20,
+          "ball": 29,
           "freq_20": 3,
-          "freq_50": 8,
+          "freq_50": 7,
           "freq_100": 14,
-          "composite_score": 0.17612
+          "composite_score": 0.1492
         }
       ],
       "top_cold_10": [
         {
-          "ball": 25,
-          "freq_20": 1,
-          "freq_50": 2,
-          "freq_100": 10,
-          "composite_score": 0.06184
+          "ball": 3,
+          "freq_20": 0,
+          "freq_50": 4,
+          "freq_100": 12,
+          "composite_score": 0.12819
         },
         {
           "ball": 18,
           "freq_20": 1,
           "freq_50": 3,
           "freq_100": 9,
-          "composite_score": 0.07996
+          "composite_score": 0.08304
         },
         {
           "ball": 1,
           "freq_20": 1,
           "freq_50": 4,
           "freq_100": 7,
-          "composite_score": 0.08105
+          "composite_score": 0.08381
         },
         {
           "ball": 6,
           "freq_20": 1,
           "freq_50": 4,
-          "freq_100": 12,
-          "composite_score": 0.1545
-        },
-        {
-          "ball": 3,
-          "freq_20": 1,
-          "freq_50": 4,
-          "freq_100": 12,
-          "composite_score": 0.14688
+          "freq_100": 11,
+          "composite_score": 0.1525
         },
         {
           "ball": 27,
           "freq_20": 1,
           "freq_50": 5,
           "freq_100": 10,
-          "composite_score": 0.10212
-        },
-        {
-          "ball": 10,
-          "freq_20": 1,
-          "freq_50": 5,
-          "freq_100": 10,
-          "composite_score": 0.08607
+          "composite_score": 0.1052
         },
         {
           "ball": 24,
           "freq_20": 1,
-          "freq_50": 6,
+          "freq_50": 5,
           "freq_100": 11,
-          "composite_score": 0.14468
+          "composite_score": 0.14132
         },
         {
           "ball": 37,
           "freq_20": 1,
           "freq_50": 7,
           "freq_100": 7,
-          "composite_score": 0.08675
+          "composite_score": 0.088
         },
         {
-          "ball": 2,
+          "ball": 11,
           "freq_20": 1,
           "freq_50": 7,
-          "freq_100": 18,
-          "composite_score": 0.11365
+          "freq_100": 10,
+          "composite_score": 0.10604
+        },
+        {
+          "ball": 25,
+          "freq_20": 2,
+          "freq_50": 2,
+          "freq_100": 11,
+          "composite_score": 0.081
+        },
+        {
+          "ball": 16,
+          "freq_20": 2,
+          "freq_50": 3,
+          "freq_100": 8,
+          "composite_score": 0.08422
         }
       ]
     },
@@ -179,73 +186,73 @@
       "top_overdue_10": [
         {
           "ball": 3,
-          "current_omission": 19,
+          "current_omission": 20,
           "max_omission": 21,
           "avg_omission": 7.27,
-          "rebound_ratio": 0.9048
+          "rebound_ratio": 0.9524
         },
         {
           "ball": 7,
-          "current_omission": 17,
+          "current_omission": 18,
           "max_omission": 19,
           "avg_omission": 5.81,
-          "rebound_ratio": 0.8947
+          "rebound_ratio": 0.9474
         },
         {
           "ball": 24,
-          "current_omission": 16,
+          "current_omission": 17,
           "max_omission": 22,
           "avg_omission": 7.41,
-          "rebound_ratio": 0.7273
+          "rebound_ratio": 0.7727
         },
         {
           "ball": 6,
-          "current_omission": 15,
-          "max_omission": 15,
+          "current_omission": 16,
+          "max_omission": 16,
           "avg_omission": 5.41,
           "rebound_ratio": 1.0
         },
         {
           "ball": 34,
-          "current_omission": 12,
+          "current_omission": 13,
           "max_omission": 22,
           "avg_omission": 5.1,
-          "rebound_ratio": 0.5455
+          "rebound_ratio": 0.5909
         },
         {
           "ball": 4,
-          "current_omission": 12,
+          "current_omission": 13,
           "max_omission": 27,
           "avg_omission": 7.22,
-          "rebound_ratio": 0.4444
+          "rebound_ratio": 0.4815
         },
         {
           "ball": 15,
-          "current_omission": 11,
+          "current_omission": 12,
           "max_omission": 44,
           "avg_omission": 7.26,
-          "rebound_ratio": 0.25
+          "rebound_ratio": 0.2727
         },
         {
           "ball": 13,
-          "current_omission": 10,
+          "current_omission": 11,
           "max_omission": 24,
           "avg_omission": 6.64,
-          "rebound_ratio": 0.4167
+          "rebound_ratio": 0.4583
         },
         {
           "ball": 35,
-          "current_omission": 10,
+          "current_omission": 11,
           "max_omission": 29,
           "avg_omission": 5.59,
-          "rebound_ratio": 0.3448
+          "rebound_ratio": 0.3793
         },
         {
           "ball": 20,
-          "current_omission": 8,
+          "current_omission": 9,
           "max_omission": 26,
           "avg_omission": 6.42,
-          "rebound_ratio": 0.3077
+          "rebound_ratio": 0.3462
         }
       ],
       "global_max_omission": 64
@@ -257,13 +264,13 @@
       ],
       "counts": {
         "0:5": 4,
-        "1:4": 22,
+        "1:4": 21,
         "2:3": 31,
-        "3:2": 22,
+        "3:2": 23,
         "4:1": 20,
         "5:0": 1
       },
-      "normal_ratio_rate": 0.53
+      "normal_ratio_rate": 0.54
     },
     "big_small_distribution": {
       "split_rule": "small=1..19, big=20..39",
@@ -286,12 +293,12 @@
         75,
         125
       ],
-      "mean": 102.77,
+      "mean": 102.73,
       "min": 46,
       "max": 166,
       "in_range_rate": 0.64
     },
-    "combined_normal_pass_rate": 0.3
+    "combined_normal_pass_rate": 0.31
   },
   "wheeling_summary": {
     "candidate_pool": [
@@ -299,7 +306,7 @@
       6,
       7,
       12,
-      24,
+      19,
       28,
       30,
       32,
@@ -307,14 +314,14 @@
       39
     ],
     "raw_combinations": 252,
-    "filtered_combinations": 94,
+    "filtered_combinations": 128,
     "reduction_rate": 0.9802,
     "pool_coverage": [
       3,
       6,
       7,
       12,
-      24,
+      19,
       28,
       30,
       32,
@@ -333,7 +340,7 @@
         32,
         39
       ],
-      "score": 1.16928,
+      "score": 1.17617,
       "filter_metrics": {
         "odd_even": "2:3",
         "big_small": "3:2",
@@ -343,7 +350,7 @@
       "data_status": "ok",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.57）；通過常態過濾（奇偶 2:3、大小 3:2、和值 120）",
+      "confidence_reason": "欄位完整（基準強度 0.58）；通過常態過濾（奇偶 2:3、大小 3:2、和值 120）",
       "missing_fields": [],
       "recommendation": "基準訊號中等，可參考"
     },
@@ -352,44 +359,44 @@
       "numbers": [
         3,
         6,
+        19,
         28,
-        34,
-        39
+        34
       ],
-      "score": 0.96172,
+      "score": 0.89594,
       "filter_metrics": {
         "odd_even": "2:3",
-        "big_small": "3:2",
-        "sum": 110,
+        "big_small": "2:3",
+        "sum": 90,
         "max_consecutive": 1
       },
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.54）；通過常態過濾（奇偶 2:3、大小 3:2、和值 110）",
+      "confidence_reason": "欄位完整（基準強度 0.55）；通過常態過濾（奇偶 2:3、大小 2:3、和值 90）",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
     {
       "ticket_index": 3,
       "numbers": [
-        3,
         7,
-        24,
+        19,
         28,
-        32
+        32,
+        39
       ],
-      "score": 0.99814,
+      "score": 1.13411,
       "filter_metrics": {
-        "odd_even": "2:3",
+        "odd_even": "3:2",
         "big_small": "3:2",
-        "sum": 94,
+        "sum": 125,
         "max_consecutive": 1
       },
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.51）；通過常態過濾（奇偶 2:3、大小 3:2、和值 94）",
+      "confidence_reason": "欄位完整（基準強度 0.52）；通過常態過濾（奇偶 3:2、大小 3:2、和值 125）",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
@@ -402,7 +409,7 @@
         32,
         39
       ],
-      "score": 1.11408,
+      "score": 1.12461,
       "filter_metrics": {
         "odd_even": "2:3",
         "big_small": "3:2",
@@ -412,30 +419,30 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.48）；通過常態過濾（奇偶 2:3、大小 3:2、和值 114）",
+      "confidence_reason": "欄位完整（基準強度 0.49）；通過常態過濾（奇偶 2:3、大小 3:2、和值 114）",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
     {
       "ticket_index": 5,
       "numbers": [
-        6,
         7,
+        12,
         28,
-        32,
+        34,
         39
       ],
-      "score": 1.09878,
+      "score": 1.09764,
       "filter_metrics": {
         "odd_even": "2:3",
         "big_small": "3:2",
-        "sum": 112,
-        "max_consecutive": 2
+        "sum": 120,
+        "max_consecutive": 1
       },
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.45）；通過常態過濾（奇偶 2:3、大小 3:2、和值 112）",
+      "confidence_reason": "欄位完整（基準強度 0.46）；通過常態過濾（奇偶 2:3、大小 3:2、和值 120）",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     }
@@ -444,16 +451,16 @@
     "evaluated_draws": 58,
     "evaluation_mode": "walk_forward_top1_ticket_and_wheeled_set",
     "hit_distribution": {
-      "0": 28,
-      "1": 25,
+      "0": 27,
+      "1": 26,
       "2": 4,
       "3": 1,
       "4": 0,
       "5": 0
     },
     "hit_rates": {
-      "0": 0.4828,
-      "1": 0.431,
+      "0": 0.4655,
+      "1": 0.4483,
       "2": 0.069,
       "3": 0.0172,
       "4": 0.0,
@@ -484,6 +491,95 @@
       "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.4%。若回測低於此基準，代表選號方法未優於隨機。"
     },
     "recent_backtest_checks": [
+      {
+        "actual_period": "115000301",
+        "actual_draw_date": "2026-12-14",
+        "actual_numbers": [
+          2,
+          5,
+          10,
+          25,
+          39
+        ],
+        "best_hit_count": 1,
+        "best_prize_tier": "未中獎",
+        "winning_tickets_count": 0,
+        "ticket_checks": [
+          {
+            "ticket_index": 1,
+            "numbers": [
+              7,
+              12,
+              30,
+              32,
+              39
+            ],
+            "matched_numbers": [
+              39
+            ],
+            "hit_count": 1,
+            "prize_tier": "未中獎"
+          },
+          {
+            "ticket_index": 2,
+            "numbers": [
+              3,
+              6,
+              28,
+              34,
+              39
+            ],
+            "matched_numbers": [
+              39
+            ],
+            "hit_count": 1,
+            "prize_tier": "未中獎"
+          },
+          {
+            "ticket_index": 3,
+            "numbers": [
+              3,
+              7,
+              24,
+              28,
+              32
+            ],
+            "matched_numbers": [],
+            "hit_count": 0,
+            "prize_tier": "未中獎"
+          },
+          {
+            "ticket_index": 4,
+            "numbers": [
+              3,
+              12,
+              28,
+              32,
+              39
+            ],
+            "matched_numbers": [
+              39
+            ],
+            "hit_count": 1,
+            "prize_tier": "未中獎"
+          },
+          {
+            "ticket_index": 5,
+            "numbers": [
+              6,
+              7,
+              28,
+              32,
+              39
+            ],
+            "matched_numbers": [
+              39
+            ],
+            "hit_count": 1,
+            "prize_tier": "未中獎"
+          }
+        ]
+      },
       {
         "actual_period": "115000300",
         "actual_draw_date": "2026-12-12",
@@ -840,112 +936,29 @@
             "prize_tier": "未中獎"
           }
         ]
-      },
-      {
-        "actual_period": "115000296",
-        "actual_draw_date": "2026-12-08",
-        "actual_numbers": [
-          5,
-          14,
-          21,
-          23,
-          30
-        ],
-        "best_hit_count": 1,
-        "best_prize_tier": "未中獎",
-        "winning_tickets_count": 0,
-        "ticket_checks": [
-          {
-            "ticket_index": 1,
-            "numbers": [
-              3,
-              6,
-              28,
-              32,
-              39
-            ],
-            "matched_numbers": [],
-            "hit_count": 0,
-            "prize_tier": "未中獎"
-          },
-          {
-            "ticket_index": 2,
-            "numbers": [
-              3,
-              6,
-              20,
-              30,
-              35
-            ],
-            "matched_numbers": [
-              30
-            ],
-            "hit_count": 1,
-            "prize_tier": "未中獎"
-          },
-          {
-            "ticket_index": 3,
-            "numbers": [
-              3,
-              6,
-              22,
-              25,
-              32
-            ],
-            "matched_numbers": [],
-            "hit_count": 0,
-            "prize_tier": "未中獎"
-          },
-          {
-            "ticket_index": 4,
-            "numbers": [
-              3,
-              6,
-              20,
-              22,
-              39
-            ],
-            "matched_numbers": [],
-            "hit_count": 0,
-            "prize_tier": "未中獎"
-          },
-          {
-            "ticket_index": 5,
-            "numbers": [
-              3,
-              6,
-              22,
-              28,
-              35
-            ],
-            "matched_numbers": [],
-            "hit_count": 0,
-            "prize_tier": "未中獎"
-          }
-        ]
       }
     ]
   },
   "live_reconciliation_summary": {
-    "total_settled_draws": 3,
+    "total_settled_draws": 4,
     "pending_draws": 1,
-    "total_tickets_evaluated": 15,
+    "total_tickets_evaluated": 20,
     "ticket_hit_distribution": {
-      "0": 8,
-      "1": 3,
+      "0": 9,
+      "1": 7,
       "2": 3,
       "3": 1,
       "4": 0,
       "5": 0
     },
-    "ticket_ge_2_rate": 0.2667,
-    "ticket_ge_3_rate": 0.0667,
-    "best_of_wheeled_ge_2_rate": 0.3333,
-    "best_of_wheeled_ge_3_rate": 0.3333,
+    "ticket_ge_2_rate": 0.2,
+    "ticket_ge_3_rate": 0.05,
+    "best_of_wheeled_ge_2_rate": 0.25,
+    "best_of_wheeled_ge_3_rate": 0.25,
     "latest_settled": {
-      "issued_date": "2026-12-12",
-      "base_latest_period": "115000299",
-      "base_latest_draw_date": "2026-12-11",
+      "issued_date": "2026-12-13",
+      "base_latest_period": "115000300",
+      "base_latest_draw_date": "2026-12-12",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
       "tickets": [
@@ -954,14 +967,14 @@
           "numbers": [
             7,
             12,
-            28,
+            30,
             32,
             39
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 118,
+            "sum": 120,
             "max_consecutive": 1
           }
         },
@@ -970,14 +983,14 @@
           "numbers": [
             3,
             6,
-            30,
+            28,
             34,
             39
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 112,
+            "sum": 110,
             "max_consecutive": 1
           }
         },
@@ -987,22 +1000,22 @@
             3,
             7,
             24,
-            30,
+            28,
             32
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 96,
+            "sum": 94,
             "max_consecutive": 1
           }
         },
         {
           "ticket_index": 4,
           "numbers": [
-            6,
-            7,
-            30,
+            3,
+            12,
+            28,
             32,
             39
           ],
@@ -1010,67 +1023,66 @@
             "odd_even": "2:3",
             "big_small": "3:2",
             "sum": 114,
-            "max_consecutive": 2
+            "max_consecutive": 1
           }
         },
         {
           "ticket_index": 5,
           "numbers": [
-            3,
-            12,
-            30,
+            6,
+            7,
+            28,
             32,
             39
           ],
           "filter_metrics": {
             "odd_even": "2:3",
             "big_small": "3:2",
-            "sum": 116,
-            "max_consecutive": 1
+            "sum": 112,
+            "max_consecutive": 2
           }
         }
       ],
       "settled": true,
-      "actual_period": "115000300",
-      "actual_draw_date": "2026-12-12",
+      "actual_period": "115000301",
+      "actual_draw_date": "2026-12-14",
       "actual_numbers": [
-        12,
-        16,
-        30,
-        32,
-        33
+        2,
+        5,
+        10,
+        25,
+        39
       ],
-      "best_hit_count": 3,
-      "best_prize_tier": "參獎 (3碼)",
-      "winning_tickets_count": 4,
+      "best_hit_count": 1,
+      "best_prize_tier": "未中獎",
+      "winning_tickets_count": 0,
       "ticket_checks": [
         {
           "ticket_index": 1,
           "numbers": [
             7,
             12,
-            28,
+            30,
             32,
             39
           ],
           "matched_numbers": [
-            12,
-            32
+            39
           ],
-          "hit_count": 2,
-          "prize_tier": "肆獎 (2碼)"
+          "hit_count": 1,
+          "prize_tier": "未中獎"
         },
         {
           "ticket_index": 2,
           "numbers": [
             3,
             6,
-            30,
+            28,
             34,
             39
           ],
           "matched_numbers": [
-            30
+            39
           ],
           "hit_count": 1,
           "prize_tier": "未中獎"
@@ -1081,48 +1093,42 @@
             3,
             7,
             24,
-            30,
+            28,
             32
           ],
-          "matched_numbers": [
-            30,
-            32
-          ],
-          "hit_count": 2,
-          "prize_tier": "肆獎 (2碼)"
+          "matched_numbers": [],
+          "hit_count": 0,
+          "prize_tier": "未中獎"
         },
         {
           "ticket_index": 4,
           "numbers": [
-            6,
-            7,
-            30,
+            3,
+            12,
+            28,
             32,
             39
           ],
           "matched_numbers": [
-            30,
-            32
+            39
           ],
-          "hit_count": 2,
-          "prize_tier": "肆獎 (2碼)"
+          "hit_count": 1,
+          "prize_tier": "未中獎"
         },
         {
           "ticket_index": 5,
           "numbers": [
-            3,
-            12,
-            30,
+            6,
+            7,
+            28,
             32,
             39
           ],
           "matched_numbers": [
-            12,
-            30,
-            32
+            39
           ],
-          "hit_count": 3,
-          "prize_tier": "參獎 (3碼)"
+          "hit_count": 1,
+          "prize_tier": "未中獎"
         }
       ]
     }
@@ -1742,6 +1748,183 @@
           }
         }
       ],
+      "settled": true,
+      "actual_period": "115000301",
+      "actual_draw_date": "2026-12-14",
+      "actual_numbers": [
+        2,
+        5,
+        10,
+        25,
+        39
+      ],
+      "best_hit_count": 1,
+      "best_prize_tier": "未中獎",
+      "winning_tickets_count": 0,
+      "ticket_checks": [
+        {
+          "ticket_index": 1,
+          "numbers": [
+            7,
+            12,
+            30,
+            32,
+            39
+          ],
+          "matched_numbers": [
+            39
+          ],
+          "hit_count": 1,
+          "prize_tier": "未中獎"
+        },
+        {
+          "ticket_index": 2,
+          "numbers": [
+            3,
+            6,
+            28,
+            34,
+            39
+          ],
+          "matched_numbers": [
+            39
+          ],
+          "hit_count": 1,
+          "prize_tier": "未中獎"
+        },
+        {
+          "ticket_index": 3,
+          "numbers": [
+            3,
+            7,
+            24,
+            28,
+            32
+          ],
+          "matched_numbers": [],
+          "hit_count": 0,
+          "prize_tier": "未中獎"
+        },
+        {
+          "ticket_index": 4,
+          "numbers": [
+            3,
+            12,
+            28,
+            32,
+            39
+          ],
+          "matched_numbers": [
+            39
+          ],
+          "hit_count": 1,
+          "prize_tier": "未中獎"
+        },
+        {
+          "ticket_index": 5,
+          "numbers": [
+            6,
+            7,
+            28,
+            32,
+            39
+          ],
+          "matched_numbers": [
+            39
+          ],
+          "hit_count": 1,
+          "prize_tier": "未中獎"
+        }
+      ]
+    },
+    {
+      "issued_date": "2026-12-14",
+      "base_latest_period": "115000301",
+      "base_latest_draw_date": "2026-12-14",
+      "confidence_stars": 3,
+      "stars_label": "★★★☆☆",
+      "tickets": [
+        {
+          "ticket_index": 1,
+          "numbers": [
+            7,
+            12,
+            30,
+            32,
+            39
+          ],
+          "filter_metrics": {
+            "odd_even": "2:3",
+            "big_small": "3:2",
+            "sum": 120,
+            "max_consecutive": 1
+          }
+        },
+        {
+          "ticket_index": 2,
+          "numbers": [
+            3,
+            6,
+            19,
+            28,
+            34
+          ],
+          "filter_metrics": {
+            "odd_even": "2:3",
+            "big_small": "2:3",
+            "sum": 90,
+            "max_consecutive": 1
+          }
+        },
+        {
+          "ticket_index": 3,
+          "numbers": [
+            7,
+            19,
+            28,
+            32,
+            39
+          ],
+          "filter_metrics": {
+            "odd_even": "3:2",
+            "big_small": "3:2",
+            "sum": 125,
+            "max_consecutive": 1
+          }
+        },
+        {
+          "ticket_index": 4,
+          "numbers": [
+            3,
+            12,
+            28,
+            32,
+            39
+          ],
+          "filter_metrics": {
+            "odd_even": "2:3",
+            "big_small": "3:2",
+            "sum": 114,
+            "max_consecutive": 1
+          }
+        },
+        {
+          "ticket_index": 5,
+          "numbers": [
+            7,
+            12,
+            28,
+            34,
+            39
+          ],
+          "filter_metrics": {
+            "odd_even": "2:3",
+            "big_small": "3:2",
+            "sum": 120,
+            "max_consecutive": 1
+          }
+        }
+      ],
       "settled": false
     }
   ],
@@ -1750,28 +1933,28 @@
       {
         "ticket_index": 1,
         "numbers": [
-          3,
-          7,
+          1,
+          2,
+          20,
           30,
-          31,
-          32
+          39
         ],
         "hot": 2,
         "warm": 2,
         "cold": 1,
         "structure": "2熱2溫1冷",
-        "odd_even": "3:2",
+        "odd_even": "2:3",
         "big_small": "2:3",
-        "sum": 103,
+        "sum": 92,
         "conformity_score": 100.0,
         "relaxation_level": 0
       },
       {
         "ticket_index": 2,
         "numbers": [
-          6,
-          7,
-          30,
+          2,
+          3,
+          32,
           36,
           39
         ],
@@ -1781,56 +1964,37 @@
         "structure": "2熱2溫1冷",
         "odd_even": "2:3",
         "big_small": "2:3",
-        "sum": 118,
+        "sum": 112,
         "conformity_score": 100.0,
         "relaxation_level": 0
       },
       {
         "ticket_index": 3,
         "numbers": [
-          3,
-          7,
+          1,
+          2,
+          20,
           32,
-          36,
           39
         ],
         "hot": 2,
         "warm": 2,
         "cold": 1,
         "structure": "2熱2溫1冷",
-        "odd_even": "3:2",
+        "odd_even": "2:3",
         "big_small": "2:3",
-        "sum": 117,
+        "sum": 94,
         "conformity_score": 100.0,
         "relaxation_level": 0
       },
       {
         "ticket_index": 4,
         "numbers": [
-          6,
-          7,
-          31,
-          32,
-          39
-        ],
-        "hot": 2,
-        "warm": 2,
-        "cold": 1,
-        "structure": "2熱2溫1冷",
-        "odd_even": "3:2",
-        "big_small": "2:3",
-        "sum": 115,
-        "conformity_score": 100.0,
-        "relaxation_level": 0
-      },
-      {
-        "ticket_index": 5,
-        "numbers": [
-          3,
-          7,
+          1,
+          2,
           30,
-          32,
-          36
+          36,
+          39
         ],
         "hot": 2,
         "warm": 2,
@@ -1841,60 +2005,91 @@
         "sum": 108,
         "conformity_score": 100.0,
         "relaxation_level": 0
+      },
+      {
+        "ticket_index": 5,
+        "numbers": [
+          2,
+          3,
+          20,
+          30,
+          39
+        ],
+        "hot": 2,
+        "warm": 2,
+        "cold": 1,
+        "structure": "2熱2溫1冷",
+        "odd_even": "2:3",
+        "big_small": "2:3",
+        "sum": 94,
+        "conformity_score": 100.0,
+        "relaxation_level": 0
       }
     ],
     "relaxation_level": 0,
     "relaxation_note": "全過濾（2熱2溫1冷＋奇偶3:2/2:3＋大小3:2/2:3＋和值75~125）",
-    "pair_coverage": "26/28",
-    "triple_coverage": "37/56",
+    "pair_coverage": "25/28",
+    "triple_coverage": "35/56",
     "stake_twd": 250,
     "conformity_note": "結構符合度為結構吻合程度（滿分100），不是中獎機率；539為獨立隨機開獎。",
     "strategy": "v2_core8_2hot2warm1cold",
     "core_pool": [
+      1,
+      2,
       3,
-      6,
-      7,
+      20,
       30,
-      31,
       32,
       36,
       39
     ],
     "core_pool_detail": [
       {
-        "ball": 3,
+        "ball": 1,
         "freq_20": 1,
         "freq_50": 4,
-        "freq_100": 12,
-        "heat_ratio": 0.5694,
+        "freq_100": 7,
+        "heat_ratio": 0.4914,
         "class": "cold",
-        "current_omission": 19,
-        "max_omission_100": 19,
-        "rebound_ratio": 1.0,
-        "is_rebound_cold": true
+        "current_omission": 7,
+        "max_omission_100": 21,
+        "rebound_ratio": 0.3333,
+        "is_rebound_cold": false
       },
       {
-        "ball": 6,
-        "freq_20": 1,
-        "freq_50": 4,
-        "freq_100": 12,
-        "heat_ratio": 0.5694,
-        "class": "cold",
-        "current_omission": 15,
-        "max_omission_100": 15,
-        "rebound_ratio": 1.0,
-        "is_rebound_cold": true
-      },
-      {
-        "ball": 7,
-        "freq_20": 3,
-        "freq_50": 5,
-        "freq_100": 12,
-        "heat_ratio": 1.0062,
+        "ball": 2,
+        "freq_20": 2,
+        "freq_50": 8,
+        "freq_100": 18,
+        "heat_ratio": 1.0452,
         "class": "warm",
-        "current_omission": 17,
+        "current_omission": 0,
         "max_omission_100": 17,
+        "rebound_ratio": 0.0,
+        "is_rebound_cold": false
+      },
+      {
+        "ball": 3,
+        "freq_20": 0,
+        "freq_50": 4,
+        "freq_100": 12,
+        "heat_ratio": 0.3744,
+        "class": "cold",
+        "current_omission": 20,
+        "max_omission_100": 20,
         "rebound_ratio": 1.0,
+        "is_rebound_cold": true
+      },
+      {
+        "ball": 20,
+        "freq_20": 2,
+        "freq_50": 8,
+        "freq_100": 14,
+        "heat_ratio": 0.9828,
+        "class": "warm",
+        "current_omission": 9,
+        "max_omission_100": 25,
+        "rebound_ratio": 0.36,
         "is_rebound_cold": false
       },
       {
@@ -1904,33 +2099,21 @@
         "freq_100": 25,
         "heat_ratio": 1.8798,
         "class": "hot",
-        "current_omission": 0,
-        "max_omission_100": 11,
-        "rebound_ratio": 0.0,
-        "is_rebound_cold": false
-      },
-      {
-        "ball": 31,
-        "freq_20": 3,
-        "freq_50": 5,
-        "freq_100": 10,
-        "heat_ratio": 0.975,
-        "class": "warm",
         "current_omission": 1,
-        "max_omission_100": 23,
-        "rebound_ratio": 0.0435,
+        "max_omission_100": 11,
+        "rebound_ratio": 0.0909,
         "is_rebound_cold": false
       },
       {
         "ball": 32,
         "freq_20": 6,
-        "freq_50": 14,
-        "freq_100": 20,
-        "heat_ratio": 2.1372,
+        "freq_50": 13,
+        "freq_100": 19,
+        "heat_ratio": 2.0748,
         "class": "hot",
-        "current_omission": 0,
+        "current_omission": 1,
         "max_omission_100": 20,
-        "rebound_ratio": 0.0,
+        "rebound_ratio": 0.05,
         "is_rebound_cold": false
       },
       {
@@ -1940,21 +2123,21 @@
         "freq_100": 8,
         "heat_ratio": 0.9906,
         "class": "warm",
-        "current_omission": 1,
+        "current_omission": 2,
         "max_omission_100": 37,
-        "rebound_ratio": 0.027,
+        "rebound_ratio": 0.0541,
         "is_rebound_cold": false
       },
       {
         "ball": 39,
-        "freq_20": 6,
-        "freq_50": 10,
-        "freq_100": 14,
-        "heat_ratio": 1.8564,
+        "freq_20": 7,
+        "freq_50": 11,
+        "freq_100": 15,
+        "heat_ratio": 2.1138,
         "class": "hot",
-        "current_omission": 2,
+        "current_omission": 0,
         "max_omission_100": 14,
-        "rebound_ratio": 0.1429,
+        "rebound_ratio": 0.0,
         "is_rebound_cold": false
       }
     ],
@@ -1964,42 +2147,42 @@
       "hot": 6
     },
     "backtest": {
-      "evaluated_draws": 101,
-      "tickets_evaluated": 505,
-      "per_ticket_ge_2_rate": 0.0634,
-      "per_ticket_ge_3_rate": 0.004,
-      "best_of_5_ge_2_rate": 0.1782,
-      "best_of_5_ge_3_rate": 0.0198,
-      "blank_draw_rate": 0.8218,
-      "total_stake_twd": 25250,
+      "evaluated_draws": 102,
+      "tickets_evaluated": 510,
+      "per_ticket_ge_2_rate": 0.0627,
+      "per_ticket_ge_3_rate": 0.0039,
+      "best_of_5_ge_2_rate": 0.1765,
+      "best_of_5_ge_3_rate": 0.0196,
+      "blank_draw_rate": 0.8235,
+      "total_stake_twd": 25500,
       "total_payout_twd": 2100,
-      "net_twd": -23150,
-      "return_rate": 0.0832,
+      "net_twd": -23400,
+      "return_rate": 0.0824,
       "method": "walk_forward_no_lookahead",
       "min_history": 100,
-      "history_draws_total": 201,
+      "history_draws_total": 202,
       "period_range": [
         "115000200",
-        "115000300"
+        "115000301"
       ]
     },
     "backtest_current_same_window": {
-      "evaluated_draws": 97,
-      "tickets_evaluated": 485,
-      "per_ticket_ge_2_rate": 0.1134,
-      "per_ticket_ge_3_rate": 0.0103,
-      "best_of_5_ge_2_rate": 0.299,
-      "best_of_5_ge_3_rate": 0.0309,
-      "blank_draw_rate": 0.701,
-      "total_stake_twd": 24250,
+      "evaluated_draws": 98,
+      "tickets_evaluated": 490,
+      "per_ticket_ge_2_rate": 0.1122,
+      "per_ticket_ge_3_rate": 0.0102,
+      "best_of_5_ge_2_rate": 0.2959,
+      "best_of_5_ge_3_rate": 0.0306,
+      "blank_draw_rate": 0.7041,
+      "total_stake_twd": 24500,
       "total_payout_twd": 4000,
-      "net_twd": -20250,
-      "return_rate": 0.1649,
+      "net_twd": -20500,
+      "return_rate": 0.1633,
       "method": "walk_forward_no_lookahead_current_strategy",
       "min_history": 100,
       "period_range": [
         "115000200",
-        "115000300"
+        "115000301"
       ]
     },
     "random_baseline": {
@@ -2013,24 +2196,24 @@
       "note": "隨機選號期望值：單注 >=2 碼約 11.4%、>=3 碼約 1.0%；5 注最佳 >=2 碼約 45.4%。若回測低於此基準，代表選號方法未優於隨機。"
     },
     "ledger_summary": {
-      "settled_draws": 1,
+      "settled_draws": 2,
       "pending_draws": 1,
-      "cumulative_stake_twd": 250,
+      "cumulative_stake_twd": 500,
       "cumulative_payout_twd": 0,
-      "cumulative_net_twd": -250,
+      "cumulative_net_twd": -500,
       "cumulative_return_rate": 0.0,
       "previous_settlement": {
         "issued_date": "2026-12-12",
-        "base_latest_period": "115000299",
+        "base_latest_period": "115000300",
         "tickets": [
           {
             "ticket_index": 1,
             "numbers": [
-              2,
               3,
               7,
-              28,
-              39
+              30,
+              31,
+              32
             ]
           },
           {
@@ -2038,7 +2221,7 @@
             "numbers": [
               6,
               7,
-              32,
+              30,
               36,
               39
             ]
@@ -2046,8 +2229,8 @@
           {
             "ticket_index": 3,
             "numbers": [
-              2,
               3,
+              7,
               32,
               36,
               39
@@ -2056,43 +2239,43 @@
           {
             "ticket_index": 4,
             "numbers": [
-              3,
+              6,
               7,
-              28,
+              31,
               32,
-              36
+              39
             ]
           },
           {
             "ticket_index": 5,
             "numbers": [
-              2,
-              6,
+              3,
               7,
-              28,
-              39
+              30,
+              32,
+              36
             ]
           }
         ],
         "settled": true,
-        "actual_period": "115000300",
-        "actual_draw_date": "2026-12-12",
+        "actual_period": "115000301",
+        "actual_draw_date": "2026-12-14",
         "actual_numbers": [
-          12,
-          16,
-          30,
-          32,
-          33
+          2,
+          5,
+          10,
+          25,
+          39
         ],
         "ticket_checks": [
           {
             "ticket_index": 1,
             "numbers": [
-              2,
               3,
               7,
-              28,
-              39
+              30,
+              31,
+              32
             ],
             "hit_count": 0,
             "prize_twd": 0
@@ -2102,7 +2285,7 @@
             "numbers": [
               6,
               7,
-              32,
+              30,
               36,
               39
             ],
@@ -2112,8 +2295,8 @@
           {
             "ticket_index": 3,
             "numbers": [
-              2,
               3,
+              7,
               32,
               36,
               39
@@ -2124,11 +2307,11 @@
           {
             "ticket_index": 4,
             "numbers": [
-              3,
+              6,
               7,
-              28,
+              31,
               32,
-              36
+              39
             ],
             "hit_count": 1,
             "prize_twd": 0
@@ -2136,11 +2319,11 @@
           {
             "ticket_index": 5,
             "numbers": [
-              2,
-              6,
+              3,
               7,
-              28,
-              39
+              30,
+              32,
+              36
             ],
             "hit_count": 0,
             "prize_twd": 0
@@ -2153,106 +2336,106 @@
       },
       "note": "每期投入 NT$250（5注），週日休市不計；累計僅含已結算期別。"
     },
-    "history_draws_total": 201,
+    "history_draws_total": 202,
     "conclusion": "回測與隨機/現行策略比較見 backtest 欄位；539為獨立隨機開獎，結構符合度不是中獎機率。",
     "variants_backtest": {
       "bayesian": {
-        "evaluated_draws": 101,
-        "tickets_evaluated": 505,
-        "per_ticket_ge_2_rate": 0.1485,
-        "per_ticket_ge_3_rate": 0.0119,
-        "best_of_5_ge_2_rate": 0.3267,
-        "best_of_5_ge_3_rate": 0.0396,
-        "blank_draw_rate": 0.6733,
-        "total_stake_twd": 25250,
+        "evaluated_draws": 102,
+        "tickets_evaluated": 510,
+        "per_ticket_ge_2_rate": 0.1471,
+        "per_ticket_ge_3_rate": 0.0118,
+        "best_of_5_ge_2_rate": 0.3235,
+        "best_of_5_ge_3_rate": 0.0392,
+        "blank_draw_rate": 0.6765,
+        "total_stake_twd": 25500,
         "total_payout_twd": 5250,
-        "net_twd": -20000,
-        "return_rate": 0.2079,
+        "net_twd": -20250,
+        "return_rate": 0.2059,
         "best_of_5_ge_2_wilson95": [
-          0.2431,
-          0.4231
+          0.2406,
+          0.4193
         ],
         "method": "walk_forward_no_lookahead",
         "period_range": [
           "115000200",
-          "115000300"
+          "115000301"
         ]
       },
       "ewma": {
-        "evaluated_draws": 101,
-        "tickets_evaluated": 505,
-        "per_ticket_ge_2_rate": 0.1248,
+        "evaluated_draws": 102,
+        "tickets_evaluated": 510,
+        "per_ticket_ge_2_rate": 0.1314,
         "per_ticket_ge_3_rate": 0.002,
-        "best_of_5_ge_2_rate": 0.2574,
-        "best_of_5_ge_3_rate": 0.0099,
-        "blank_draw_rate": 0.7426,
-        "total_stake_twd": 25250,
-        "total_payout_twd": 3400,
-        "net_twd": -21850,
-        "return_rate": 0.1347,
+        "best_of_5_ge_2_rate": 0.2647,
+        "best_of_5_ge_3_rate": 0.0098,
+        "blank_draw_rate": 0.7353,
+        "total_stake_twd": 25500,
+        "total_payout_twd": 3600,
+        "net_twd": -21900,
+        "return_rate": 0.1412,
         "best_of_5_ge_2_wilson95": [
-          0.1822,
-          0.3505
+          0.1888,
+          0.3577
         ],
         "method": "walk_forward_no_lookahead",
         "period_range": [
           "115000200",
-          "115000300"
+          "115000301"
         ]
       },
       "zscore": {
-        "evaluated_draws": 101,
-        "tickets_evaluated": 505,
-        "per_ticket_ge_2_rate": 0.1485,
-        "per_ticket_ge_3_rate": 0.0119,
-        "best_of_5_ge_2_rate": 0.3267,
-        "best_of_5_ge_3_rate": 0.0396,
-        "blank_draw_rate": 0.6733,
-        "total_stake_twd": 25250,
+        "evaluated_draws": 102,
+        "tickets_evaluated": 510,
+        "per_ticket_ge_2_rate": 0.1471,
+        "per_ticket_ge_3_rate": 0.0118,
+        "best_of_5_ge_2_rate": 0.3235,
+        "best_of_5_ge_3_rate": 0.0392,
+        "blank_draw_rate": 0.6765,
+        "total_stake_twd": 25500,
         "total_payout_twd": 5250,
-        "net_twd": -20000,
-        "return_rate": 0.2079,
+        "net_twd": -20250,
+        "return_rate": 0.2059,
         "best_of_5_ge_2_wilson95": [
-          0.2431,
-          0.4231
+          0.2406,
+          0.4193
         ],
         "method": "walk_forward_no_lookahead",
         "period_range": [
           "115000200",
-          "115000300"
+          "115000301"
         ]
       },
       "pair_cooccurrence": {
-        "evaluated_draws": 101,
-        "tickets_evaluated": 505,
-        "per_ticket_ge_2_rate": 0.1386,
-        "per_ticket_ge_3_rate": 0.0139,
-        "best_of_5_ge_2_rate": 0.3069,
-        "best_of_5_ge_3_rate": 0.0495,
-        "blank_draw_rate": 0.6931,
-        "total_stake_twd": 25250,
+        "evaluated_draws": 102,
+        "tickets_evaluated": 510,
+        "per_ticket_ge_2_rate": 0.1373,
+        "per_ticket_ge_3_rate": 0.0137,
+        "best_of_5_ge_2_rate": 0.3039,
+        "best_of_5_ge_3_rate": 0.049,
+        "blank_draw_rate": 0.6961,
+        "total_stake_twd": 25500,
         "total_payout_twd": 5250,
-        "net_twd": -20000,
-        "return_rate": 0.2079,
+        "net_twd": -20250,
+        "return_rate": 0.2059,
         "best_of_5_ge_2_wilson95": [
-          0.2254,
-          0.4026
+          0.2231,
+          0.399
         ],
         "method": "walk_forward_no_lookahead",
         "period_range": [
           "115000200",
-          "115000300"
+          "115000301"
         ]
       }
     },
     "randomness_audit": {
-      "draws": 201,
-      "chi_square": 29.684,
+      "draws": 202,
+      "chi_square": 29.717,
       "df": 38,
-      "chi_square_p_value": 0.8305,
-      "serial_overlap_mean": 0.615,
+      "chi_square_p_value": 0.8293,
+      "serial_overlap_mean": 0.6119,
       "serial_overlap_expected": 0.641,
-      "serial_overlap_z": -0.521,
+      "serial_overlap_z": -0.583,
       "shannon_entropy_bits": 5.2645,
       "max_entropy_bits": 5.2854,
       "interpretation": "p 值不顯著（>0.05）表示號碼頻率與均勻隨機無統計差異；連期重疊 z 在 ±2 內表示無序列相關證據；熵接近最大值表示分布接近均勻。稽核通過只代表資料像隨機，不代表任何選號策略能贏過隨機。"
@@ -2444,6 +2627,138 @@
             30,
             32,
             36
+          ]
+        }
+      ],
+      "settled": true,
+      "actual_period": "115000301",
+      "actual_draw_date": "2026-12-14",
+      "actual_numbers": [
+        2,
+        5,
+        10,
+        25,
+        39
+      ],
+      "ticket_checks": [
+        {
+          "ticket_index": 1,
+          "numbers": [
+            3,
+            7,
+            30,
+            31,
+            32
+          ],
+          "hit_count": 0,
+          "prize_twd": 0
+        },
+        {
+          "ticket_index": 2,
+          "numbers": [
+            6,
+            7,
+            30,
+            36,
+            39
+          ],
+          "hit_count": 1,
+          "prize_twd": 0
+        },
+        {
+          "ticket_index": 3,
+          "numbers": [
+            3,
+            7,
+            32,
+            36,
+            39
+          ],
+          "hit_count": 1,
+          "prize_twd": 0
+        },
+        {
+          "ticket_index": 4,
+          "numbers": [
+            6,
+            7,
+            31,
+            32,
+            39
+          ],
+          "hit_count": 1,
+          "prize_twd": 0
+        },
+        {
+          "ticket_index": 5,
+          "numbers": [
+            3,
+            7,
+            30,
+            32,
+            36
+          ],
+          "hit_count": 0,
+          "prize_twd": 0
+        }
+      ],
+      "best_hit_count": 1,
+      "stake_twd": 250,
+      "payout_twd": 0,
+      "net_twd": -250
+    },
+    {
+      "issued_date": "2026-12-14",
+      "base_latest_period": "115000301",
+      "tickets": [
+        {
+          "ticket_index": 1,
+          "numbers": [
+            1,
+            2,
+            20,
+            30,
+            39
+          ]
+        },
+        {
+          "ticket_index": 2,
+          "numbers": [
+            2,
+            3,
+            32,
+            36,
+            39
+          ]
+        },
+        {
+          "ticket_index": 3,
+          "numbers": [
+            1,
+            2,
+            20,
+            32,
+            39
+          ]
+        },
+        {
+          "ticket_index": 4,
+          "numbers": [
+            1,
+            2,
+            30,
+            36,
+            39
+          ]
+        },
+        {
+          "ticket_index": 5,
+          "numbers": [
+            2,
+            3,
+            20,
+            30,
+            39
           ]
         }
       ],
@@ -4660,6 +4975,17 @@
         30,
         32,
         33
+      ]
+    },
+    {
+      "period": "115000301",
+      "draw_date": "2026-12-14",
+      "numbers": [
+        2,
+        5,
+        10,
+        25,
+        39
       ]
     }
   ]
