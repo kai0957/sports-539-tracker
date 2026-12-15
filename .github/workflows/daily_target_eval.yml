@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "選擇要執行的項目（未選中項目不執行抓取與計算）"
+        description: "all = 查班次帳本補班（已送達不重跑）；單一項目 = 直接重跑該項、不動帳本"
         required: true
         default: "all"
         type: choice
@@ -15,10 +15,19 @@ on:
           - nba
           - nhl
   schedule:
-    # 每日 01:00 UTC = 09:00 Asia/Taipei (UTC+8)：美東前日賽事結算與當日初盤基準更新
-    - cron: "7 1 * * *"
-    # 每日 11:30 UTC = 19:30 Asia/Taipei (UTC+8)：今彩539開獎前五維篩選與晚間資料更新
-    - cron: "37 11 * * *"
+    # 檢查點，不是班次本身。班次是台北 09:07 早班（截止 18:00）與 19:37
+    # 晚班（截止 20:20，539 20:30 開獎前緩衝），定義在 targets/run_ledger.py。
+    # GitHub schedule 會延遲、壅塞時可能整班丟掉，所以多設檢查點：每次啟動
+    # 先查 data/run_ledger.json，沒到期未送的班次就安靜結束、不 commit；
+    # 有就補跑。丟一兩班還有後面的檢查點接住。
+    # 以下 cron 為 UTC（台北 = UTC+8）：
+    - cron: "7 1 * * *"    # 台北 09:07 早班 due
+    - cron: "37 2 * * *"   # 台北 10:37 早班補跑檢查
+    - cron: "37 4 * * *"   # 台北 12:37 早班補跑檢查
+    - cron: "37 8 * * *"   # 台北 16:37 早班截止（18:00）前最後檢查
+    - cron: "37 11 * * *"  # 台北 19:37 晚班 due
+    - cron: "7 12 * * *"   # 台北 20:07 晚班截止（20:20）前最後檢查
+    - cron: "47 14 * * *"  # 台北 22:47 開獎後補結算／標 missed，不生當天預測
 
 permissions:
   contents: write
@@ -38,50 +47,64 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # 完整歷史：deliver 的 pull --rebase 在淺 clone 上，遠端一先進就
+          # 可能找不到共同祖先。repo 不大，不省這個。
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Run selected target evaluation
+      - name: Run due slots (ledger) or selected target
         id: run_eval
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
           SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
           # 選填：於 GitHub Repository Secrets 設定 ODDS_API_KEY 後將自動抓取三聯盟盤口賠率
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          python run_target.py --target "${SELECTED_TARGET}" --json > eval_output.json
-          python - <<'PY'
-          import json, os
+          if [ "${EVENT_NAME}" = "schedule" ] || [ "${SELECTED_TARGET}" = "all" ]; then
+            # 查帳補班。無 due 時印 no due slots、changed=false、零檔案變動；
+            # 有班次則跑一次 targets all 並先把帳本更新存檔，render 才讀得到
+            # 這一班的結果。執行失敗也會記帳並 changed=true，然後 exit 1。
+            if [ "${EVENT_NAME}" = "schedule" ]; then
+              TRIGGER="schedule:${SCHEDULE_CRON}"
+            else
+              TRIGGER="workflow_dispatch"
+            fi
+            python scripts/run_scheduled.py --trigger "${TRIGGER}"
+          else
+            # 手動單一 target：原路徑直接重跑該項，不動帳本。
+            python run_target.py --target "${SELECTED_TARGET}"
+            echo "changed=true" >> "${GITHUB_OUTPUT}"
+          fi
 
-          with open("eval_output.json", "r", encoding="utf-8") as fh:
-              report = json.load(fh)
+      # 以下步驟只在真的有東西要送時跑（無 due 的檢查點到此為止，render 的
+      # 時間戳每跑必變，不擋會製造噪音 commit）。!cancelled() 是為了 run
+      # 失敗記了 failed 帳之後，帳本仍要送出去，job 同時保持紅燈。
+      - name: Render split today/history files and README summary
+        if: ${{ !cancelled() && steps.run_eval.outputs.changed == 'true' }}
+        run: python render_report.py
 
-          lines = [
-              f"### Daily Target Evaluation (`{report['requested_target']}` / {report['target_date']})",
-              "",
-              "| Target | Status | Stars | Predictions | Missing Fields |",
-              "|--------|--------|-------|-------------|----------------|",
-          ]
-          for name in report.get("executed_targets", []):
-              res = report["results"][name]
-              missing = ", ".join(res.get("missing_fields", [])) or "-"
-              lines.append(
-                  f"| `{name}` | `{res['data_status']}` | {res['confidence_stars']} ({res['stars_label']}) | "
-                  f"{len(res.get('predictions', []))} | {missing} |"
-              )
+      - name: Commit, push with retry, and verify remote ledger
+        if: ${{ !cancelled() && steps.run_eval.outputs.changed == 'true' }}
+        env:
+          SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TIMESTAMP_TPE=$(date "+%Y-%m-%d %H:%M %Z")
+          python scripts/deliver_and_verify.py \
+            --branch "${GITHUB_REF_NAME}" \
+            --message "chore(data): update ${SELECTED_TARGET} evaluation (${TIMESTAMP_TPE})"
 
-          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-          if summary_path:
-              with open(summary_path, "a", encoding="utf-8") as out:
-                  out.write("\n".join(lines) + "\n")
-          print("\n".join(lines))
-          PY
-          rm -f eval_output.json
-
+      # 健康檢查放在傳遞之後且 continue-on-error：一項抓取失敗只讓那項降級
+      # 標示，其餘照送；這步紅燈是給人看的，擋不了已經送出的資料。
       - name: Check fetch failures and report to step summary
+        if: ${{ !cancelled() && steps.run_eval.outputs.changed == 'true' }}
+        continue-on-error: true
         run: |
           python - <<'PY'
           import json
@@ -125,41 +148,3 @@ jobs:
               print("::error::Fetch failures detected: " + "; ".join(failures))
               sys.exit(1)
           PY
-
-      - name: Render split today/history files and README summary
-        run: python render_report.py
-
-      - name: Commit updated data/*.json and rendered docs safely
-        env:
-          SELECTED_TARGET: ${{ github.event.inputs.target || 'all' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Only stage allowed data JSON files and rendered summary files
-          files=()
-          for f in \
-            data/539.json data/mlb.json data/nba.json data/nhl.json \
-            docs/index.html docs/today.html docs/history.html \
-            docs/today.json docs/history.json \
-            docs/robots.txt docs/sitemap.xml docs/.nojekyll \
-            README.md; do
-            if [ -f "$f" ]; then
-              files+=("$f")
-            fi
-          done
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No output files found to commit."
-            exit 0
-          fi
-
-          git add -- "${files[@]}"
-          if git diff --cached --quiet; then
-            echo "No changes to commit; skipping."
-            exit 0
-          fi
-
-          TIMESTAMP_TPE=$(date "+%Y-%m-%d %H:%M %Z")
-          git commit -m "chore(data): update ${SELECTED_TARGET} evaluation (${TIMESTAMP_TPE})"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
