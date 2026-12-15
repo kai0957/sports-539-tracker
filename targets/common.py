@@ -238,6 +238,10 @@ def fetch_json_url(
     gzip — without this, NHL live fetch fails with IncompleteRead(0 bytes).
     Transient errors (IncompleteRead / remote closed / timeout) are retried
     up to 3 attempts; a partial body that still parses as JSON is accepted.
+    HTTP 429 and 5xx are also retried with backoff, at most 3 attempts in
+    total. Other HTTP errors are not retried — in particular 403, which the
+    Taiwan Lottery API returns persistently: hammering it helps nobody, the
+    caller falls back to its backup source instead.
     """
     import time
 
@@ -274,7 +278,11 @@ def fetch_json_url(
         try:
             return _do_open(ssl.create_default_context()), None
         except urllib.error.HTTPError as exc:
-            return None, f"HTTP {exc.code}: {exc.reason}"
+            last_error = f"HTTP {exc.code}: {exc.reason}"
+            if (exc.code == 429 or 500 <= exc.code <= 599) and attempt < 2:
+                time.sleep(0.5 * (2**attempt))
+                continue
+            return None, last_error
         except urllib.error.URLError as exc:
             # Python 3.13 enables VERIFY_X509_STRICT by default, which rejects some legacy CA/server
             # certs (e.g., Taiwan Lottery API) missing Subject Key Identifier. Retry with full

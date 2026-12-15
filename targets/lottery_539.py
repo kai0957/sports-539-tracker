@@ -21,7 +21,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import replace as _dc_replace
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from itertools import combinations
 from math import comb
 from pathlib import Path
@@ -30,6 +30,7 @@ from typing import Any
 from .common import (
     DATA_STATUS_INSUFFICIENT,
     DATA_STATUS_STALE,
+    TAIPEI_TZ,
     assess_confidence,
     fetch_json_url,
     fetch_text_url,
@@ -78,6 +79,117 @@ BROWSER_HEADERS = {
 # Official 539 fixed prizes (NT$) by matched balls: 2->50, 3->300, 4->20000, 5->8000000.
 PRIZE_539 = {2: 50, 3: 300, 4: 20000, 5: 8000000}
 TICKET_COST_539 = 50
+
+# 今彩539：週一至週六 20:30 開獎、週日休市（Asia/Taipei）。
+# 來源：台彩開獎時間頁 https://www.taiwanlottery.com/run_lottery/schedule
+# （2026-12-15 查證）。國定假日停開無法只靠星期推得，見 assess_539_freshness：
+# 缺一期先 partial＋警告照常輸出，缺兩期以上才 stale。
+DRAW_539_TIME_TAIPEI = time(20, 30)
+DRAW_539_WEEKDAYS = {0, 1, 2, 3, 4, 5}  # datetime.weekday(): Mon=0 .. Sat=5, Sun=6
+
+
+def _as_taipei_datetime(value: datetime) -> datetime:
+    """Naive datetimes are treated as Asia/Taipei; aware ones are converted."""
+    if value.tzinfo is None:
+        return value.replace(tzinfo=TAIPEI_TZ)
+    return value.astimezone(TAIPEI_TZ)
+
+
+def _evaluation_datetime(run_date: str, now: datetime | None = None) -> datetime:
+    """Datetime used for freshness checks.
+
+    Tests / callers may inject ``now`` directly. Otherwise combine the
+    requested ``run_date`` with the current Taipei time of day, so an
+    explicit ``--date`` is judged against that date rather than silently
+    against today.
+    """
+    if now is not None:
+        return _as_taipei_datetime(now)
+    current = datetime.now(TAIPEI_TZ)
+    try:
+        return datetime.combine(
+            date.fromisoformat(run_date), current.timetz().replace(tzinfo=None), TAIPEI_TZ
+        )
+    except ValueError:
+        return current
+
+
+def expected_latest_539_draw_date(now: datetime) -> date:
+    """Latest 539 draw date that should exist at ``now`` (Asia/Taipei).
+
+    Mon-Sat draw at 20:30, Sunday closed: before 20:30 the expected draw is
+    the previous scheduled draw day; at/after 20:30 on a draw day it is today.
+    """
+    local = _as_taipei_datetime(now)
+    candidate = local.date()
+    if candidate.weekday() not in DRAW_539_WEEKDAYS or local.time() < DRAW_539_TIME_TAIPEI:
+        candidate -= timedelta(days=1)
+        while candidate.weekday() not in DRAW_539_WEEKDAYS:
+            candidate -= timedelta(days=1)
+    return candidate
+
+
+def assess_539_freshness(
+    latest_draw_date: str | date | None, now: datetime
+) -> dict[str, Any]:
+    """Judge cached/fetched 539 data against the scheduled draw calendar.
+
+    Returns a JSON-ready dict. ``freshness_status`` is ``current`` when the
+    latest draw is at least the expected one, ``partial`` when exactly one
+    scheduled draw is missing (this is also what a public-holiday closure
+    looks like, so the data is still delivered with a warning), ``stale``
+    when two or more scheduled draws are missing, and ``unknown`` when there
+    is no usable latest date.
+    """
+    expected = expected_latest_539_draw_date(now)
+    latest: date | None
+    if isinstance(latest_draw_date, date):
+        latest = latest_draw_date
+    else:
+        try:
+            latest = date.fromisoformat(str(latest_draw_date or ""))
+        except ValueError:
+            latest = None
+
+    if latest is None:
+        return {
+            "freshness_status": "unknown",
+            "expected_latest_draw_date": expected.isoformat(),
+            "latest_draw_date": None,
+            "missing_draws": None,
+            "is_stale": False,
+            "warning": None,
+        }
+
+    missing = 0
+    cursor = latest + timedelta(days=1)
+    while cursor <= expected:
+        if cursor.weekday() in DRAW_539_WEEKDAYS:
+            missing += 1
+        cursor += timedelta(days=1)
+
+    if missing == 0:
+        status, warning = "current", None
+    elif missing == 1:
+        status = "partial"
+        warning = (
+            f"539 最新開獎 {latest.isoformat()}，比應有最新開獎 {expected.isoformat()} "
+            "缺一期（可能是假日停開、開獎結果尚未上架或來源延遲）；標 partial 照常輸出"
+        )
+    else:
+        status = "stale"
+        warning = (
+            f"539 最新開獎 {latest.isoformat()}，比應有最新開獎 {expected.isoformat()} "
+            f"缺 {missing} 期，資料已過期（stale）"
+        )
+    return {
+        "freshness_status": status,
+        "expected_latest_draw_date": expected.isoformat(),
+        "latest_draw_date": latest.isoformat(),
+        "missing_draws": missing,
+        "is_stale": status == "stale",
+        "warning": warning,
+    }
 
 
 def classify_539_prize(hit_count: int) -> str:
@@ -187,11 +299,22 @@ def _fetch_top_lottery_draws(latest_cached_period: str | None) -> tuple[list[dic
 
     Stops at the first period page that 404s / fails to parse (not yet drawn).
     Only recent draws are fetched here; the 5-month history lives in the cache.
+
+    The meta also names that first unavailable period. On its own a missing /
+    unparsable next page cannot tell "not drawn yet" from "source broken";
+    the caller decides with the draw calendar (see ``assess_539_freshness``).
     """
     if not latest_cached_period or not str(latest_cached_period).isdigit():
-        return [], {"source": TOP_LOTTERY_539_URL, "fetched_count": 0, "error": "無快取期別可推算備援起始期"}
+        return [], {
+            "source": TOP_LOTTERY_539_URL,
+            "fetched_count": 0,
+            "error": "無快取期別可推算備援起始期",
+            "next_period_unavailable": False,
+            "unavailable_period": None,
+        }
     collected: list[dict[str, Any]] = []
     errors: list[str] = []
+    unavailable_period: str | None = None
     start = int(latest_cached_period)
     for period_int in range(start + 1, start + 15):
         period = str(period_int)
@@ -202,10 +325,14 @@ def _fetch_top_lottery_draws(latest_cached_period: str | None) -> tuple[list[dic
         if err or html_text is None:
             # First missing period = not drawn yet (or source down); stop probing.
             errors.append(f"{period}: {err}")
+            unavailable_period = period
             break
         norm = _parse_top_lottery_page(html_text, period)
         if norm is None:
+            # top-lottery serves a page for the next period before the draw,
+            # just without the result in its meta description.
             errors.append(f"{period}: 備援頁面解析失敗")
+            unavailable_period = period
             break
         collected.append(norm)
     return _dedup_sort_draws(collected), {
@@ -213,6 +340,8 @@ def _fetch_top_lottery_draws(latest_cached_period: str | None) -> tuple[list[dic
         "fetched_count": len(collected),
         "error": "; ".join(errors) if errors and not collected else None,
         "warnings": errors if errors and collected else [],
+        "next_period_unavailable": unavailable_period is not None,
+        "unavailable_period": unavailable_period,
     }
 
 
@@ -243,11 +372,22 @@ def _fetch_top_lottery_backfill(earliest_cached_period: str | None, needed: int)
     return _dedup_sort_draws(collected)
 
 
-def fetch_taiwan_539_draws(target_date: str, latest_cached_period: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def fetch_taiwan_539_draws(
+    target_date: str,
+    latest_cached_period: str | None = None,
+    *,
+    latest_cached_draw_date: str | None = None,
+    now: datetime | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Fetch 539 draws: official API first (browser-like headers), top-lottery.com backup.
 
-    Returns (draws, meta) where meta always carries `live_fetch_failed`:
-    True only when BOTH primary and backup returned no new draws.
+    Returns (draws, meta) where meta always carries `live_fetch_failed` and
+    `no_new_draw_yet`. When neither source returns a new draw but the cache
+    already holds the latest draw the calendar says should exist (before
+    20:30, or Sunday), that is `no_new_draw_yet`, NOT a fetch failure: the
+    backup simply has no result page for a period that has not been drawn.
+    Source errors are kept in `warnings` so they stay visible without
+    blocking delivery.
     """
     year_month = target_date[:7] if len(target_date) >= 7 else today_taipei_str()[:7]
     try:
@@ -299,6 +439,7 @@ def fetch_taiwan_539_draws(target_date: str, latest_cached_period: str | None = 
             "error": None,
             "warnings": errors,
             "live_fetch_failed": False,
+            "no_new_draw_yet": False,
             "backup_source": None,
         }
 
@@ -311,15 +452,35 @@ def fetch_taiwan_539_draws(target_date: str, latest_cached_period: str | None = 
             "error": None,
             "warnings": errors + [f"台彩官方 API 失敗，已改用備援來源：{'; '.join(errors)}"],
             "live_fetch_failed": False,
+            "no_new_draw_yet": False,
             "backup_source": TOP_LOTTERY_539_URL,
         }
     all_errors = errors + ([backup_meta.get("error")] if backup_meta.get("error") else [])
+    freshness = assess_539_freshness(
+        latest_cached_draw_date, _evaluation_datetime(target_date, now)
+    )
+    if freshness["freshness_status"] == "current":
+        # Nothing new is due yet (before 20:30 / Sunday closed). The backup
+        # having no result for the next period is the expected state, so do
+        # not report a fetch failure; keep the source errors as warnings.
+        return [], {
+            "source": TAIWAN_LOTTERY_539_API,
+            "fetched_count": 0,
+            "error": None,
+            "warnings": all_errors,
+            "live_fetch_failed": False,
+            "no_new_draw_yet": True,
+            "unavailable_period": backup_meta.get("unavailable_period"),
+            "backup_source": TOP_LOTTERY_539_URL,
+        }
     return [], {
         "source": TAIWAN_LOTTERY_539_API,
         "fetched_count": 0,
         "error": "; ".join(all_errors) if all_errors else "官方與備援來源皆未取回開獎",
         "warnings": [],
         "live_fetch_failed": True,
+        "no_new_draw_yet": False,
+        "unavailable_period": backup_meta.get("unavailable_period"),
         "backup_source": TOP_LOTTERY_539_URL,
     }
 
@@ -673,7 +834,10 @@ def update_and_reconcile_prediction_history(
             entry.update(recon)
             entry["settled"] = True
 
-    # 2. Record today's newly issued prediction set (keyed by base_latest_period so same-day re-runs update cleanly)
+    # 2. Record today's newly issued prediction set, keyed by base_latest_period.
+    # First issue wins: an unsettled entry is frozen, so re-runs (extra cron
+    # checkpoints, late catch-ups, manual runs) never rewrite its issued_date,
+    # numbers or stars. Only settlement above may touch an existing entry.
     if merged_draws and new_predictions:
         latest_period = str(merged_draws[-1]["period"])
         latest_draw_date = str(merged_draws[-1]["draw_date"])
@@ -701,11 +865,6 @@ def update_and_reconcile_prediction_history(
                     "settled": False,
                 }
             )
-        elif not existing_same.get("settled"):
-            existing_same["issued_date"] = run_date
-            existing_same["confidence_stars"] = top_confidence_stars
-            existing_same["stars_label"] = top_stars_label
-            existing_same["tickets"] = compact_tickets
 
     # Keep chronological order (oldest -> newest), capped at last 120 issued sets
     history.sort(
@@ -851,8 +1010,10 @@ class Lottery539Evaluator:
         offline: bool = False,
         input_payload: dict[str, Any] | None = None,
         save: bool = True,
+        now: datetime | None = None,
     ) -> dict[str, Any]:
         run_date = target_date or today_taipei_str()
+        evaluated_at = _evaluation_datetime(run_date, now)
         existing = load_json_file(self.data_path) or {}
         existing_draws = existing.get("historical_draws", [])
         if not isinstance(existing_draws, list):
@@ -884,11 +1045,20 @@ class Lottery539Evaluator:
             merged_draws = _dedup_sort_draws(existing_draws)
         else:
             latest_cached_period = None
+            latest_cached_draw_date = None
             if existing_draws:
-                last_period = str(existing_draws[-1].get("period", ""))
-                if last_period.isdigit():
-                    latest_cached_period = last_period
-            live_draws, live_meta = fetch_taiwan_539_draws(run_date, latest_cached_period)
+                cached_sorted = _dedup_sort_draws(existing_draws)
+                if cached_sorted:
+                    last_period = str(cached_sorted[-1].get("period", ""))
+                    if last_period.isdigit():
+                        latest_cached_period = last_period
+                    latest_cached_draw_date = str(cached_sorted[-1].get("draw_date") or "") or None
+            live_draws, live_meta = fetch_taiwan_539_draws(
+                run_date,
+                latest_cached_period,
+                latest_cached_draw_date=latest_cached_draw_date,
+                now=evaluated_at,
+            )
             fetch_meta.update(live_meta)
             merged_draws = _dedup_sort_draws(existing_draws + live_draws)
             # 歷史不足 200 期時往前補抓（策略 v2 需 100 期窗口 + 回測樣本）
@@ -901,19 +1071,37 @@ class Lottery539Evaluator:
 
         n_draws = len(merged_draws)
 
-        # Stale detection: live fetch (primary + backup) failed AND the cached
-        # latest draw is older than yesterday (Taipei) -> data is expired.
-        live_fetch_failed = bool(fetch_meta.get("live_fetch_failed"))
-        is_stale = False
-        if live_fetch_failed and merged_draws:
-            latest_date = str(merged_draws[-1].get("draw_date") or "")
-            try:
-                yesterday = (date.fromisoformat(today_taipei_str()) - timedelta(days=1)).isoformat()
-                is_stale = latest_date < yesterday
-            except ValueError:
-                is_stale = False
+        # Freshness against the draw calendar (Mon-Sat 20:30, Sunday closed),
+        # not "older than yesterday": on Monday daytime the latest draw is
+        # Saturday and that is current, not stale. One missing scheduled
+        # draw (holiday closure looks the same) is partial + warning and is
+        # still delivered; two or more is stale. A caller-supplied input
+        # payload is a fixture, so it is reported but not downgraded.
+        freshness = assess_539_freshness(
+            str(merged_draws[-1].get("draw_date") or "") if merged_draws else None,
+            evaluated_at,
+        )
+        apply_freshness = fetch_meta.get("mode") != "input_payload"
+        is_stale = bool(apply_freshness and freshness["is_stale"])
+        missing_draws = freshness["missing_draws"] or 0
+        freshness_warning = freshness["warning"] if apply_freshness else None
+        fetch_meta["freshness"] = freshness
+        fetch_meta["expected_latest_draw_date"] = freshness["expected_latest_draw_date"]
+        fetch_meta["missing_draws"] = freshness["missing_draws"]
         fetch_meta["is_stale"] = is_stale
+        fetch_meta.setdefault("no_new_draw_yet", False)
+        if freshness_warning:
+            warnings = fetch_meta.get("warnings")
+            fetch_meta["warnings"] = [
+                *(warnings if isinstance(warnings, list) else []),
+                freshness_warning,
+            ]
         max_stars = 2 if is_stale else 3
+        # A missing expected draw is a real missing field, so assess_confidence
+        # itself yields partial (and names it) instead of a bolted-on status.
+        required_fields = list(REQUIRED_539_FIELDS)
+        if apply_freshness and missing_draws:
+            required_fields.append("latest_expected_draw")
 
         present_fields: list[str] = []
         if n_draws > 0:
@@ -988,6 +1176,7 @@ class Lottery539Evaluator:
         extra_notes = [
             f"有效歷史開獎 {n_draws} 期（最新期別：{merged_draws[-1]['period']}）",
             "今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
+            *([freshness_warning] if freshness_warning else []),
         ]
         force_insufficient = (
             f"歷史開獎僅 {n_draws} 期，不足 20 期最低統計基準，無法建立可靠冷熱與遺漏分布"
@@ -997,7 +1186,7 @@ class Lottery539Evaluator:
 
         top_confidence = assess_confidence(
             base_score=base_score,
-            required_fields=REQUIRED_539_FIELDS,
+            required_fields=required_fields,
             present_fields=present_fields,
             critical_fields=CRITICAL_539_FIELDS,
             sample_size=n_draws,
@@ -1007,15 +1196,17 @@ class Lottery539Evaluator:
             extra_reasons=extra_notes,
             force_insufficient_reason=force_insufficient,
         )
-        if is_stale:
+        if is_stale and top_confidence.data_status != DATA_STATUS_INSUFFICIENT:
+            # insufficient_data stays insufficient: relabelling it stale would
+            # let predictions be generated from too little history.
+            capped = min(top_confidence.confidence_stars, 2)
             top_confidence = _dc_replace(
                 top_confidence,
                 data_status=DATA_STATUS_STALE,
-                confidence_stars=min(top_confidence.confidence_stars, 2),
-                stars_label=format_stars(min(top_confidence.confidence_stars, 2)),
+                confidence_stars=capped,
+                stars_label=format_stars(capped),
                 confidence_reason=(
-                    "即時來源失敗（台彩官方 API 與備援皆未取回新開獎），資料已過期（stale），星度上限 2 顆；"
-                    + top_confidence.confidence_reason
+                    f"{freshness_warning}，星度上限 2 顆；" + top_confidence.confidence_reason
                 ),
                 recommendation="謹慎參考（資料已過期）",
             )
@@ -1025,7 +1216,7 @@ class Lottery539Evaluator:
             for t in wheeled["tickets"]:
                 ticket_conf = assess_confidence(
                     base_score=max(0.30, base_score - 0.03 * (t["ticket_index"] - 1)),
-                    required_fields=REQUIRED_539_FIELDS,
+                    required_fields=required_fields,
                     present_fields=present_fields,
                     critical_fields=CRITICAL_539_FIELDS,
                     sample_size=n_draws,
@@ -1033,10 +1224,33 @@ class Lottery539Evaluator:
                     min_samples_ok=100,
                     max_stars_when_ok=max_stars,
                     extra_reasons=[
-                        f"通過常態過濾（奇偶 {t['filter_metrics']['odd_even']}、大小 {t['filter_metrics']['big_small']}、和值 {t['filter_metrics']['sum']}）"
+                        f"通過常態過濾（奇偶 {t['filter_metrics']['odd_even']}、大小 {t['filter_metrics']['big_small']}、和值 {t['filter_metrics']['sum']}）",
+                        *([freshness_warning] if freshness_warning else []),
                     ],
                 )
+                if is_stale:
+                    capped = min(ticket_conf.confidence_stars, 2)
+                    ticket_conf = _dc_replace(
+                        ticket_conf,
+                        data_status=DATA_STATUS_STALE,
+                        confidence_stars=capped,
+                        stars_label=format_stars(capped),
+                    )
                 predictions.append({**t, **ticket_conf.to_dict()})
+
+        # An already-issued, unsettled set for this base period is frozen:
+        # deliver those exact numbers again rather than whatever a re-run
+        # recomputes. Current freshness/status above still describes today.
+        frozen_entry = next(
+            (
+                e
+                for e in existing_pred_history
+                if isinstance(e, dict)
+                and str(e.get("base_latest_period")) == str(merged_draws[-1]["period"])
+                and not e.get("settled")
+            ),
+            None,
+        )
 
         pred_history, live_recon_summary = update_and_reconcile_prediction_history(
             existing_pred_history,
@@ -1083,6 +1297,19 @@ class Lottery539Evaluator:
                         "sum": t["sum"], "structure": t["structure"],
                         "conformity_score": t["conformity_score"],
                     }
+
+        if frozen_entry and predictions:
+            frozen_tickets = {
+                t.get("ticket_index"): t
+                for t in (frozen_entry.get("tickets") or [])
+                if isinstance(t, dict)
+            }
+            for pred in predictions:
+                frozen = frozen_tickets.get(pred.get("ticket_index"))
+                if frozen and frozen.get("numbers"):
+                    pred["numbers"] = list(frozen["numbers"])
+                    if frozen.get("filter_metrics"):
+                        pred["filter_metrics"] = dict(frozen["filter_metrics"])
 
         public_dims = {k: v for k, v in dims.items() if not k.startswith("_")}
         public_wheeling = {k: v for k, v in wheeled.items() if k != "tickets"}

@@ -7,13 +7,21 @@
  *
  * 之後只要在 Gemini 已排程的動作使用 @Google Drive 讀取這兩份文件即可 100% 即時抓到！
  *
- * 設定方式（只需做一次，約 1 分鐘）：
- * 1. 前往 https://script.google.com/ → 點「新專案」
- * 2. 把這整份程式碼貼上去 → 按儲存
- * 3. 上方選擇函式 `syncSports539Docs` → 點「執行」並同意 Google 雲端硬碟存取權限
- * 4. 左側選單點「觸發條件（鬧鐘圖示）」→ 新增 2 個時間驅動觸發條件（選 `syncSports539Docs`）：
- *    - 每天 上午 9 點～10 點
- *    - 每天 下午 7 點～8 點
+ * 查帳再同步（2026-12-15 起）：每次觸發先抓 today.json，用 PropertiesService
+ * 記住的 last_synced_slot / last_generated_at 比對 generated_at_taipei：
+ * 比上次新才覆寫兩份文件；一樣就直接結束；比上次舊絕不覆寫（GitHub 晚到、
+ * raw 快取回舊版都不會把文件倒退）。抓取失敗退避重試 3 次再放棄並記 log。
+ * 兩份文件開頭都寫明班次、資料產生時間、是否補送（late）與最近漏班
+ * （missed_slots），Gemini 讀到舊資料時至少看得出來。
+ *
+ * 【KAI 手動，repo 改不了這三步】
+ * 1. 把這整份新版程式碼貼到 https://script.google.com/ 原專案，取代舊版後儲存，
+ *    上方選 `syncSports539Docs` 手動執行一次確認權限與 log 正常。
+ * 2. 觸發條件改成每小時一次（08:00–23:00，Asia/Taipei），刪掉舊的上午 9–10、
+ *    下午 7–8 兩班。重複觸發沒關係，上面的比對會擋掉同一版；Actions 晚到時
+ *    下一個整點就補抄，不必等下一班。
+ * 3. 確認 Gemini 已排程動作的時間排在同步之後（例如整點同步、Gemini 排
+ *    半點讀），並確認它讀的仍是下面兩份固定檔名文件。
  */
 
 const TODAY_JSON_URL = "https://raw.githubusercontent.com/kai0957/sports-539-tracker/main/docs/today.json";
@@ -24,19 +32,74 @@ const DOC_TITLE_HISTORY = "sports-539-歷史對獎紀錄檔";
 
 function syncSports539Docs() {
   const todayData = fetchJson_(TODAY_JSON_URL);
-  const historyData = fetchJson_(HISTORY_JSON_URL);
+  const generatedAt = todayData.generated_at_taipei || "";
+  const generatedMs = Date.parse(generatedAt);
+  if (!generatedAt || isNaN(generatedMs)) {
+    // No usable timestamp means freshness cannot be proven; keep the docs.
+    Logger.log("today.json has no usable generated_at_taipei (" + generatedAt + "); not overwriting.");
+    return;
+  }
 
+  const props = PropertiesService.getScriptProperties();
+  const lastGeneratedAt = props.getProperty("last_generated_at") || "";
+  const lastMs = Date.parse(lastGeneratedAt);
+  if (lastGeneratedAt && !isNaN(lastMs)) {
+    if (generatedMs === lastMs) {
+      Logger.log("Already synced " + generatedAt + " (slot " + (props.getProperty("last_synced_slot") || "-") + "); nothing to do.");
+      return;
+    }
+    if (generatedMs < lastMs) {
+      Logger.log("today.json (" + generatedAt + ") is older than last synced (" + lastGeneratedAt + "); never overwrite with older data.");
+      return;
+    }
+  }
+
+  const historyData = fetchJson_(HISTORY_JSON_URL);
   writeToDocByTitle_(DOC_TITLE_TODAY, formatTodayText_(todayData));
-  writeToDocByTitle_(DOC_TITLE_HISTORY, formatHistoryText_(historyData));
-  Logger.log("Synced both Google Docs successfully.");
+  writeToDocByTitle_(DOC_TITLE_HISTORY, formatHistoryText_(historyData, todayData));
+
+  // Record only after both documents were written, so a half-finished sync
+  // is retried on the next trigger instead of being marked done.
+  props.setProperties({
+    last_synced_slot: todayData.slot_id || "",
+    last_generated_at: generatedAt
+  });
+  Logger.log("Synced slot " + (todayData.slot_id || "-") + " generated " + generatedAt + (todayData.late ? " (late)" : "") + ".");
 }
 
 function fetchJson_(url) {
-  const resp = UrlFetchApp.fetch(url + "?t=" + Date.now(), { muteHttpExceptions: true });
-  if (resp.getResponseCode() !== 200) {
-    throw new Error("Failed to fetch " + url + " (HTTP " + resp.getResponseCode() + ")");
+  let lastError = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const resp = UrlFetchApp.fetch(url + "?t=" + Date.now(), { muteHttpExceptions: true });
+      if (resp.getResponseCode() === 200) {
+        return JSON.parse(resp.getContentText("UTF-8"));
+      }
+      lastError = new Error("Failed to fetch " + url + " (HTTP " + resp.getResponseCode() + ")");
+    } catch (err) {
+      lastError = err;
+    }
+    Logger.log("Fetch attempt " + (attempt + 1) + "/3 failed for " + url + ": " + lastError);
+    if (attempt < 2) Utilities.sleep(1000 * Math.pow(2, attempt));
   }
-  return JSON.parse(resp.getContentText("UTF-8"));
+  throw lastError;
+}
+
+function slotHeaderLines_(todayData) {
+  const missed = (todayData && todayData.missed_slots) || [];
+  return [
+    "班次：" + ((todayData && todayData.slot_id) || "尚無紀錄") +
+      "｜送達時間（Asia/Taipei）：" + ((todayData && todayData.delivered_at_taipei) || "-") +
+      "｜補送（late）：" + (todayData && todayData.late ? "是" : "否"),
+    "最近漏班（missed_slots）：" + (missed.length ? missed.join(", ") : "無")
+  ];
+}
+
+function carriedOverLine_(d) {
+  if (!d || !d.carried_over) return null;
+  return "注意：本次抓取失敗，以下為上一版預測（carried_over，來源目標日期 " +
+    (d.carried_over_source_target_date || "-") + "，原資料時間 " +
+    (d.carried_over_from_updated_at_taipei || "-") + "），不是本日新預測。";
 }
 
 function writeToDocByTitle_(title, textContent) {
@@ -72,6 +135,7 @@ function formatTodayText_(payload) {
   const lines = [];
   lines.push("【sports-539-tracker 當天預測資料】");
   lines.push("產生時間（Asia/Taipei）：" + (payload.generated_at_taipei || "-"));
+  slotHeaderLines_(payload).forEach(function (line) { lines.push(line); });
   lines.push("規則：資料不足或缺少關鍵欄位一律強制 1 顆星（建議跳過），比分僅供參考。");
   lines.push("");
 
@@ -84,6 +148,8 @@ function formatTodayText_(payload) {
     lines.push("狀態：" + d.data_status + "｜信心星度：" + d.confidence_stars + "/5 (" + d.stars_label + ")");
     lines.push("建議：" + d.recommendation + "｜缺漏欄位：" + ((d.missing_fields || []).join(", ") || "無"));
     lines.push("說明：" + d.confidence_reason);
+    const carried539 = carriedOverLine_(d);
+    if (carried539) lines.push(carried539);
     (d.predictions || []).forEach(function (p) {
       const fm = p.filter_metrics || {};
       lines.push(
@@ -103,6 +169,8 @@ function formatTodayText_(payload) {
     lines.push("狀態：" + d.data_status + "｜信心星度：" + d.confidence_stars + "/5 (" + d.stars_label + ")");
     lines.push("建議：" + d.recommendation + "｜缺漏欄位：" + ((d.missing_fields || []).join(", ") || "無"));
     lines.push("說明：" + d.confidence_reason);
+    const carried = carriedOverLine_(d);
+    if (carried) lines.push(carried);
     const preds = d.predictions || [];
     if (!preds.length) {
       lines.push("  （當日無賽事）");
@@ -123,10 +191,11 @@ function formatTodayText_(payload) {
   return lines.join("\n");
 }
 
-function formatHistoryText_(payload) {
+function formatHistoryText_(payload, todayData) {
   const lines = [];
   lines.push("【sports-539-tracker 歷史開獎與賽果對獎紀錄檔】");
   lines.push("產生時間（Asia/Taipei）：" + (payload.generated_at_taipei || "-"));
+  slotHeaderLines_(todayData).forEach(function (line) { lines.push(line); });
   lines.push("");
 
   const t = payload.targets || {};

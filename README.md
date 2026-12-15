@@ -75,6 +75,14 @@ python -m unittest discover -s tests -v
 - **多重比較警告**：同時試 6 種策略再挑最好的，本身就是過擬合；約 200 期樣本下最佳變體看起來贏是隨機預期。且所有變體最佳>=2碼的 Wilson CI 上限都低於隨機基準 45.4%——8 碼集中使 5 注高度相關，結構上就輸給獨立隨機注。**不建議依回測最大值切換策略。**
 - 隨機性稽核（200 期）：卡方 chi2=29.13、df=38、p=0.849（頻率與均勻隨機無差異）；連期重疊平均 0.618 vs 期望 0.641（z=-0.46，無序列相關）；Shannon 熵 5.265 bits vs 最大 5.285 bits。資料與隨機一致，沒有可利用的偏差證據。
 
+## Google Apps Script／Gemini 手動設定（repo 改不了，要 KAI 本人做）
+
+`scripts/sync_to_google_docs.gs` 已改成查帳再同步：用 `PropertiesService` 記 `last_synced_slot`／`last_generated_at`，先抓 `docs/today.json` 比 `generated_at_taipei`，比上次新才覆寫兩份 Google 文件、一樣就結束、比上次舊絕不覆寫；抓取失敗退避重試 3 次；兩份文件開頭都寫明班次、資料產生時間、是否補送（`late`）與最近漏班（`missed_slots`）。repo 裡這份只是範本，Google 帳號裡那份要手動更新：
+
+1. 把 `scripts/sync_to_google_docs.gs` 整份新版貼到 <https://script.google.com/> 原專案，取代舊版後儲存，上方選 `syncSports539Docs` 手動執行一次，確認權限與 log 正常。
+2. 觸發條件改成每小時一次（08:00–23:00，Asia/Taipei），刪掉舊的上午 9–10、下午 7–8 兩班。重複觸發沒關係，版本比對會擋掉同一版；GitHub Actions 晚到時下一個整點就補抄，不必等下一班。
+3. 確認 Gemini 已排程動作的時間排在同步之後（例如整點同步、Gemini 半點讀），並確認它讀的仍是「sports-539-當日預測資料」與「sports-539-歷史對獎紀錄檔」兩份固定檔名文件。
+
 <!-- DAILY_SUMMARY_START -->
 ## 最新評估與對獎總覽（自動更新：2026-12-15T16:55:00+08:00）
 

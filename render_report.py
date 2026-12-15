@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import html
 import json
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from targets.common import load_json_file, now_taipei_iso, today_taipei_str
+from targets.common import TAIPEI_TZ, load_json_file, now_taipei_iso, today_taipei_str
 from targets.odds_utils import small_sample_note, wilson_interval_text, wilson_score_interval
 from targets.team_names_zh import translate_team_name
 
@@ -31,6 +32,146 @@ PAGES_BASE_URL = "https://kai0957.github.io/sports-539-tracker"
 START_MARKER = "<!-- DAILY_SUMMARY_START -->"
 END_MARKER = "<!-- DAILY_SUMMARY_END -->"
 TARGETS = ("539", "mlb", "nba", "nhl")
+
+# Run ledger written by the scheduling layer; render only reads it, and a
+# missing file is a normal state (before the first ledgered run).
+RUN_LEDGER_PATH = DATA_DIR / "run_ledger.json"
+_LEDGER_UNSET = object()
+RECENT_SLOT_DAYS = 7
+
+
+def load_run_ledger(path: Path = RUN_LEDGER_PATH) -> dict[str, Any] | None:
+    return load_json_file(path)
+
+
+def _resolve_ledger(ledger: Any) -> dict[str, Any] | None:
+    return load_run_ledger() if ledger is _LEDGER_UNSET else ledger
+
+
+def _render_now(now: datetime | None = None) -> datetime:
+    if now is None:
+        return datetime.now(TAIPEI_TZ)
+    return now.replace(tzinfo=TAIPEI_TZ) if now.tzinfo is None else now.astimezone(TAIPEI_TZ)
+
+
+def _parse_ledger_datetime(value: Any) -> datetime | None:
+    if isinstance(value, datetime):
+        return _render_now(value)
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    # Naive ledger timestamps are Taipei, matching the slot definitions.
+    return _render_now(parsed)
+
+
+def _ledger_slots(ledger: dict[str, Any] | None) -> list[dict[str, Any]]:
+    slots = (ledger or {}).get("slots")
+    if isinstance(slots, dict):
+        items = [
+            {**slot, "slot_id": slot.get("slot_id") or slot_id}
+            for slot_id, slot in slots.items()
+            if isinstance(slot, dict)
+        ]
+    elif isinstance(slots, list):
+        items = [slot for slot in slots if isinstance(slot, dict)]
+    else:
+        return []
+    floor = datetime.min.replace(tzinfo=TAIPEI_TZ)
+    return sorted(
+        items,
+        key=lambda slot: (_slot_due_at(slot) or floor, str(slot.get("slot_id") or "")),
+    )
+
+
+def _slot_due_at(slot: dict[str, Any]) -> datetime | None:
+    due = _parse_ledger_datetime(slot.get("due_at"))
+    if due is not None:
+        return due
+    return _parse_ledger_datetime(str(slot.get("slot_id") or "")[:10])
+
+
+def _slot_display_status(slot: dict[str, Any]) -> str:
+    status = str(slot.get("status") or "-")
+    return "late" if slot.get("late") or status == "late" else status
+
+
+def recent_ledger_slots(
+    ledger: dict[str, Any] | None, now: datetime | None = None
+) -> list[dict[str, Any]]:
+    """Ledger slots due in the last 7 days, oldest first.
+
+    Slots due slightly ahead of ``now`` are kept: an early checkpoint can
+    deliver a slot before its nominal due time, and it should still show.
+    """
+    current = _render_now(now)
+    start = current - timedelta(days=RECENT_SLOT_DAYS)
+    end = current + timedelta(days=2)
+    return [
+        slot
+        for slot in _ledger_slots(ledger)
+        if (due := _slot_due_at(slot)) is not None and start <= due <= end
+    ]
+
+
+def ledger_delivery_summary(
+    ledger: dict[str, Any] | None, now: datetime | None = None
+) -> dict[str, Any]:
+    """Slot fields for today.json: which slot this data is, and recent gaps.
+
+    ``slot_id`` is the most recently delivered slot, not simply the newest
+    ledger entry, so a later missed slot never relabels older data as new.
+    """
+    delivered = [
+        slot
+        for slot in _ledger_slots(ledger)
+        if slot.get("delivered_at") or str(slot.get("status")) in ("delivered", "late")
+    ]
+    latest = (
+        max(
+            delivered,
+            key=lambda slot: _parse_ledger_datetime(slot.get("delivered_at"))
+            or _slot_due_at(slot)
+            or datetime.min.replace(tzinfo=TAIPEI_TZ),
+        )
+        if delivered
+        else None
+    )
+    delivered_at = _parse_ledger_datetime((latest or {}).get("delivered_at"))
+    return {
+        "slot_id": (latest or {}).get("slot_id"),
+        "delivered_at_taipei": (
+            delivered_at.replace(microsecond=0).isoformat() if delivered_at else None
+        ),
+        "late": bool(latest and (latest.get("late") or latest.get("status") == "late")),
+        "missed_slots": [
+            str(slot.get("slot_id"))
+            for slot in recent_ledger_slots(ledger, now)
+            if slot.get("status") == "missed" and slot.get("slot_id")
+        ],
+    }
+
+
+def _carried_over_note(ds: dict[str, Any]) -> str:
+    if not ds.get("carried_over"):
+        return ""
+    return (
+        "本次抓取失敗，以下為上一版預測（carried_over，"
+        f"來源目標日期 {ds.get('carried_over_source_target_date')}，"
+        f"原資料時間 {ds.get('carried_over_from_updated_at_taipei')}），不是本日新預測。"
+    )
+
+
+def _carried_over_fields(ds: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "carried_over": bool(ds.get("carried_over")),
+        "carried_over_source_target_date": ds.get("carried_over_source_target_date"),
+        "carried_over_from_updated_at_taipei": ds.get("carried_over_from_updated_at_taipei"),
+        "carried_over_reason": ds.get("carried_over_reason"),
+    }
 
 
 def _esc(val: Any) -> str:
@@ -138,9 +279,19 @@ def compute_sport_tallies(ds: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str, Any]:
-    """Build compact today-only prediction JSON with Traditional Chinese team names."""
-    updated_at = now_taipei_iso()
+def build_today_payload(
+    datasets: dict[str, dict[str, Any] | None],
+    ledger: Any = _LEDGER_UNSET,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Build compact today-only prediction JSON with Traditional Chinese team names.
+
+    Carries the run-ledger slot fields (``slot_id`` / ``delivered_at_taipei``
+    / ``late`` / ``missed_slots``) so downstream sync never has to guess how
+    fresh this file is; a missing ledger yields nulls and an empty list.
+    """
+    current = _render_now(now)
+    updated_at = current.replace(microsecond=0).isoformat()
     targets_out: dict[str, Any] = {}
 
     d539 = datasets.get("539")
@@ -157,6 +308,7 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
             "confidence_reason": d539.get("confidence_reason"),
             "missing_fields": d539.get("missing_fields", []),
             "recommendation": d539.get("recommendation"),
+            **_carried_over_fields(d539),
             "total_draws_analyzed": dims.get("total_draws", 0),
             "candidate_pool": (d539.get("wheeling_summary") or {}).get("candidate_pool", []),
             "predictions": [
@@ -221,6 +373,7 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
             "confidence_reason": ds.get("confidence_reason"),
             "missing_fields": ds.get("missing_fields", []),
             "recommendation": ds.get("recommendation"),
+            **_carried_over_fields(ds),
             "predictions": compact_preds,
         }
 
@@ -228,6 +381,7 @@ def build_today_payload(datasets: dict[str, dict[str, Any] | None]) -> dict[str,
         "schema_version": "1.1",
         "file_role": "today_predictions",
         "generated_at_taipei": updated_at,
+        **ledger_delivery_summary(_resolve_ledger(ledger), current),
         "targets": targets_out,
     }
 
@@ -408,7 +562,8 @@ def _render_today_sections_html(datasets: dict[str, dict[str, Any] | None]) -> s
             f"<p><strong>狀態：</strong><code>{_esc(d539.get('data_status'))}</code> ｜ "
             f"<strong>星度：</strong>{_esc(d539.get('confidence_stars'))}/5（{_esc(d539.get('stars_label'))}）</p>"
             f"<p><strong>說明：</strong>{_esc(d539.get('confidence_reason'))}</p>"
-            f"{t_table}</section>"
+            + (f"<p><strong>{_esc(_carried_over_note(d539))}</strong></p>" if _carried_over_note(d539) else "")
+            + f"{t_table}</section>"
         )
 
     for name in ("mlb", "nba", "nhl"):
@@ -468,7 +623,8 @@ def _render_today_sections_html(datasets: dict[str, dict[str, Any] | None]) -> s
             f"<p><strong>狀態：</strong><code>{_esc(ds.get('data_status'))}</code> ｜ "
             f"<strong>星度：</strong>{_esc(ds.get('confidence_stars'))}/5（{_esc(ds.get('stars_label'))}）</p>"
             f"<p><strong>說明：</strong>{_esc(ds.get('confidence_reason'))}</p>"
-            f"{g_table}</section>"
+            + (f"<p><strong>{_esc(_carried_over_note(ds))}</strong></p>" if _carried_over_note(ds) else "")
+            + f"{g_table}</section>"
         )
     return "".join(sections)
 
@@ -616,6 +772,54 @@ def _render_history_sections_html(datasets: dict[str, dict[str, Any] | None]) ->
     return "".join(sections)
 
 
+def _render_recent_slots_html(
+    ledger: dict[str, Any] | None, now: datetime | None = None
+) -> str:
+    if not _ledger_slots(ledger):
+        return "<section><h2>最近班次</h2><p>尚無紀錄（run ledger 尚未建立）。</p></section>"
+    slots = recent_ledger_slots(ledger, now)
+    if not slots:
+        return "<section><h2>最近班次</h2><p>最近 7 天尚無紀錄。</p></section>"
+    rows = []
+    for slot in slots:
+        delivered = _parse_ledger_datetime(slot.get("delivered_at"))
+        rows.append(
+            "<tr>"
+            f"<td><code>{_esc(slot.get('slot_id'))}</code></td>"
+            f"<td><code>{_esc(_slot_display_status(slot))}</code></td>"
+            f"<td>{_esc(delivered.replace(microsecond=0).isoformat() if delivered else '-')}</td>"
+            f"<td>{_esc(slot.get('reason') or '-')}</td>"
+            "</tr>"
+        )
+    return (
+        "<section><h2>最近班次（最近 7 天）</h2>"
+        "<table><thead><tr><th>班次</th><th>狀態</th><th>送達時間（Asia/Taipei）</th><th>備註</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></section>"
+    )
+
+
+def _recent_slots_markdown_lines(
+    ledger: dict[str, Any] | None, now: datetime | None = None
+) -> list[str]:
+    lines = ["### 最近班次（最近 7 天）", ""]
+    if not _ledger_slots(ledger):
+        return [*lines, "- 尚無紀錄（run ledger 尚未建立）。", ""]
+    slots = recent_ledger_slots(ledger, now)
+    if not slots:
+        return [*lines, "- 最近 7 天尚無紀錄。", ""]
+    lines.append("| 班次 | 狀態 | 送達時間（Asia/Taipei） | 備註 |")
+    lines.append("|------|------|--------------------------|------|")
+    for slot in slots:
+        delivered = _parse_ledger_datetime(slot.get("delivered_at"))
+        reason = str(slot.get("reason") or "-").replace("|", "／")
+        lines.append(
+            f"| `{slot.get('slot_id')}` | `{_slot_display_status(slot)}` | "
+            f"{delivered.replace(microsecond=0).isoformat() if delivered else '-'} | {reason} |"
+        )
+    lines.append("")
+    return lines
+
+
 def build_today_html(datasets: dict[str, dict[str, Any] | None]) -> str:
     return _html_shell(
         "sports-539-tracker｜當天預測資料",
@@ -632,21 +836,32 @@ def build_history_html(datasets: dict[str, dict[str, Any] | None]) -> str:
     )
 
 
-def build_html_page(datasets: dict[str, dict[str, Any] | None]) -> str:
+def build_html_page(
+    datasets: dict[str, dict[str, Any] | None],
+    ledger: Any = _LEDGER_UNSET,
+    now: datetime | None = None,
+) -> str:
     return _html_shell(
         "sports-539-tracker 每日純數據基準與對獎總覽",
         f"頁面產生時間（Asia/Taipei）：{now_taipei_iso()} ｜ 四項目各自獨立計算，資料不足或未鎖定關鍵欄位一律強制降級為 1 顆星。",
-        _render_today_sections_html(datasets) + _render_history_sections_html(datasets),
+        _render_recent_slots_html(_resolve_ledger(ledger), now)
+        + _render_today_sections_html(datasets)
+        + _render_history_sections_html(datasets),
     )
 
 
-def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
+def build_markdown_summary(
+    datasets: dict[str, dict[str, Any] | None],
+    ledger: Any = _LEDGER_UNSET,
+    now: datetime | None = None,
+) -> str:
     lines: list[str] = [
         f"## 最新評估與對獎總覽（自動更新：{now_taipei_iso()}）",
         "",
         f"- **當天預測資料**：[today.html]({PAGES_BASE_URL}/today.html) ｜ [today.json]({PAGES_BASE_URL}/today.json)",
         f"- **歷史對獎紀錄檔**：[history.html]({PAGES_BASE_URL}/history.html) ｜ [history.json]({PAGES_BASE_URL}/history.json)",
         "",
+        *_recent_slots_markdown_lines(_resolve_ledger(ledger), now),
         "| 項目 | 目標日期 | 狀態 (`data_status`) | 信心星度 | 場次／注數 | 缺漏欄位 | 建議 |",
         "|------|----------|----------------------|----------|------------|----------|------|",
     ]
@@ -673,6 +888,8 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
             f"- 狀態：`{d539.get('data_status')}`｜星度：{d539.get('confidence_stars')}/5（{d539.get('stars_label')}）"
         )
         lines.append(f"- 理由：{d539.get('confidence_reason', '-')}")
+        if _carried_over_note(d539):
+            lines.append(f"- **{_carried_over_note(d539)}**")
         eval_s = d539.get("evaluation_summary") or {}
         if eval_s.get("evaluated_draws"):
             lines.append(
@@ -752,6 +969,8 @@ def build_markdown_summary(datasets: dict[str, dict[str, Any] | None]) -> str:
         lines.append(
             f"- 狀態：`{ds.get('data_status')}`｜星度：{ds.get('confidence_stars')}/5（{ds.get('stars_label')}）"
         )
+        if _carried_over_note(ds):
+            lines.append(f"- **{_carried_over_note(ds)}**")
         ev = ds.get("evaluation_summary") or {}
         if ev.get("total_evaluated"):
             _note = small_sample_note(ev.get("total_evaluated") or 0)
@@ -855,12 +1074,13 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    _write_json(DOCS_DIR / "today.json", build_today_payload(datasets))
+    ledger = load_run_ledger()
+    _write_json(DOCS_DIR / "today.json", build_today_payload(datasets, ledger))
     _write_json(DOCS_DIR / "history.json", build_history_payload(datasets))
     (DOCS_DIR / "today.html").write_text(build_today_html(datasets), encoding="utf-8")
     (DOCS_DIR / "history.html").write_text(build_history_html(datasets), encoding="utf-8")
-    (DOCS_DIR / "index.html").write_text(build_html_page(datasets), encoding="utf-8")
-    update_readme(build_markdown_summary(datasets))
+    (DOCS_DIR / "index.html").write_text(build_html_page(datasets, ledger), encoding="utf-8")
+    update_readme(build_markdown_summary(datasets, ledger))
     return 0
 
 
