@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-15T08:54:52+00:00",
-  "updated_at_taipei": "2026-12-15T16:54:52+08:00",
+  "updated_at_utc": "2026-12-15T09:45:47+00:00",
+  "updated_at_taipei": "2026-12-15T17:45:47+08:00",
   "target_date": "2026-12-15",
   "model_design": {
     "type": "lightweight_pure_data_baseline",

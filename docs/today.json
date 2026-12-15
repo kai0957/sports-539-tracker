@@ -1,19 +1,27 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-15T16:55:00+08:00",
+  "generated_at_taipei": "2026-12-15T17:45:50+08:00",
+  "slot_id": "2026-12-15-morning",
+  "delivered_at_taipei": "2026-12-15T17:45:40+08:00",
+  "late": true,
+  "missed_slots": [],
   "targets": {
     "539": {
       "target_date": "2026-12-15",
-      "updated_at_taipei": "2026-12-15T16:54:51+08:00",
+      "updated_at_taipei": "2026-12-15T17:45:46+08:00",
       "data_status": "ok",
       "is_stale": false,
-      "live_fetch_failed": true,
+      "live_fetch_failed": false,
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
       "confidence_reason": "欄位完整（基準強度 0.58）；有效歷史開獎 202 期（最新期別：115000301）；今彩539屬獨立隨機開獎，純統計基準最高上限為 3 顆星",
       "missing_fields": [],
       "recommendation": "基準訊號中等，可參考",
+      "carried_over": false,
+      "carried_over_source_target_date": null,
+      "carried_over_from_updated_at_taipei": null,
+      "carried_over_reason": null,
       "total_draws_analyzed": 202,
       "candidate_pool": [
         3,
@@ -636,7 +644,7 @@
     },
     "mlb": {
       "target_date": "2026-12-15",
-      "updated_at_taipei": "2026-12-15T16:54:51+08:00",
+      "updated_at_taipei": "2026-12-15T17:45:46+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": "休季",
       "skipped_count": 0,
@@ -653,11 +661,15 @@
         "market_odds"
       ],
       "recommendation": "建議跳過",
+      "carried_over": false,
+      "carried_over_source_target_date": null,
+      "carried_over_from_updated_at_taipei": null,
+      "carried_over_reason": null,
       "predictions": []
     },
     "nba": {
       "target_date": "2026-12-15",
-      "updated_at_taipei": "2026-12-15T16:54:52+08:00",
+      "updated_at_taipei": "2026-12-15T17:45:47+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
@@ -667,6 +679,10 @@
       "confidence_reason": "欄位完整（基準強度 0.30）；當日共 2 場賽事，所有關鍵與次要特徵齊全（平均星度 1.50）",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過",
+      "carried_over": false,
+      "carried_over_source_target_date": null,
+      "carried_over_from_updated_at_taipei": null,
+      "carried_over_reason": null,
       "predictions": [
         {
           "game_id": "nba-401910115",
@@ -722,7 +738,7 @@
     },
     "nhl": {
       "target_date": "2026-12-15",
-      "updated_at_taipei": "2026-12-15T16:55:00+08:00",
+      "updated_at_taipei": "2026-12-15T17:45:50+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
@@ -732,6 +748,10 @@
       "confidence_reason": "欄位完整（基準強度 0.31）；當日共 11 場賽事，所有關鍵與次要特徵齊全（平均星度 1.91）",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過",
+      "carried_over": false,
+      "carried_over_source_target_date": null,
+      "carried_over_from_updated_at_taipei": null,
+      "carried_over_reason": null,
       "predictions": [
         {
           "game_id": "nhl-2026020536",
@@ -791,7 +811,7 @@
           "predicted_winner": "home",
           "predicted_team": "紐澤西魔鬼",
           "predicted_win_probability": 0.7182,
-          "model_edge": 0.0519,
+          "model_edge": 0.0473,
           "expected_score_ref": {
             "home_goals_ref": 3.72,
             "away_goals_ref": 2.61,
@@ -801,7 +821,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.88）；先發門將未確認，以出賽最多門將估算（主 SV% 0.911 vs 客 0.903），星度上限 2 顆；場均淨勝球差 +1.61；近 10 場走勢差 +0.550；相對去水市場機率具正向邊際 +5.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.88）；先發門將未確認，以出賽最多門將估算（主 SV% 0.911 vs 客 0.903），星度上限 2 顆；場均淨勝球差 +1.61；近 10 場走勢差 +0.550；相對去水市場機率具正向邊際 +4.7%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
@@ -839,7 +859,7 @@
           "predicted_winner": "away",
           "predicted_team": "卡羅來納颶風",
           "predicted_win_probability": 0.6926,
-          "model_edge": -0.002,
+          "model_edge": -0.0023,
           "expected_score_ref": {
             "home_goals_ref": 2.26,
             "away_goals_ref": 3.39,
@@ -911,7 +931,7 @@
           "predicted_winner": "home",
           "predicted_team": "納許維爾掠奪者",
           "predicted_win_probability": 0.7195,
-          "model_edge": 0.0653,
+          "model_edge": 0.0646,
           "expected_score_ref": {
             "home_goals_ref": 3.73,
             "away_goals_ref": 2.9,
@@ -935,7 +955,7 @@
           "predicted_winner": "home",
           "predicted_team": "明尼蘇達荒野",
           "predicted_win_probability": 0.7391,
-          "model_edge": 0.11,
+          "model_edge": 0.1092,
           "expected_score_ref": {
             "home_goals_ref": 3.65,
             "away_goals_ref": 2.53,
@@ -945,7 +965,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.93）；先發門將未確認，以出賽最多門將估算（主 SV% 0.911 vs 客 0.881），星度上限 2 顆；場均淨勝球差 +1.32；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +11.0%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.93）；先發門將未確認，以出賽最多門將估算（主 SV% 0.911 vs 客 0.881），星度上限 2 顆；場均淨勝球差 +1.32；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +10.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
