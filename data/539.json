@@ -2,24 +2,17 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-14T15:31:23+00:00",
-  "updated_at_taipei": "2026-12-14T23:31:23+08:00",
-  "target_date": "2026-12-14",
+  "updated_at_utc": "2026-12-15T08:54:51+00:00",
+  "updated_at_taipei": "2026-12-15T16:54:51+08:00",
+  "target_date": "2026-12-15",
   "fetch_status": {
     "mode": "live_fetch",
-    "target_date": "2026-12-14",
-    "error": null,
-    "source": "https://top-lottery.com/open/539/{period}",
-    "fetched_count": 1,
-    "warnings": [
-      "2026-12: HTTP 403: Forbidden",
-      "2026-11: HTTP 403: Forbidden",
-      "2026-10: HTTP 403: Forbidden",
-      "2026-09: HTTP 403: Forbidden",
-      "2026-08: HTTP 403: Forbidden",
-      "台彩官方 API 失敗，已改用備援來源：2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 2026-08: HTTP 403: Forbidden"
-    ],
-    "live_fetch_failed": false,
+    "target_date": "2026-12-15",
+    "error": "2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 2026-08: HTTP 403: Forbidden; 115000302: 備援頁面解析失敗",
+    "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
+    "fetched_count": 0,
+    "warnings": [],
+    "live_fetch_failed": true,
     "backup_source": "https://top-lottery.com/open/539/{period}",
     "is_stale": false
   },
@@ -1838,7 +1831,7 @@
       ]
     },
     {
-      "issued_date": "2026-12-14",
+      "issued_date": "2026-12-15",
       "base_latest_period": "115000301",
       "base_latest_draw_date": "2026-12-14",
       "confidence_stars": 3,
