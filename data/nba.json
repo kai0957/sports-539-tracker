@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-15T09:45:47+00:00",
-  "updated_at_taipei": "2026-12-15T17:45:47+08:00",
+  "updated_at_utc": "2026-12-15T20:12:53+00:00",
+  "updated_at_taipei": "2026-12-16T04:12:53+08:00",
   "target_date": "2026-12-15",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -42,7 +42,7 @@
     "odds_feed": {
       "enabled": true,
       "status": "ok",
-      "matched_events": 2,
+      "matched_events": 3,
       "matched_games": 2
     },
     "games_found": 2
@@ -97,23 +97,23 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "away",
       "predicted_team": "San Antonio Spurs",
-      "home_win_probability": 0.4207,
-      "away_win_probability": 0.5793,
-      "predicted_win_probability": 0.5793,
+      "home_win_probability": 0.4146,
+      "away_win_probability": 0.5854,
+      "predicted_win_probability": 0.5854,
       "expected_score_ref": {
-        "home_points_ref": 111.0,
+        "home_points_ref": 110.7,
         "away_points_ref": 111.3,
         "projected_pace_ref": 101.5,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.6,
-        "away_decimal_odds": 1.52,
-        "overround": 0.0425,
-        "fair_home_prob": 0.3689,
-        "fair_away_prob": 0.6311,
-        "model_edge": -0.0518
+        "home_decimal_odds": 2.85,
+        "away_decimal_odds": 1.45,
+        "overround": 0.0405,
+        "fair_home_prob": 0.3372,
+        "fair_away_prob": 0.6628,
+        "model_edge": -0.0774
       },
       "features": {
         "off_def_pace_ratings": {
@@ -134,11 +134,11 @@
           "logit_contribution": 0.08
         },
         "injury_status": {
-          "home_injury_impact": -2.2,
+          "home_injury_impact": -2.7,
           "away_injury_impact": -8.0,
-          "home_injury_notes": "Nae'Qwan Tomlin (Out)",
+          "home_injury_notes": "Evan Mobley (Day-To-Day), Nae'Qwan Tomlin (Out)",
           "away_injury_notes": "Dylan Harper (Day-To-Day), Luke Kornet (Out), Jayden Quaintance (Out), De'Aaron Fox (Out), Keldon Johnson (Out)",
-          "logit_contribution": 0.58
+          "logit_contribution": 0.53
         },
         "home_away_records": {
           "home_win_pct": 0.4,
@@ -149,7 +149,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -13.3（平均節奏 101.5）；體能/背靠背修正 +0.08（主休 2 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +5.8 分；低於去水市場機率 -5.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.34）；攻防淨效率差 -13.3（平均節奏 101.5）；體能/背靠背修正 +0.08（主休 2 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +5.3 分；低於去水市場機率 -7.7%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -172,12 +172,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.05,
-        "away_decimal_odds": 1.8,
-        "overround": 0.0434,
-        "fair_home_prob": 0.4675,
-        "fair_away_prob": 0.5325,
-        "model_edge": 0.0982
+        "home_decimal_odds": 2.07,
+        "away_decimal_odds": 1.79,
+        "overround": 0.0418,
+        "fair_home_prob": 0.4637,
+        "fair_away_prob": 0.5363,
+        "model_edge": 0.102
       },
       "features": {
         "off_def_pace_ratings": {
@@ -200,7 +200,7 @@
         "injury_status": {
           "home_injury_impact": -8.0,
           "away_injury_impact": -2.2,
-          "home_injury_notes": "Jrue Holiday (Out), Damian Lillard (Out), Toumani Camara (Day-To-Day), Vit Krejci (Out), Shaedon Sharpe (Out)",
+          "home_injury_notes": "Yang Hansen (Out), Jrue Holiday (Out), Damian Lillard (Out), Toumani Camara (Day-To-Day), Vit Krejci (Out)",
           "away_injury_notes": "Spencer Jones (Out)",
           "logit_contribution": -0.58
         },
@@ -213,7 +213,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.49）；攻防淨效率差 +4.2（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +9.8%",
+      "confidence_reason": "欄位完整（基準強度 0.49）；攻防淨效率差 +4.2（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.2%",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     }
@@ -3020,23 +3020,23 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "away",
       "predicted_team": "San Antonio Spurs",
-      "home_win_probability": 0.4207,
-      "away_win_probability": 0.5793,
-      "predicted_win_probability": 0.5793,
+      "home_win_probability": 0.4146,
+      "away_win_probability": 0.5854,
+      "predicted_win_probability": 0.5854,
       "expected_score_ref": {
-        "home_points_ref": 111.0,
+        "home_points_ref": 110.7,
         "away_points_ref": 111.3,
         "projected_pace_ref": 101.5,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.6,
-        "away_decimal_odds": 1.52,
-        "overround": 0.0425,
-        "fair_home_prob": 0.3689,
-        "fair_away_prob": 0.6311,
-        "model_edge": -0.0518
+        "home_decimal_odds": 2.85,
+        "away_decimal_odds": 1.45,
+        "overround": 0.0405,
+        "fair_home_prob": 0.3372,
+        "fair_away_prob": 0.6628,
+        "model_edge": -0.0774
       },
       "features": {
         "off_def_pace_ratings": {
@@ -3057,11 +3057,11 @@
           "logit_contribution": 0.08
         },
         "injury_status": {
-          "home_injury_impact": -2.2,
+          "home_injury_impact": -2.7,
           "away_injury_impact": -8.0,
-          "home_injury_notes": "Nae'Qwan Tomlin (Out)",
+          "home_injury_notes": "Evan Mobley (Day-To-Day), Nae'Qwan Tomlin (Out)",
           "away_injury_notes": "Dylan Harper (Day-To-Day), Luke Kornet (Out), Jayden Quaintance (Out), De'Aaron Fox (Out), Keldon Johnson (Out)",
-          "logit_contribution": 0.58
+          "logit_contribution": 0.53
         },
         "home_away_records": {
           "home_win_pct": 0.4,
@@ -3072,7 +3072,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -13.3（平均節奏 101.5）；體能/背靠背修正 +0.08（主休 2 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +5.8 分；低於去水市場機率 -5.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.34）；攻防淨效率差 -13.3（平均節奏 101.5）；體能/背靠背修正 +0.08（主休 2 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +5.3 分；低於去水市場機率 -7.7%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -3095,12 +3095,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.05,
-        "away_decimal_odds": 1.8,
-        "overround": 0.0434,
-        "fair_home_prob": 0.4675,
-        "fair_away_prob": 0.5325,
-        "model_edge": 0.0982
+        "home_decimal_odds": 2.07,
+        "away_decimal_odds": 1.79,
+        "overround": 0.0418,
+        "fair_home_prob": 0.4637,
+        "fair_away_prob": 0.5363,
+        "model_edge": 0.102
       },
       "features": {
         "off_def_pace_ratings": {
@@ -3123,7 +3123,7 @@
         "injury_status": {
           "home_injury_impact": -8.0,
           "away_injury_impact": -2.2,
-          "home_injury_notes": "Jrue Holiday (Out), Damian Lillard (Out), Toumani Camara (Day-To-Day), Vit Krejci (Out), Shaedon Sharpe (Out)",
+          "home_injury_notes": "Yang Hansen (Out), Jrue Holiday (Out), Damian Lillard (Out), Toumani Camara (Day-To-Day), Vit Krejci (Out)",
           "away_injury_notes": "Spencer Jones (Out)",
           "logit_contribution": -0.58
         },
@@ -3136,7 +3136,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.49）；攻防淨效率差 +4.2（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +9.8%",
+      "confidence_reason": "欄位完整（基準強度 0.49）；攻防淨效率差 +4.2（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 2 天 B2B=False vs 客休 2 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.2%",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     }
