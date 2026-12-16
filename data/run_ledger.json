@@ -49,6 +49,30 @@
       "data_generated_at": "2026-12-15T17:45:50+08:00",
       "reason": "晚於 due 518 分鐘補送（截止 2026-12-15T18:00:00+08:00 前）"
     },
+    "2026-12-16-evening": {
+      "slot_id": "2026-12-16-evening",
+      "due_at": "2026-12-16T19:37:00+08:00",
+      "deadline_at": "2026-12-16T20:20:00+08:00",
+      "status": "late",
+      "late": true,
+      "attempts": [
+        {
+          "at": "2026-12-16T20:14:44+08:00",
+          "trigger": "schedule:7 1 * * *",
+          "targets": {
+            "539": "ok",
+            "mlb": "insufficient_data",
+            "nba": "ok",
+            "nhl": "ok"
+          },
+          "error": "mlb: MLB 休季中（11–2 月無例行賽）",
+          "outcome": "late"
+        }
+      ],
+      "delivered_at": "2026-12-16T20:14:44+08:00",
+      "data_generated_at": "2026-12-16T20:14:54+08:00",
+      "reason": "晚於 due 37 分鐘補送（截止 2026-12-16T20:20:00+08:00 前）"
+    },
     "2026-12-16-morning": {
       "slot_id": "2026-12-16-morning",
       "due_at": "2026-12-16T09:07:00+08:00",

@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-16T05:12:05+00:00",
-  "updated_at_taipei": "2026-12-16T13:12:05+08:00",
+  "updated_at_utc": "2026-12-16T12:14:50+00:00",
+  "updated_at_taipei": "2026-12-16T20:14:50+08:00",
   "target_date": "2026-12-16",
   "fetch_status": {
     "mode": "live_fetch",
