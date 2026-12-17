@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-17T06:29:44+00:00",
-  "updated_at_taipei": "2026-12-17T14:29:44+08:00",
+  "updated_at_utc": "2026-12-17T15:19:28+00:00",
+  "updated_at_taipei": "2026-12-17T23:19:28+08:00",
   "target_date": "2026-12-17",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -108,12 +108,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.05,
-        "away_decimal_odds": 1.8,
-        "overround": 0.0434,
-        "fair_home_prob": 0.4675,
-        "fair_away_prob": 0.5325,
-        "model_edge": -0.015
+        "home_decimal_odds": 2.1,
+        "away_decimal_odds": 1.77,
+        "overround": 0.0412,
+        "fair_home_prob": 0.4574,
+        "fair_away_prob": 0.5426,
+        "model_edge": -0.0251
       },
       "features": {
         "off_def_pace_ratings": {
@@ -161,34 +161,34 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Philadelphia 76ers",
-      "home_win_probability": 0.6126,
-      "away_win_probability": 0.3874,
-      "predicted_win_probability": 0.6126,
+      "home_win_probability": 0.6125,
+      "away_win_probability": 0.3875,
+      "predicted_win_probability": 0.6125,
       "expected_score_ref": {
         "home_points_ref": 108.8,
         "away_points_ref": 104.3,
-        "projected_pace_ref": 99.9,
+        "projected_pace_ref": 99.8,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
         "home_decimal_odds": 1.33,
-        "away_decimal_odds": 3.5,
-        "overround": 0.0376,
-        "fair_home_prob": 0.7246,
-        "fair_away_prob": 0.2754,
-        "model_edge": -0.112
+        "away_decimal_odds": 3.45,
+        "overround": 0.0417,
+        "fair_home_prob": 0.7218,
+        "fair_away_prob": 0.2782,
+        "model_edge": -0.1093
       },
       "features": {
         "off_def_pace_ratings": {
           "home_off_rtg": 111.82,
           "home_def_rtg": 112.86,
-          "away_off_rtg": 112.98,
-          "away_def_rtg": 111.47,
+          "away_off_rtg": 113.33,
+          "away_def_rtg": 111.81,
           "home_pace": 99.5,
-          "away_pace": 100.37,
-          "net_rating_diff": -2.55,
-          "logit_contribution": -0.2933
+          "away_pace": 100.06,
+          "net_rating_diff": -2.56,
+          "logit_contribution": -0.2944
         },
         "rest_and_b2b": {
           "home_rest_days": 2.0,
@@ -201,7 +201,7 @@
           "home_injury_impact": -7.1,
           "away_injury_impact": -8.0,
           "home_injury_notes": "Jaylen Brown (Out), Labaron Philon Jr. (Day-To-Day), Dean Wade (Out), Ariel Hukporti (Out)",
-          "away_injury_notes": "P.J. Washington (Out), Tobi Lawal (Out), Jett Howard (Out), Sergio de Larrea (Out), Dereck Lively II (Out)",
+          "away_injury_notes": "Jett Howard (Day-To-Day), Tobi Lawal (Day-To-Day), Kyrie Irving (Day-To-Day), P.J. Washington (Out), Sergio de Larrea (Out)",
           "logit_contribution": 0.09
         },
         "home_away_records": {
@@ -213,7 +213,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -2.5（平均節奏 99.9）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.9 分；低於去水市場機率 -11.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -2.6（平均節奏 99.8）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.9 分；低於去水市場機率 -10.9%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -236,12 +236,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.59,
-        "overround": 0.0355,
-        "fair_home_prob": 0.6271,
-        "fair_away_prob": 0.3729,
-        "model_edge": -0.026
+        "home_decimal_odds": 1.56,
+        "away_decimal_odds": 2.5,
+        "overround": 0.041,
+        "fair_home_prob": 0.6158,
+        "fair_away_prob": 0.3842,
+        "model_edge": -0.0147
       },
       "features": {
         "off_def_pace_ratings": {
@@ -4130,12 +4130,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.05,
-        "away_decimal_odds": 1.8,
-        "overround": 0.0434,
-        "fair_home_prob": 0.4675,
-        "fair_away_prob": 0.5325,
-        "model_edge": -0.015
+        "home_decimal_odds": 2.1,
+        "away_decimal_odds": 1.77,
+        "overround": 0.0412,
+        "fair_home_prob": 0.4574,
+        "fair_away_prob": 0.5426,
+        "model_edge": -0.0251
       },
       "features": {
         "off_def_pace_ratings": {
@@ -4183,34 +4183,34 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Philadelphia 76ers",
-      "home_win_probability": 0.6126,
-      "away_win_probability": 0.3874,
-      "predicted_win_probability": 0.6126,
+      "home_win_probability": 0.6125,
+      "away_win_probability": 0.3875,
+      "predicted_win_probability": 0.6125,
       "expected_score_ref": {
         "home_points_ref": 108.8,
         "away_points_ref": 104.3,
-        "projected_pace_ref": 99.9,
+        "projected_pace_ref": 99.8,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
         "home_decimal_odds": 1.33,
-        "away_decimal_odds": 3.5,
-        "overround": 0.0376,
-        "fair_home_prob": 0.7246,
-        "fair_away_prob": 0.2754,
-        "model_edge": -0.112
+        "away_decimal_odds": 3.45,
+        "overround": 0.0417,
+        "fair_home_prob": 0.7218,
+        "fair_away_prob": 0.2782,
+        "model_edge": -0.1093
       },
       "features": {
         "off_def_pace_ratings": {
           "home_off_rtg": 111.82,
           "home_def_rtg": 112.86,
-          "away_off_rtg": 112.98,
-          "away_def_rtg": 111.47,
+          "away_off_rtg": 113.33,
+          "away_def_rtg": 111.81,
           "home_pace": 99.5,
-          "away_pace": 100.37,
-          "net_rating_diff": -2.55,
-          "logit_contribution": -0.2933
+          "away_pace": 100.06,
+          "net_rating_diff": -2.56,
+          "logit_contribution": -0.2944
         },
         "rest_and_b2b": {
           "home_rest_days": 2.0,
@@ -4223,7 +4223,7 @@
           "home_injury_impact": -7.1,
           "away_injury_impact": -8.0,
           "home_injury_notes": "Jaylen Brown (Out), Labaron Philon Jr. (Day-To-Day), Dean Wade (Out), Ariel Hukporti (Out)",
-          "away_injury_notes": "P.J. Washington (Out), Tobi Lawal (Out), Jett Howard (Out), Sergio de Larrea (Out), Dereck Lively II (Out)",
+          "away_injury_notes": "Jett Howard (Day-To-Day), Tobi Lawal (Day-To-Day), Kyrie Irving (Day-To-Day), P.J. Washington (Out), Sergio de Larrea (Out)",
           "logit_contribution": 0.09
         },
         "home_away_records": {
@@ -4235,7 +4235,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -2.5（平均節奏 99.9）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.9 分；低於去水市場機率 -11.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -2.6（平均節奏 99.8）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.9 分；低於去水市場機率 -10.9%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -4258,12 +4258,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.59,
-        "overround": 0.0355,
-        "fair_home_prob": 0.6271,
-        "fair_away_prob": 0.3729,
-        "model_edge": -0.026
+        "home_decimal_odds": 1.56,
+        "away_decimal_odds": 2.5,
+        "overround": 0.041,
+        "fair_home_prob": 0.6158,
+        "fair_away_prob": 0.3842,
+        "model_edge": -0.0147
       },
       "features": {
         "off_def_pace_ratings": {
