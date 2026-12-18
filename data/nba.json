@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-18T05:11:34+00:00",
-  "updated_at_taipei": "2026-12-18T13:11:34+08:00",
+  "updated_at_utc": "2026-12-18T11:37:44+00:00",
+  "updated_at_taipei": "2026-12-18T19:37:44+08:00",
   "target_date": "2026-12-18",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -109,11 +109,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 2.45,
-        "away_decimal_odds": 1.57,
-        "overround": 0.0451,
-        "fair_home_prob": 0.3905,
-        "fair_away_prob": 0.6095,
-        "model_edge": -0.0815
+        "away_decimal_odds": 1.58,
+        "overround": 0.0411,
+        "fair_home_prob": 0.3921,
+        "fair_away_prob": 0.6079,
+        "model_edge": -0.0799
       },
       "features": {
         "off_def_pace_ratings": {
@@ -149,7 +149,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -8.6（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；低於去水市場機率 -8.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -8.6（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；低於去水市場機率 -8.0%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -172,12 +172,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 3.16,
+        "home_decimal_odds": 3.18,
         "away_decimal_odds": 1.38,
-        "overround": 0.0411,
-        "fair_home_prob": 0.304,
-        "fair_away_prob": 0.696,
-        "model_edge": -0.0838
+        "overround": 0.0391,
+        "fair_home_prob": 0.3026,
+        "fair_away_prob": 0.6974,
+        "model_edge": -0.0852
       },
       "features": {
         "off_def_pace_ratings": {
@@ -213,7 +213,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -9.9（平均節奏 98.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.7 分；低於去水市場機率 -8.4%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -9.9（平均節奏 98.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.7 分；低於去水市場機率 -8.5%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -236,12 +236,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.85,
-        "away_decimal_odds": 2.0,
-        "overround": 0.0405,
-        "fair_home_prob": 0.5195,
-        "fair_away_prob": 0.4805,
-        "model_edge": 0.0477
+        "home_decimal_odds": 1.89,
+        "away_decimal_odds": 1.95,
+        "overround": 0.0419,
+        "fair_home_prob": 0.5078,
+        "fair_away_prob": 0.4922,
+        "model_edge": 0.0594
       },
       "features": {
         "off_def_pace_ratings": {
@@ -277,7 +277,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 +0.7（平均節奏 100.2）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +4.8%",
+      "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 +0.7（平均節奏 100.2）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +5.9%",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
@@ -301,11 +301,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.16,
-        "away_decimal_odds": 5.6,
-        "overround": 0.0406,
-        "fair_home_prob": 0.8284,
-        "fair_away_prob": 0.1716,
-        "model_edge": -0.0119
+        "away_decimal_odds": 5.56,
+        "overround": 0.0419,
+        "fair_home_prob": 0.8274,
+        "fair_away_prob": 0.1726,
+        "model_edge": -0.0109
       },
       "features": {
         "off_def_pace_ratings": {
@@ -365,11 +365,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 2.25,
-        "away_decimal_odds": 1.69,
-        "overround": 0.0362,
-        "fair_home_prob": 0.4289,
-        "fair_away_prob": 0.5711,
-        "model_edge": 0.0953
+        "away_decimal_odds": 1.68,
+        "overround": 0.0397,
+        "fair_home_prob": 0.4275,
+        "fair_away_prob": 0.5725,
+        "model_edge": 0.0967
       },
       "features": {
         "off_def_pace_ratings": {
@@ -405,7 +405,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.39）；攻防淨效率差 -5.3（平均節奏 99.0）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；相對去水市場機率具正向邊際 +9.5%",
+      "confidence_reason": "欄位完整（基準強度 0.39）；攻防淨效率差 -5.3（平均節奏 99.0）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；相對去水市場機率具正向邊際 +9.7%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -428,12 +428,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.89,
-        "away_decimal_odds": 1.945,
-        "overround": 0.0432,
-        "fair_home_prob": 0.5072,
-        "fair_away_prob": 0.4928,
-        "model_edge": 0.1006
+        "home_decimal_odds": 1.91,
+        "away_decimal_odds": 1.93,
+        "overround": 0.0417,
+        "fair_home_prob": 0.5026,
+        "fair_away_prob": 0.4974,
+        "model_edge": 0.1052
       },
       "features": {
         "off_def_pace_ratings": {
@@ -469,7 +469,7 @@
       "data_status": "ok",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.60）；攻防淨效率差 +6.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.1%",
+      "confidence_reason": "欄位完整（基準強度 0.60）；攻防淨效率差 +6.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.5%",
       "missing_fields": [],
       "recommendation": "基準訊號中等，可參考"
     },
@@ -493,11 +493,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.22,
-        "away_decimal_odds": 4.5,
-        "overround": 0.0419,
-        "fair_home_prob": 0.7867,
-        "fair_away_prob": 0.2133,
-        "model_edge": 0.0157
+        "away_decimal_odds": 4.6,
+        "overround": 0.0371,
+        "fair_home_prob": 0.7904,
+        "fair_away_prob": 0.2096,
+        "model_edge": 0.012
       },
       "features": {
         "off_def_pace_ratings": {
@@ -556,12 +556,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.42,
-        "away_decimal_odds": 1.61,
-        "overround": 0.0343,
-        "fair_home_prob": 0.3995,
-        "fair_away_prob": 0.6005,
-        "model_edge": -0.0579
+        "home_decimal_odds": 2.45,
+        "away_decimal_odds": 1.57,
+        "overround": 0.0451,
+        "fair_home_prob": 0.3905,
+        "fair_away_prob": 0.6095,
+        "model_edge": -0.0669
       },
       "features": {
         "off_def_pace_ratings": {
@@ -597,7 +597,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.24）；攻防淨效率差 -1.2（平均節奏 99.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.5 分；低於去水市場機率 -5.8%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.24）；攻防淨效率差 -1.2（平均節奏 99.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.5 分；低於去水市場機率 -6.7%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -620,12 +620,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 3.1,
-        "away_decimal_odds": 1.39,
-        "overround": 0.042,
-        "fair_home_prob": 0.3096,
-        "fair_away_prob": 0.6904,
-        "model_edge": -0.1092
+        "home_decimal_odds": 2.98,
+        "away_decimal_odds": 1.42,
+        "overround": 0.0398,
+        "fair_home_prob": 0.3227,
+        "fair_away_prob": 0.6773,
+        "model_edge": -0.0961
       },
       "features": {
         "off_def_pace_ratings": {
@@ -661,7 +661,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -9.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.4 分；低於去水市場機率 -10.9%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -9.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.4 分；低於去水市場機率 -9.6%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -684,12 +684,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.75,
-        "away_decimal_odds": 2.1,
-        "overround": 0.0476,
-        "fair_home_prob": 0.5455,
-        "fair_away_prob": 0.4545,
-        "model_edge": -0.0022
+        "home_decimal_odds": 1.74,
+        "away_decimal_odds": 2.15,
+        "overround": 0.0398,
+        "fair_home_prob": 0.5527,
+        "fair_away_prob": 0.4473,
+        "model_edge": -0.0094
       },
       "features": {
         "off_def_pace_ratings": {
@@ -749,11 +749,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.3,
-        "away_decimal_odds": 3.6,
-        "overround": 0.047,
-        "fair_home_prob": 0.7347,
-        "fair_away_prob": 0.2653,
-        "model_edge": -0.0633
+        "away_decimal_odds": 3.7,
+        "overround": 0.0395,
+        "fair_home_prob": 0.74,
+        "fair_away_prob": 0.26,
+        "model_edge": -0.0686
       },
       "features": {
         "off_def_pace_ratings": {
@@ -789,7 +789,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.56）；攻防淨效率差 +6.8（平均節奏 102.5）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.0 分；低於去水市場機率 -6.3%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.56）；攻防淨效率差 +6.8（平均節奏 102.5）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.0 分；低於去水市場機率 -6.9%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
@@ -4914,11 +4914,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 2.45,
-        "away_decimal_odds": 1.57,
-        "overround": 0.0451,
-        "fair_home_prob": 0.3905,
-        "fair_away_prob": 0.6095,
-        "model_edge": -0.0815
+        "away_decimal_odds": 1.58,
+        "overround": 0.0411,
+        "fair_home_prob": 0.3921,
+        "fair_away_prob": 0.6079,
+        "model_edge": -0.0799
       },
       "features": {
         "off_def_pace_ratings": {
@@ -4954,7 +4954,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -8.6（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；低於去水市場機率 -8.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -8.6（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；低於去水市場機率 -8.0%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -4978,11 +4978,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.22,
-        "away_decimal_odds": 4.5,
-        "overround": 0.0419,
-        "fair_home_prob": 0.7867,
-        "fair_away_prob": 0.2133,
-        "model_edge": 0.0157
+        "away_decimal_odds": 4.6,
+        "overround": 0.0371,
+        "fair_home_prob": 0.7904,
+        "fair_away_prob": 0.2096,
+        "model_edge": 0.012
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5041,12 +5041,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 3.16,
+        "home_decimal_odds": 3.18,
         "away_decimal_odds": 1.38,
-        "overround": 0.0411,
-        "fair_home_prob": 0.304,
-        "fair_away_prob": 0.696,
-        "model_edge": -0.0838
+        "overround": 0.0391,
+        "fair_home_prob": 0.3026,
+        "fair_away_prob": 0.6974,
+        "model_edge": -0.0852
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5082,7 +5082,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -9.9（平均節奏 98.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.7 分；低於去水市場機率 -8.4%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -9.9（平均節奏 98.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.7 分；低於去水市場機率 -8.5%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -5106,11 +5106,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.16,
-        "away_decimal_odds": 5.6,
-        "overround": 0.0406,
-        "fair_home_prob": 0.8284,
-        "fair_away_prob": 0.1716,
-        "model_edge": -0.0119
+        "away_decimal_odds": 5.56,
+        "overround": 0.0419,
+        "fair_home_prob": 0.8274,
+        "fair_away_prob": 0.1726,
+        "model_edge": -0.0109
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5170,11 +5170,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 2.25,
-        "away_decimal_odds": 1.69,
-        "overround": 0.0362,
-        "fair_home_prob": 0.4289,
-        "fair_away_prob": 0.5711,
-        "model_edge": 0.0953
+        "away_decimal_odds": 1.68,
+        "overround": 0.0397,
+        "fair_home_prob": 0.4275,
+        "fair_away_prob": 0.5725,
+        "model_edge": 0.0967
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5210,7 +5210,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.39）；攻防淨效率差 -5.3（平均節奏 99.0）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；相對去水市場機率具正向邊際 +9.5%",
+      "confidence_reason": "欄位完整（基準強度 0.39）；攻防淨效率差 -5.3（平均節奏 99.0）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；相對去水市場機率具正向邊際 +9.7%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -5233,12 +5233,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.89,
-        "away_decimal_odds": 1.945,
-        "overround": 0.0432,
-        "fair_home_prob": 0.5072,
-        "fair_away_prob": 0.4928,
-        "model_edge": 0.1006
+        "home_decimal_odds": 1.91,
+        "away_decimal_odds": 1.93,
+        "overround": 0.0417,
+        "fair_home_prob": 0.5026,
+        "fair_away_prob": 0.4974,
+        "model_edge": 0.1052
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5274,7 +5274,7 @@
       "data_status": "ok",
       "confidence_stars": 3,
       "stars_label": "★★★☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.60）；攻防淨效率差 +6.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.1%",
+      "confidence_reason": "欄位完整（基準強度 0.60）；攻防淨效率差 +6.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.5%",
       "missing_fields": [],
       "recommendation": "基準訊號中等，可參考"
     },
@@ -5297,12 +5297,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.85,
-        "away_decimal_odds": 2.0,
-        "overround": 0.0405,
-        "fair_home_prob": 0.5195,
-        "fair_away_prob": 0.4805,
-        "model_edge": 0.0477
+        "home_decimal_odds": 1.89,
+        "away_decimal_odds": 1.95,
+        "overround": 0.0419,
+        "fair_home_prob": 0.5078,
+        "fair_away_prob": 0.4922,
+        "model_edge": 0.0594
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5338,7 +5338,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 +0.7（平均節奏 100.2）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +4.8%",
+      "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 +0.7（平均節奏 100.2）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +5.9%",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
@@ -5361,12 +5361,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.42,
-        "away_decimal_odds": 1.61,
-        "overround": 0.0343,
-        "fair_home_prob": 0.3995,
-        "fair_away_prob": 0.6005,
-        "model_edge": -0.0579
+        "home_decimal_odds": 2.45,
+        "away_decimal_odds": 1.57,
+        "overround": 0.0451,
+        "fair_home_prob": 0.3905,
+        "fair_away_prob": 0.6095,
+        "model_edge": -0.0669
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5402,7 +5402,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.24）；攻防淨效率差 -1.2（平均節奏 99.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.5 分；低於去水市場機率 -5.8%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.24）；攻防淨效率差 -1.2（平均節奏 99.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.5 分；低於去水市場機率 -6.7%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -5425,12 +5425,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 3.1,
-        "away_decimal_odds": 1.39,
-        "overround": 0.042,
-        "fair_home_prob": 0.3096,
-        "fair_away_prob": 0.6904,
-        "model_edge": -0.1092
+        "home_decimal_odds": 2.98,
+        "away_decimal_odds": 1.42,
+        "overround": 0.0398,
+        "fair_home_prob": 0.3227,
+        "fair_away_prob": 0.6773,
+        "model_edge": -0.0961
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5466,7 +5466,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -9.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.4 分；低於去水市場機率 -10.9%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -9.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.4 分；低於去水市場機率 -9.6%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -5489,12 +5489,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.75,
-        "away_decimal_odds": 2.1,
-        "overround": 0.0476,
-        "fair_home_prob": 0.5455,
-        "fair_away_prob": 0.4545,
-        "model_edge": -0.0022
+        "home_decimal_odds": 1.74,
+        "away_decimal_odds": 2.15,
+        "overround": 0.0398,
+        "fair_home_prob": 0.5527,
+        "fair_away_prob": 0.4473,
+        "model_edge": -0.0094
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5554,11 +5554,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.3,
-        "away_decimal_odds": 3.6,
-        "overround": 0.047,
-        "fair_home_prob": 0.7347,
-        "fair_away_prob": 0.2653,
-        "model_edge": -0.0633
+        "away_decimal_odds": 3.7,
+        "overround": 0.0395,
+        "fair_home_prob": 0.74,
+        "fair_away_prob": 0.26,
+        "model_edge": -0.0686
       },
       "features": {
         "off_def_pace_ratings": {
@@ -5594,7 +5594,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.56）；攻防淨效率差 +6.8（平均節奏 102.5）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.0 分；低於去水市場機率 -6.3%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.56）；攻防淨效率差 +6.8（平均節奏 102.5）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.0 分；低於去水市場機率 -6.9%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },

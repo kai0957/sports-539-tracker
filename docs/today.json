@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-18T13:11:39+08:00",
-  "slot_id": "2026-12-18-morning",
-  "delivered_at_taipei": "2026-12-18T13:11:23+08:00",
-  "late": true,
+  "generated_at_taipei": "2026-12-18T19:37:48+08:00",
+  "slot_id": "2026-12-18-evening",
+  "delivered_at_taipei": "2026-12-18T19:37:34+08:00",
+  "late": false,
   "missed_slots": [
     "2026-12-15-evening",
     "2026-12-17-evening"
@@ -12,7 +12,7 @@
   "targets": {
     "539": {
       "target_date": "2026-12-18",
-      "updated_at_taipei": "2026-12-18T13:11:28+08:00",
+      "updated_at_taipei": "2026-12-18T19:37:41+08:00",
       "data_status": "ok",
       "is_stale": false,
       "live_fetch_failed": false,
@@ -647,7 +647,7 @@
     },
     "mlb": {
       "target_date": "2026-12-18",
-      "updated_at_taipei": "2026-12-18T13:11:28+08:00",
+      "updated_at_taipei": "2026-12-18T19:37:41+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": "休季",
       "skipped_count": 0,
@@ -672,7 +672,7 @@
     },
     "nba": {
       "target_date": "2026-12-18",
-      "updated_at_taipei": "2026-12-18T13:11:34+08:00",
+      "updated_at_taipei": "2026-12-18T19:37:44+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
@@ -697,7 +697,7 @@
           "predicted_winner": "away",
           "predicted_team": "奧克拉荷馬雷霆",
           "predicted_win_probability": 0.528,
-          "model_edge": -0.0815,
+          "model_edge": -0.0799,
           "expected_score_ref": {
             "home_points_ref": 105.5,
             "away_points_ref": 104.6,
@@ -708,7 +708,7 @@
           "data_status": "ok",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -8.6（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；低於去水市場機率 -8.2%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -8.6（平均節奏 98.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；低於去水市場機率 -8.0%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號不足，建議跳過"
         },
@@ -722,7 +722,7 @@
           "predicted_winner": "away",
           "predicted_team": "紐約尼克",
           "predicted_win_probability": 0.6122,
-          "model_edge": -0.0838,
+          "model_edge": -0.0852,
           "expected_score_ref": {
             "home_points_ref": 105.3,
             "away_points_ref": 108.3,
@@ -733,7 +733,7 @@
           "data_status": "ok",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -9.9（平均節奏 98.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.7 分；低於去水市場機率 -8.4%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -9.9（平均節奏 98.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.7 分；低於去水市場機率 -8.5%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號不足，建議跳過"
         },
@@ -747,7 +747,7 @@
           "predicted_winner": "home",
           "predicted_team": "多倫多暴龍",
           "predicted_win_probability": 0.5672,
-          "model_edge": 0.0477,
+          "model_edge": 0.0594,
           "expected_score_ref": {
             "home_points_ref": 109.5,
             "away_points_ref": 106.1,
@@ -758,7 +758,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 +0.7（平均節奏 100.2）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +4.8%",
+          "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 +0.7（平均節奏 100.2）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +5.9%",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
         },
@@ -772,7 +772,7 @@
           "predicted_winner": "home",
           "predicted_team": "波士頓塞爾提克",
           "predicted_win_probability": 0.8165,
-          "model_edge": -0.0119,
+          "model_edge": -0.0109,
           "expected_score_ref": {
             "home_points_ref": 114.4,
             "away_points_ref": 102.5,
@@ -797,7 +797,7 @@
           "predicted_winner": "home",
           "predicted_team": "布魯克林籃網",
           "predicted_win_probability": 0.5242,
-          "model_edge": 0.0953,
+          "model_edge": 0.0967,
           "expected_score_ref": {
             "home_points_ref": 109.3,
             "away_points_ref": 106.7,
@@ -808,7 +808,7 @@
           "data_status": "ok",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.39）；攻防淨效率差 -5.3（平均節奏 99.0）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；相對去水市場機率具正向邊際 +9.5%",
+          "confidence_reason": "欄位完整（基準強度 0.39）；攻防淨效率差 -5.3（平均節奏 99.0）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +3.6 分；相對去水市場機率具正向邊際 +9.7%",
           "missing_fields": [],
           "recommendation": "訊號不足，建議跳過"
         },
@@ -822,7 +822,7 @@
           "predicted_winner": "home",
           "predicted_team": "底特律活塞",
           "predicted_win_probability": 0.6078,
-          "model_edge": 0.1006,
+          "model_edge": 0.1052,
           "expected_score_ref": {
             "home_points_ref": 110.8,
             "away_points_ref": 108.2,
@@ -833,7 +833,7 @@
           "data_status": "ok",
           "confidence_stars": 3,
           "stars_label": "★★★☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.60）；攻防淨效率差 +6.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.1%",
+          "confidence_reason": "欄位完整（基準強度 0.60）；攻防淨效率差 +6.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -5.8 分；相對去水市場機率具正向邊際 +10.5%",
           "missing_fields": [],
           "recommendation": "基準訊號中等，可參考"
         },
@@ -847,7 +847,7 @@
           "predicted_winner": "home",
           "predicted_team": "邁阿密熱火",
           "predicted_win_probability": 0.8024,
-          "model_edge": 0.0157,
+          "model_edge": 0.012,
           "expected_score_ref": {
             "home_points_ref": 118.3,
             "away_points_ref": 106.0,
@@ -872,7 +872,7 @@
           "predicted_winner": "away",
           "predicted_team": "休士頓火箭",
           "predicted_win_probability": 0.5426,
-          "model_edge": -0.0579,
+          "model_edge": -0.0669,
           "expected_score_ref": {
             "home_points_ref": 109.6,
             "away_points_ref": 111.7,
@@ -883,7 +883,7 @@
           "data_status": "ok",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.24）；攻防淨效率差 -1.2（平均節奏 99.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.5 分；低於去水市場機率 -5.8%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.24）；攻防淨效率差 -1.2（平均節奏 99.6）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.5 分；低於去水市場機率 -6.7%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號不足，建議跳過"
         },
@@ -897,7 +897,7 @@
           "predicted_winner": "away",
           "predicted_team": "鳳凰城太陽",
           "predicted_win_probability": 0.5812,
-          "model_edge": -0.1092,
+          "model_edge": -0.0961,
           "expected_score_ref": {
             "home_points_ref": 109.2,
             "away_points_ref": 110.5,
@@ -908,7 +908,7 @@
           "data_status": "ok",
           "confidence_stars": 1,
           "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -9.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.4 分；低於去水市場機率 -10.9%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.33）；攻防淨效率差 -9.1（平均節奏 100.1）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.4 分；低於去水市場機率 -9.6%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號不足，建議跳過"
         },
@@ -922,7 +922,7 @@
           "predicted_winner": "home",
           "predicted_team": "明尼蘇達灰狼",
           "predicted_win_probability": 0.5433,
-          "model_edge": -0.0022,
+          "model_edge": -0.0094,
           "expected_score_ref": {
             "home_points_ref": 110.7,
             "away_points_ref": 109.4,
@@ -947,7 +947,7 @@
           "predicted_winner": "home",
           "predicted_team": "紐奧良鵜鶘",
           "predicted_win_probability": 0.6714,
-          "model_edge": -0.0633,
+          "model_edge": -0.0686,
           "expected_score_ref": {
             "home_points_ref": 114.6,
             "away_points_ref": 108.7,
@@ -958,7 +958,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.56）；攻防淨效率差 +6.8（平均節奏 102.5）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.0 分；低於去水市場機率 -6.3%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.56）；攻防淨效率差 +6.8（平均節奏 102.5）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.0 分；低於去水市場機率 -6.9%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
         },
@@ -991,7 +991,7 @@
     },
     "nhl": {
       "target_date": "2026-12-18",
-      "updated_at_taipei": "2026-12-18T13:11:39+08:00",
+      "updated_at_taipei": "2026-12-18T19:37:48+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
@@ -1016,7 +1016,7 @@
           "predicted_winner": "home",
           "predicted_team": "渥太華參議員",
           "predicted_win_probability": 0.8159,
-          "model_edge": 0.0719,
+          "model_edge": 0.0693,
           "expected_score_ref": {
             "home_goals_ref": 3.78,
             "away_goals_ref": 2.22,
@@ -1026,7 +1026,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.932 vs 客 0.884），星度上限 2 顆；場均淨勝球差 +1.97；近 10 場走勢差 +0.300；相對去水市場機率具正向邊際 +7.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.932 vs 客 0.884），星度上限 2 顆；場均淨勝球差 +1.97；近 10 場走勢差 +0.300；相對去水市場機率具正向邊際 +6.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
@@ -1040,7 +1040,7 @@
           "predicted_winner": "home",
           "predicted_team": "紐約遊騎兵",
           "predicted_win_probability": 0.5107,
-          "model_edge": 0.0198,
+          "model_edge": 0.0133,
           "expected_score_ref": {
             "home_goals_ref": 3.03,
             "away_goals_ref": 2.99,
@@ -1064,7 +1064,7 @@
           "predicted_winner": "home",
           "predicted_team": "費城飛人",
           "predicted_win_probability": 0.6638,
-          "model_edge": 0.0618,
+          "model_edge": 0.0653,
           "expected_score_ref": {
             "home_goals_ref": 3.09,
             "away_goals_ref": 2.8,
@@ -1074,7 +1074,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +6.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +6.5%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
@@ -1088,7 +1088,7 @@
           "predicted_winner": "away",
           "predicted_team": "西雅圖海怪",
           "predicted_win_probability": 0.5142,
-          "model_edge": 0.1378,
+          "model_edge": 0.1377,
           "expected_score_ref": {
             "home_goals_ref": 3.45,
             "away_goals_ref": 3.31,
@@ -1160,7 +1160,7 @@
           "predicted_winner": "away",
           "predicted_team": "卡羅來納颶風",
           "predicted_win_probability": 0.5328,
-          "model_edge": 0.0003,
+          "model_edge": 0.0017,
           "expected_score_ref": {
             "home_goals_ref": 2.86,
             "away_goals_ref": 3.21,
