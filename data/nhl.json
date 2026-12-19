@@ -3,9 +3,9 @@
   "target": "nhl",
   "league": "NHL",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-19T01:07:38+00:00",
-  "updated_at_taipei": "2026-12-19T09:07:38+08:00",
-  "target_date": "2026-12-18",
+  "updated_at_utc": "2026-12-19T11:37:40+00:00",
+  "updated_at_taipei": "2026-12-19T19:37:40+08:00",
+  "target_date": "2026-12-19",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
     "heavy_ml_in_cron": false,
@@ -31,7 +31,7 @@
   },
   "fetch_status": {
     "mode": "live_fetch",
-    "target_date": "2026-12-18",
+    "target_date": "2026-12-19",
     "error": null,
     "source": "https://api-web.nhle.com/v1/score",
     "enriched_sources": [
@@ -43,36 +43,34 @@
     "odds_feed": {
       "enabled": true,
       "status": "ok",
-      "matched_events": 16,
-      "matched_games": 7
+      "matched_events": 9,
+      "matched_games": 9
     },
-    "games_found": 8
+    "games_found": 9
   },
   "season_status": null,
-  "data_status": "partial",
+  "data_status": "ok",
   "confidence_stars": 1,
   "stars_label": "★☆☆☆☆",
-  "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 8 場（完整 7 場、部分缺漏 1 場、資料不足 0 場）",
-  "missing_fields": [
-    "market_odds"
-  ],
-  "recommendation": "建議跳過或極度保守參考",
+  "confidence_reason": "欄位完整（基準強度 0.31）；當日共 9 場賽事，所有關鍵與次要特徵齊全（平均星度 1.89）",
+  "missing_fields": [],
+  "recommendation": "訊號不足，建議跳過",
   "evaluation_summary": {
     "primary_kpi": "winner_accuracy",
-    "total_evaluated": 69,
-    "correct_picks": 37,
-    "winner_accuracy": 0.5362,
-    "brier_score": 0.2598,
+    "total_evaluated": 76,
+    "correct_picks": 41,
+    "winner_accuracy": 0.5395,
+    "brier_score": 0.2544,
     "by_confidence_stars": {
       "1": {
-        "total": 12,
-        "correct": 8,
-        "accuracy": 0.6667
+        "total": 17,
+        "correct": 10,
+        "accuracy": 0.5882
       },
       "2": {
-        "total": 46,
-        "correct": 21,
-        "accuracy": 0.4565
+        "total": 48,
+        "correct": 23,
+        "accuracy": 0.4792
       },
       "3": {
         "total": 11,
@@ -83,267 +81,472 @@
   },
   "predictions": [
     {
-      "game_id": "nhl-2026020560",
-      "game_date": "2026-12-18",
-      "away_team": "Blackhawks",
-      "home_team": "Senators",
+      "game_id": "nhl-2026020567",
+      "game_date": "2026-12-19",
+      "away_team": "Bruins",
+      "home_team": "Devils",
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
-      "predicted_team": "Senators",
-      "home_win_probability": 0.7007,
-      "away_win_probability": 0.2993,
-      "predicted_win_probability": 0.7007,
+      "predicted_team": "Devils",
+      "home_win_probability": 0.7292,
+      "away_win_probability": 0.2708,
+      "predicted_win_probability": 0.7292,
       "expected_score_ref": {
-        "home_goals_ref": 3.48,
-        "away_goals_ref": 2.3,
+        "home_goals_ref": 3.75,
+        "away_goals_ref": 2.89,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "model_edge": null
-      },
-      "features": {
-        "starting_goalies": {
-          "goalie_confirmed": true,
-          "goalie_source": "confirmed",
-          "home_goalie_name": "Linus Ullmark",
-          "away_goalie_name": "Drew Commesso",
-          "home_sv_pct": 0.927757,
-          "away_sv_pct": 0.916667,
-          "home_gaa": 1.768287,
-          "away_gaa": 2.27632,
-          "logit_contribution": 0.3779
-        },
-        "team_offense_defense": {
-          "home_gf_per_game": 3.162,
-          "home_ga_per_game": 2.757,
-          "away_gf_per_game": 2.514,
-          "away_ga_per_game": 3.8,
-          "logit_contribution": 0.7609
-        },
-        "home_away_records": {
-          "home_win_pct": 0.594595,
-          "away_win_pct": 0.371429,
-          "logit_contribution": 0.2455
-        },
-        "recent_form": {
-          "home_recent_10_pts_pct": 0.6,
-          "away_recent_10_pts_pct": 0.4,
-          "logit_contribution": 0.15
-        },
-        "rest_and_b2b": {
-          "home_rest_days": 2.0,
-          "away_rest_days": 2.0,
-          "home_is_b2b": false,
-          "away_is_b2b": false,
-          "logit_contribution": 0.0
-        }
-      },
-      "data_status": "partial",
-      "confidence_stars": 3,
-      "stars_label": "★★★☆☆",
-      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.38（主 SV% 0.928 vs 客 0.917）；場均淨勝球差 +1.69；近 10 場走勢差 +0.200",
-      "missing_fields": [
-        "market_odds"
-      ],
-      "recommendation": "謹慎參考",
-      "actual_winner": "away",
-      "actual_winner_team": "Blackhawks",
-      "actual_home_score": 1,
-      "actual_away_score": 5,
-      "is_correct": false
-    },
-    {
-      "game_id": "nhl-2026020561",
-      "game_date": "2026-12-18",
-      "away_team": "Predators",
-      "home_team": "Rangers",
-      "primary_kpi": "winner_accuracy",
-      "predicted_winner": "home",
-      "predicted_team": "Rangers",
-      "home_win_probability": 0.5107,
-      "away_win_probability": 0.4893,
-      "predicted_win_probability": 0.5107,
-      "expected_score_ref": {
-        "home_goals_ref": 3.03,
-        "away_goals_ref": 2.99,
-        "is_primary_kpi": false,
-        "note": "比分僅供參考，主 KPI 為勝負準確率"
-      },
-      "market_reference": {
-        "home_decimal_odds": 2.0,
-        "away_decimal_odds": 1.8,
-        "overround": 0.0556,
-        "fair_home_prob": 0.4737,
-        "fair_away_prob": 0.5263,
-        "model_edge": 0.037
+        "home_decimal_odds": 1.48,
+        "away_decimal_odds": 2.78,
+        "overround": 0.0354,
+        "fair_home_prob": 0.6526,
+        "fair_away_prob": 0.3474,
+        "model_edge": 0.0766
       },
       "features": {
         "starting_goalies": {
           "goalie_confirmed": false,
           "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Dylan Garand",
-          "away_goalie_name": "Juuse Saros",
-          "home_sv_pct": 0.902804,
-          "away_sv_pct": 0.906631,
-          "home_gaa": 2.68687,
-          "away_gaa": 2.685812,
-          "logit_contribution": -0.0921
+          "home_goalie_name": "Connor Hellebuyck",
+          "away_goalie_name": "Jeremy Swayman",
+          "home_sv_pct": 0.91258,
+          "away_sv_pct": 0.885417,
+          "home_gaa": 2.242071,
+          "away_gaa": 3.197564,
+          "logit_contribution": 0.8621
         },
         "team_offense_defense": {
-          "home_gf_per_game": 2.829,
-          "home_ga_per_game": 3.086,
-          "away_gf_per_game": 3.235,
+          "home_gf_per_game": 4.086,
+          "home_ga_per_game": 2.8,
+          "away_gf_per_game": 3.471,
           "away_ga_per_game": 3.088,
-          "logit_contribution": -0.1818
+          "logit_contribution": 0.4064
         },
         "home_away_records": {
-          "home_win_pct": 0.514286,
-          "away_win_pct": 0.5,
-          "logit_contribution": 0.0157
+          "home_win_pct": 0.742857,
+          "away_win_pct": 0.558824,
+          "logit_contribution": 0.2024
         },
         "recent_form": {
-          "home_recent_10_pts_pct": 0.55,
-          "away_recent_10_pts_pct": 0.5,
-          "logit_contribution": 0.0375
+          "home_recent_10_pts_pct": 0.9,
+          "away_recent_10_pts_pct": 0.4,
+          "logit_contribution": 0.375
         },
         "rest_and_b2b": {
           "home_rest_days": 1.0,
-          "away_rest_days": 2.0,
+          "away_rest_days": 1.0,
           "home_is_b2b": false,
           "away_is_b2b": false,
-          "logit_contribution": -0.04
-        }
-      },
-      "data_status": "ok",
-      "confidence_stars": 1,
-      "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.36）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.40；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +3.7%",
-      "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
-    },
-    {
-      "game_id": "nhl-2026020562",
-      "game_date": "2026-12-18",
-      "away_team": "Red Wings",
-      "home_team": "Flyers",
-      "primary_kpi": "winner_accuracy",
-      "predicted_winner": "home",
-      "predicted_team": "Flyers",
-      "home_win_probability": 0.6638,
-      "away_win_probability": 0.3362,
-      "predicted_win_probability": 0.6638,
-      "expected_score_ref": {
-        "home_goals_ref": 3.09,
-        "away_goals_ref": 2.8,
-        "is_primary_kpi": false,
-        "note": "比分僅供參考，主 KPI 為勝負準確率"
-      },
-      "market_reference": {
-        "home_decimal_odds": 1.7,
-        "away_decimal_odds": 2.1,
-        "overround": 0.0644,
-        "fair_home_prob": 0.5526,
-        "fair_away_prob": 0.4474,
-        "model_edge": 0.1112
-      },
-      "features": {
-        "starting_goalies": {
-          "goalie_confirmed": false,
-          "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Joseph Woll",
-          "away_goalie_name": "John Gibson",
-          "home_sv_pct": 0.894378,
-          "away_sv_pct": 0.861183,
-          "home_gaa": 2.963789,
-          "away_gaa": 3.398899,
-          "logit_contribution": 0.8924
-        },
-        "team_offense_defense": {
-          "home_gf_per_game": 2.667,
-          "home_ga_per_game": 3.222,
-          "away_gf_per_game": 2.618,
-          "away_ga_per_game": 3.118,
-          "logit_contribution": -0.0248
-        },
-        "home_away_records": {
-          "home_win_pct": 0.361111,
-          "away_win_pct": 0.352941,
-          "logit_contribution": 0.009
-        },
-        "recent_form": {
-          "home_recent_10_pts_pct": 0.4,
-          "away_recent_10_pts_pct": 0.4,
           "logit_contribution": 0.0
-        },
-        "rest_and_b2b": {
-          "home_rest_days": 1.0,
-          "away_rest_days": 0.0,
-          "home_is_b2b": false,
-          "away_is_b2b": true,
-          "logit_contribution": 0.28
         }
       },
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +11.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "confidence_reason": "欄位完整（基準強度 0.90）；先發門將未確認，以出賽最多門將估算（主 SV% 0.913 vs 客 0.885），星度上限 2 顆；場均淨勝球差 +0.90；近 10 場走勢差 +0.500；相對去水市場機率具正向邊際 +7.7%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
       "recommendation": "謹慎參考（先發門將未確認）"
     },
     {
-      "game_id": "nhl-2026020563",
-      "game_date": "2026-12-18",
-      "away_team": "Kraken",
-      "home_team": "Penguins",
+      "game_id": "nhl-2026020568",
+      "game_date": "2026-12-19",
+      "away_team": "Flames",
+      "home_team": "Panthers",
       "primary_kpi": "winner_accuracy",
-      "predicted_winner": "away",
-      "predicted_team": "Kraken",
-      "home_win_probability": 0.4858,
-      "away_win_probability": 0.5142,
-      "predicted_win_probability": 0.5142,
+      "predicted_winner": "home",
+      "predicted_team": "Panthers",
+      "home_win_probability": 0.7321,
+      "away_win_probability": 0.2679,
+      "predicted_win_probability": 0.7321,
       "expected_score_ref": {
-        "home_goals_ref": 3.45,
-        "away_goals_ref": 3.31,
+        "home_goals_ref": 3.65,
+        "away_goals_ref": 2.51,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.3,
-        "away_decimal_odds": 3.4,
-        "overround": 0.0633,
-        "fair_home_prob": 0.7234,
-        "fair_away_prob": 0.2766,
-        "model_edge": 0.2376
+        "home_decimal_odds": 1.42,
+        "away_decimal_odds": 3.04,
+        "overround": 0.0332,
+        "fair_home_prob": 0.6816,
+        "fair_away_prob": 0.3184,
+        "model_edge": 0.0505
       },
       "features": {
         "starting_goalies": {
           "goalie_confirmed": false,
           "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Arturs Silovs",
-          "away_goalie_name": "Philipp Grubauer",
-          "home_sv_pct": 0.880077,
-          "away_sv_pct": 0.898089,
-          "home_gaa": 3.133159,
-          "away_gaa": 2.998959,
-          "logit_contribution": -0.4618
+          "home_goalie_name": "Jacob Markstrom",
+          "away_goalie_name": "Dustin Wolf",
+          "home_sv_pct": 0.902804,
+          "away_sv_pct": 0.879865,
+          "home_gaa": 2.537583,
+          "away_gaa": 3.478924,
+          "logit_contribution": 0.7576
         },
         "team_offense_defense": {
-          "home_gf_per_game": 3.057,
-          "home_ga_per_game": 3.4,
-          "away_gf_per_game": 3.394,
-          "away_ga_per_game": 3.576,
-          "logit_contribution": -0.0725
+          "home_gf_per_game": 3.286,
+          "home_ga_per_game": 2.886,
+          "away_gf_per_game": 2.528,
+          "away_ga_per_game": 3.583,
+          "logit_contribution": 0.6548
         },
         "home_away_records": {
-          "home_win_pct": 0.4,
-          "away_win_pct": 0.454545,
-          "logit_contribution": -0.06
+          "home_win_pct": 0.571429,
+          "away_win_pct": 0.388889,
+          "logit_contribution": 0.2008
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.7,
+          "away_recent_10_pts_pct": 0.4,
+          "logit_contribution": 0.225
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 2.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.04
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.91）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.880），星度上限 2 顆；場均淨勝球差 +1.46；近 10 場走勢差 +0.300；相對去水市場機率具正向邊際 +5.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "missing_fields": [],
+      "recommendation": "謹慎參考（先發門將未確認）"
+    },
+    {
+      "game_id": "nhl-2026020569",
+      "game_date": "2026-12-19",
+      "away_team": "Mammoth",
+      "home_team": "Oilers",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Oilers",
+      "home_win_probability": 0.6634,
+      "away_win_probability": 0.3366,
+      "predicted_win_probability": 0.6634,
+      "expected_score_ref": {
+        "home_goals_ref": 3.57,
+        "away_goals_ref": 2.8,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.83,
+        "away_decimal_odds": 2.0,
+        "overround": 0.0464,
+        "fair_home_prob": 0.5222,
+        "fair_away_prob": 0.4778,
+        "model_edge": 0.1412
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Devon Levi",
+          "away_goalie_name": "Karel Vejmelka",
+          "home_sv_pct": 0.90493,
+          "away_sv_pct": 0.888525,
+          "home_gaa": 2.489908,
+          "away_gaa": 2.817604,
+          "logit_contribution": 0.4658
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.649,
+          "home_ga_per_game": 2.73,
+          "away_gf_per_game": 3.27,
+          "away_ga_per_game": 3.297,
+          "logit_contribution": 0.4257
+        },
+        "home_away_records": {
+          "home_win_pct": 0.675676,
+          "away_win_pct": 0.540541,
+          "logit_contribution": 0.1486
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.8,
+          "away_recent_10_pts_pct": 0.65,
+          "logit_contribution": 0.1125
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.905 vs 客 0.889），星度上限 2 顆；場均淨勝球差 +0.95；近 10 場走勢差 +0.150；相對去水市場機率具正向邊際 +14.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "missing_fields": [],
+      "recommendation": "謹慎參考（先發門將未確認）"
+    },
+    {
+      "game_id": "nhl-2026020570",
+      "game_date": "2026-12-19",
+      "away_team": "Lightning",
+      "home_team": "Maple Leafs",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "away",
+      "predicted_team": "Lightning",
+      "home_win_probability": 0.4145,
+      "away_win_probability": 0.5855,
+      "predicted_win_probability": 0.5855,
+      "expected_score_ref": {
+        "home_goals_ref": 3.01,
+        "away_goals_ref": 3.22,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 2.215,
+        "away_decimal_odds": 1.7,
+        "overround": 0.0397,
+        "fair_home_prob": 0.4342,
+        "fair_away_prob": 0.5658,
+        "model_edge": 0.0197
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Sergei Bobrovsky",
+          "away_goalie_name": "Andrei Vasilevskiy",
+          "home_sv_pct": 0.881453,
+          "away_sv_pct": 0.89673,
+          "home_gaa": 3.507687,
+          "away_gaa": 2.457981,
+          "logit_contribution": -0.5976
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 2.889,
+          "home_ga_per_game": 3.306,
+          "away_gf_per_game": 3.176,
+          "away_ga_per_game": 3.059,
+          "logit_contribution": -0.2403
+        },
+        "home_away_records": {
+          "home_win_pct": 0.333333,
+          "away_win_pct": 0.558824,
+          "logit_contribution": -0.248
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.45,
+          "away_recent_10_pts_pct": 0.5,
+          "logit_contribution": -0.0375
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.46）；先發門將未確認，以出賽最多門將估算（主 SV% 0.881 vs 客 0.897），星度上限 2 顆；場均淨勝球差 -0.53；近 10 場走勢差 -0.050",
+      "missing_fields": [],
+      "recommendation": "訊號偏弱，謹慎參考"
+    },
+    {
+      "game_id": "nhl-2026020571",
+      "game_date": "2026-12-19",
+      "away_team": "Blues",
+      "home_team": "Capitals",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "away",
+      "predicted_team": "Blues",
+      "home_win_probability": 0.4984,
+      "away_win_probability": 0.5016,
+      "predicted_win_probability": 0.5016,
+      "expected_score_ref": {
+        "home_goals_ref": 3.49,
+        "away_goals_ref": 3.18,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.575,
+        "away_decimal_odds": 2.47,
+        "overround": 0.0398,
+        "fair_home_prob": 0.6106,
+        "fair_away_prob": 0.3894,
+        "model_edge": 0.1122
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Logan Thompson",
+          "away_goalie_name": "Joel Hofer",
+          "home_sv_pct": 0.889803,
+          "away_sv_pct": 0.917647,
+          "home_gaa": 2.86488,
+          "away_gaa": 2.425331,
+          "logit_contribution": -0.765
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.625,
+          "home_ga_per_game": 3.344,
+          "away_gf_per_game": 3.278,
+          "away_ga_per_game": 3.306,
+          "logit_contribution": 0.1391
+        },
+        "home_away_records": {
+          "home_win_pct": 0.5625,
+          "away_win_pct": 0.5,
+          "logit_contribution": 0.0688
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.7,
+          "away_recent_10_pts_pct": 0.45,
+          "logit_contribution": 0.1875
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 1,
+      "stars_label": "★☆☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.33）；先發門將未確認，以出賽最多門將估算（主 SV% 0.890 vs 客 0.918），星度上限 2 顆；場均淨勝球差 +0.31；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +11.2%",
+      "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過"
+    },
+    {
+      "game_id": "nhl-2026020572",
+      "game_date": "2026-12-19",
+      "away_team": "Kings",
+      "home_team": "Blue Jackets",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Blue Jackets",
+      "home_win_probability": 0.5635,
+      "away_win_probability": 0.4365,
+      "predicted_win_probability": 0.5635,
+      "expected_score_ref": {
+        "home_goals_ref": 3.09,
+        "away_goals_ref": 2.92,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.9,
+        "away_decimal_odds": 1.93,
+        "overround": 0.0445,
+        "fair_home_prob": 0.5039,
+        "fair_away_prob": 0.4961,
+        "model_edge": 0.0596
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Cam Talbot",
+          "away_goalie_name": "Darcy Kuemper",
+          "home_sv_pct": 0.897751,
+          "away_sv_pct": 0.8879,
+          "home_gaa": 2.76171,
+          "away_gaa": 3.167907,
+          "logit_contribution": 0.3258
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 2.636,
+          "home_ga_per_game": 3.212,
+          "away_gf_per_game": 2.938,
+          "away_ga_per_game": 3.219,
+          "logit_contribution": -0.1328
+        },
+        "home_away_records": {
+          "home_win_pct": 0.454545,
+          "away_win_pct": 0.4375,
+          "logit_contribution": 0.0187
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.6,
+          "away_recent_10_pts_pct": 0.6,
+          "logit_contribution": 0.0
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.49）；先發門將未確認，以出賽最多門將估算（主 SV% 0.898 vs 客 0.888），星度上限 2 顆；場均淨勝球差 -0.30；近 10 場走勢差 +0.000；相對去水市場機率具正向邊際 +6.0%",
+      "missing_fields": [],
+      "recommendation": "訊號偏弱，謹慎參考"
+    },
+    {
+      "game_id": "nhl-2026020573",
+      "game_date": "2026-12-19",
+      "away_team": "Canadiens",
+      "home_team": "Wild",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Wild",
+      "home_win_probability": 0.6442,
+      "away_win_probability": 0.3558,
+      "predicted_win_probability": 0.6442,
+      "expected_score_ref": {
+        "home_goals_ref": 3.29,
+        "away_goals_ref": 2.47,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.675,
+        "away_decimal_odds": 2.275,
+        "overround": 0.0366,
+        "fair_home_prob": 0.5759,
+        "fair_away_prob": 0.4241,
+        "model_edge": 0.0683
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Jesper Wallstedt",
+          "away_goalie_name": "Jacob Fowler",
+          "home_sv_pct": 0.910172,
+          "away_sv_pct": 0.906736,
+          "home_gaa": 2.271504,
+          "away_gaa": 2.552823,
+          "logit_contribution": 0.1444
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.486,
+          "home_ga_per_game": 2.541,
+          "away_gf_per_game": 2.889,
+          "away_ga_per_game": 3.0,
+          "logit_contribution": 0.4752
+        },
+        "home_away_records": {
+          "home_win_pct": 0.648649,
+          "away_win_pct": 0.472222,
+          "logit_contribution": 0.1941
         },
         "recent_form": {
           "home_recent_10_pts_pct": 0.65,
-          "away_recent_10_pts_pct": 0.5,
-          "logit_contribution": 0.1125
+          "away_recent_10_pts_pct": 0.45,
+          "logit_contribution": 0.15
         },
         "rest_and_b2b": {
           "home_rest_days": 0.0,
@@ -354,133 +557,64 @@
         }
       },
       "data_status": "ok",
-      "confidence_stars": 1,
-      "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.898），星度上限 2 顆；場均淨勝球差 -0.16；近 10 場走勢差 +0.150；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +23.8%",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.69）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.907），星度上限 2 顆；場均淨勝球差 +1.06；近 10 場走勢差 +0.200；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +6.8%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
+      "recommendation": "謹慎參考（先發門將未確認）"
     },
     {
-      "game_id": "nhl-2026020559",
-      "game_date": "2026-12-18",
-      "away_team": "Canadiens",
-      "home_team": "Sabres",
+      "game_id": "nhl-2026020574",
+      "game_date": "2026-12-19",
+      "away_team": "Stars",
+      "home_team": "Jets",
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "away",
-      "predicted_team": "Canadiens",
-      "home_win_probability": 0.4859,
-      "away_win_probability": 0.5141,
-      "predicted_win_probability": 0.5141,
+      "predicted_team": "Stars",
+      "home_win_probability": 0.4292,
+      "away_win_probability": 0.5708,
+      "predicted_win_probability": 0.5708,
       "expected_score_ref": {
-        "home_goals_ref": 3.12,
-        "away_goals_ref": 3.02,
+        "home_goals_ref": 2.85,
+        "away_goals_ref": 3.03,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.0,
-        "away_decimal_odds": 1.8,
-        "overround": 0.0556,
-        "fair_home_prob": 0.4737,
-        "fair_away_prob": 0.5263,
-        "model_edge": -0.0122
+        "home_decimal_odds": 2.2,
+        "away_decimal_odds": 1.705,
+        "overround": 0.0411,
+        "fair_home_prob": 0.4366,
+        "fair_away_prob": 0.5634,
+        "model_edge": 0.0074
       },
       "features": {
         "starting_goalies": {
           "goalie_confirmed": false,
           "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Ukko-Pekka Luukkonen",
-          "away_goalie_name": "Jacob Fowler",
-          "home_sv_pct": 0.8861,
-          "away_sv_pct": 0.906736,
-          "home_gaa": 3.135472,
-          "away_gaa": 2.552823,
-          "logit_contribution": -0.6234
+          "home_goalie_name": "Stuart Skinner",
+          "away_goalie_name": "Jake Oettinger",
+          "home_sv_pct": 0.891026,
+          "away_sv_pct": 0.908163,
+          "home_gaa": 3.122568,
+          "away_gaa": 2.130785,
+          "logit_contribution": -0.6295
         },
         "team_offense_defense": {
-          "home_gf_per_game": 3.176,
-          "home_ga_per_game": 3.324,
-          "away_gf_per_game": 2.886,
-          "away_ga_per_game": 2.971,
-          "logit_contribution": -0.0283
+          "home_gf_per_game": 3.083,
+          "home_ga_per_game": 3.167,
+          "away_gf_per_game": 3.061,
+          "away_ga_per_game": 2.667,
+          "logit_contribution": -0.2151
         },
         "home_away_records": {
-          "home_win_pct": 0.470588,
-          "away_win_pct": 0.485714,
-          "logit_contribution": -0.0166
+          "home_win_pct": 0.472222,
+          "away_win_pct": 0.606061,
+          "logit_contribution": -0.1472
         },
         "recent_form": {
-          "home_recent_10_pts_pct": 0.65,
-          "away_recent_10_pts_pct": 0.4,
-          "logit_contribution": 0.1875
-        },
-        "rest_and_b2b": {
-          "home_rest_days": 2.0,
-          "away_rest_days": 2.0,
-          "home_is_b2b": false,
-          "away_is_b2b": false,
-          "logit_contribution": 0.0
-        }
-      },
-      "data_status": "ok",
-      "confidence_stars": 1,
-      "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.29）；先發門將未確認，以出賽最多門將估算（主 SV% 0.886 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.250",
-      "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
-    },
-    {
-      "game_id": "nhl-2026020564",
-      "game_date": "2026-12-18",
-      "away_team": "Ducks",
-      "home_team": "Wild",
-      "primary_kpi": "winner_accuracy",
-      "predicted_winner": "home",
-      "predicted_team": "Wild",
-      "home_win_probability": 0.7852,
-      "away_win_probability": 0.2148,
-      "predicted_win_probability": 0.7852,
-      "expected_score_ref": {
-        "home_goals_ref": 3.93,
-        "away_goals_ref": 2.88,
-        "is_primary_kpi": false,
-        "note": "比分僅供參考，主 KPI 為勝負準確率"
-      },
-      "market_reference": {
-        "home_decimal_odds": 1.565,
-        "away_decimal_odds": 2.46,
-        "overround": 0.0455,
-        "fair_home_prob": 0.6112,
-        "fair_away_prob": 0.3888,
-        "model_edge": 0.174
-      },
-      "features": {
-        "starting_goalies": {
-          "goalie_confirmed": false,
-          "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Jesper Wallstedt",
-          "away_goalie_name": "Lukas Dostal",
-          "home_sv_pct": 0.910172,
-          "away_sv_pct": 0.847255,
-          "home_gaa": 2.271504,
-          "away_gaa": 4.053911,
-          "logit_contribution": 1.9021
-        },
-        "team_offense_defense": {
-          "home_gf_per_game": 3.5,
-          "home_ga_per_game": 2.556,
-          "away_gf_per_game": 3.694,
-          "away_ga_per_game": 3.722,
-          "logit_contribution": 0.4374
-        },
-        "home_away_records": {
-          "home_win_pct": 0.638889,
-          "away_win_pct": 0.472222,
-          "logit_contribution": 0.1833
-        },
-        "recent_form": {
-          "home_recent_10_pts_pct": 0.55,
-          "away_recent_10_pts_pct": 0.6,
+          "home_recent_10_pts_pct": 0.45,
+          "away_recent_10_pts_pct": 0.5,
           "logit_contribution": -0.0375
         },
         "rest_and_b2b": {
@@ -494,147 +628,78 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.847），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +17.4%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "confidence_reason": "欄位完整（基準強度 0.43）；先發門將未確認，以出賽最多門將估算（主 SV% 0.891 vs 客 0.908），星度上限 2 顆；場均淨勝球差 -0.48；近 10 場走勢差 -0.050",
       "missing_fields": [],
-      "recommendation": "謹慎參考（先發門將未確認）"
+      "recommendation": "訊號偏弱，謹慎參考"
     },
     {
-      "game_id": "nhl-2026020565",
-      "game_date": "2026-12-18",
-      "away_team": "Hurricanes",
-      "home_team": "Avalanche",
+      "game_id": "nhl-2026020575",
+      "game_date": "2026-12-19",
+      "away_team": "Sharks",
+      "home_team": "Canucks",
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "away",
-      "predicted_team": "Hurricanes",
-      "home_win_probability": 0.4672,
-      "away_win_probability": 0.5328,
-      "predicted_win_probability": 0.5328,
+      "predicted_team": "Sharks",
+      "home_win_probability": 0.3945,
+      "away_win_probability": 0.6055,
+      "predicted_win_probability": 0.6055,
       "expected_score_ref": {
-        "home_goals_ref": 2.86,
-        "away_goals_ref": 3.21,
+        "home_goals_ref": 3.4,
+        "away_goals_ref": 3.66,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.06,
-        "away_decimal_odds": 1.8,
-        "overround": 0.041,
-        "fair_home_prob": 0.4663,
-        "fair_away_prob": 0.5337,
-        "model_edge": -0.0009
+        "home_decimal_odds": 2.4,
+        "away_decimal_odds": 1.615,
+        "overround": 0.0359,
+        "fair_home_prob": 0.4022,
+        "fair_away_prob": 0.5978,
+        "model_edge": 0.0077
       },
       "features": {
         "starting_goalies": {
           "goalie_confirmed": false,
           "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Mackenzie Blackwood",
-          "away_goalie_name": "Pyotr Kochetkov",
-          "home_sv_pct": 0.90625,
-          "away_sv_pct": 0.912935,
-          "home_gaa": 2.468113,
-          "away_gaa": 1.753043,
-          "logit_contribution": -0.3178
+          "home_goalie_name": "Leevi Meriläinen",
+          "away_goalie_name": "Yaroslav Askarov",
+          "home_sv_pct": 0.876259,
+          "away_sv_pct": 0.886612,
+          "home_gaa": 3.755732,
+          "away_gaa": 3.359304,
+          "logit_contribution": -0.3357
         },
         "team_offense_defense": {
-          "home_gf_per_game": 3.853,
-          "home_ga_per_game": 2.765,
-          "away_gf_per_game": 4.059,
-          "away_ga_per_game": 2.059,
-          "logit_contribution": -0.4104
+          "home_gf_per_game": 2.595,
+          "home_ga_per_game": 4.378,
+          "away_gf_per_game": 2.895,
+          "away_ga_per_game": 3.816,
+          "logit_contribution": -0.3879
         },
         "home_away_records": {
-          "home_win_pct": 0.617647,
-          "away_win_pct": 0.764706,
-          "logit_contribution": -0.1618
+          "home_win_pct": 0.189189,
+          "away_win_pct": 0.447368,
+          "logit_contribution": -0.284
         },
         "recent_form": {
-          "home_recent_10_pts_pct": 0.75,
-          "away_recent_10_pts_pct": 0.8,
-          "logit_contribution": -0.0375
+          "home_recent_10_pts_pct": 0.15,
+          "away_recent_10_pts_pct": 0.55,
+          "logit_contribution": -0.3
         },
         "rest_and_b2b": {
-          "home_rest_days": 1.0,
-          "away_rest_days": 0.0,
-          "home_is_b2b": false,
-          "away_is_b2b": true,
-          "logit_contribution": 0.28
-        }
-      },
-      "data_status": "ok",
-      "confidence_stars": 1,
-      "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；先發門將未確認，以出賽最多門將估算（主 SV% 0.906 vs 客 0.913），星度上限 2 顆；場均淨勝球差 -0.91；近 10 場走勢差 -0.050；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
-      "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
-    },
-    {
-      "game_id": "nhl-2026020566",
-      "game_date": "2026-12-18",
-      "away_team": "Islanders",
-      "home_team": "Golden Knights",
-      "primary_kpi": "winner_accuracy",
-      "predicted_winner": "away",
-      "predicted_team": "Islanders",
-      "home_win_probability": 0.4947,
-      "away_win_probability": 0.5053,
-      "predicted_win_probability": 0.5053,
-      "expected_score_ref": {
-        "home_goals_ref": 3.23,
-        "away_goals_ref": 2.83,
-        "is_primary_kpi": false,
-        "note": "比分僅供參考，主 KPI 為勝負準確率"
-      },
-      "market_reference": {
-        "home_decimal_odds": 1.57,
-        "away_decimal_odds": 2.48,
-        "overround": 0.0402,
-        "fair_home_prob": 0.6123,
-        "fair_away_prob": 0.3877,
-        "model_edge": 0.1176
-      },
-      "features": {
-        "starting_goalies": {
-          "goalie_confirmed": false,
-          "goalie_source": "most_started_fallback",
-          "home_goalie_name": "Carter Hart",
-          "away_goalie_name": "Ilya Sorokin",
-          "home_sv_pct": 0.883146,
-          "away_sv_pct": 0.917037,
-          "home_gaa": 2.866505,
-          "away_gaa": 2.43167,
-          "logit_contribution": -0.909
-        },
-        "team_offense_defense": {
-          "home_gf_per_game": 3.486,
-          "home_ga_per_game": 3.057,
-          "away_gf_per_game": 2.882,
-          "away_ga_per_game": 2.912,
-          "logit_contribution": 0.2066
-        },
-        "home_away_records": {
-          "home_win_pct": 0.542857,
-          "away_win_pct": 0.441176,
-          "logit_contribution": 0.1118
-        },
-        "recent_form": {
-          "home_recent_10_pts_pct": 0.65,
-          "away_recent_10_pts_pct": 0.4,
-          "logit_contribution": 0.1875
-        },
-        "rest_and_b2b": {
-          "home_rest_days": 1.0,
-          "away_rest_days": 1.0,
+          "home_rest_days": 2.0,
+          "away_rest_days": 2.0,
           "home_is_b2b": false,
           "away_is_b2b": false,
           "logit_contribution": 0.0
         }
       },
       "data_status": "ok",
-      "confidence_stars": 1,
-      "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.34）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +0.46；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +11.8%",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.51）；先發門將未確認，以出賽最多門將估算（主 SV% 0.876 vs 客 0.887），星度上限 2 顆；場均淨勝球差 -0.86；近 10 場走勢差 -0.400",
       "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
+      "recommendation": "訊號偏弱，謹慎參考"
     }
   ],
   "history": [
@@ -6035,7 +6100,12 @@
       "stars_label": "★☆☆☆☆",
       "confidence_reason": "欄位完整（基準強度 0.29）；先發門將未確認，以出賽最多門將估算（主 SV% 0.886 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.250",
       "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
+      "recommendation": "訊號不足，建議跳過",
+      "actual_winner": "home",
+      "actual_winner_team": "Sabres",
+      "actual_home_score": 4,
+      "actual_away_score": 3,
+      "is_correct": false
     },
     {
       "game_id": "nhl-2026020560",
@@ -6175,7 +6245,12 @@
       "stars_label": "★☆☆☆☆",
       "confidence_reason": "欄位完整（基準強度 0.36）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.40；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +3.7%",
       "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
+      "recommendation": "訊號不足，建議跳過",
+      "actual_winner": "away",
+      "actual_winner_team": "Predators",
+      "actual_home_score": 1,
+      "actual_away_score": 5,
+      "is_correct": false
     },
     {
       "game_id": "nhl-2026020562",
@@ -6244,7 +6319,12 @@
       "stars_label": "★★☆☆☆",
       "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +11.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
-      "recommendation": "謹慎參考（先發門將未確認）"
+      "recommendation": "謹慎參考（先發門將未確認）",
+      "actual_winner": "home",
+      "actual_winner_team": "Flyers",
+      "actual_home_score": 5,
+      "actual_away_score": 2,
+      "is_correct": true
     },
     {
       "game_id": "nhl-2026020563",
@@ -6313,7 +6393,12 @@
       "stars_label": "★☆☆☆☆",
       "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.898），星度上限 2 顆；場均淨勝球差 -0.16；近 10 場走勢差 +0.150；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +23.8%",
       "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
+      "recommendation": "訊號不足，建議跳過",
+      "actual_winner": "home",
+      "actual_winner_team": "Penguins",
+      "actual_home_score": 5,
+      "actual_away_score": 4,
+      "is_correct": false
     },
     {
       "game_id": "nhl-2026020564",
@@ -6382,7 +6467,12 @@
       "stars_label": "★★☆☆☆",
       "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.847），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +17.4%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
-      "recommendation": "謹慎參考（先發門將未確認）"
+      "recommendation": "謹慎參考（先發門將未確認）",
+      "actual_winner": "home",
+      "actual_winner_team": "Wild",
+      "actual_home_score": 3,
+      "actual_away_score": 2,
+      "is_correct": true
     },
     {
       "game_id": "nhl-2026020565",
@@ -6451,7 +6541,12 @@
       "stars_label": "★☆☆☆☆",
       "confidence_reason": "欄位完整（基準強度 0.33）；先發門將未確認，以出賽最多門將估算（主 SV% 0.906 vs 客 0.913），星度上限 2 顆；場均淨勝球差 -0.91；近 10 場走勢差 -0.050；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）",
       "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過"
+      "recommendation": "訊號不足，建議跳過",
+      "actual_winner": "away",
+      "actual_winner_team": "Hurricanes",
+      "actual_home_score": 3,
+      "actual_away_score": 4,
+      "is_correct": true
     },
     {
       "game_id": "nhl-2026020566",
@@ -6520,7 +6615,633 @@
       "stars_label": "★☆☆☆☆",
       "confidence_reason": "欄位完整（基準強度 0.34）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +0.46；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +11.8%",
       "missing_fields": [],
+      "recommendation": "訊號不足，建議跳過",
+      "actual_winner": "away",
+      "actual_winner_team": "Islanders",
+      "actual_home_score": 2,
+      "actual_away_score": 3,
+      "is_correct": true
+    },
+    {
+      "game_id": "nhl-2026020567",
+      "game_date": "2026-12-19",
+      "away_team": "Bruins",
+      "home_team": "Devils",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Devils",
+      "home_win_probability": 0.7292,
+      "away_win_probability": 0.2708,
+      "predicted_win_probability": 0.7292,
+      "expected_score_ref": {
+        "home_goals_ref": 3.75,
+        "away_goals_ref": 2.89,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.48,
+        "away_decimal_odds": 2.78,
+        "overround": 0.0354,
+        "fair_home_prob": 0.6526,
+        "fair_away_prob": 0.3474,
+        "model_edge": 0.0766
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Connor Hellebuyck",
+          "away_goalie_name": "Jeremy Swayman",
+          "home_sv_pct": 0.91258,
+          "away_sv_pct": 0.885417,
+          "home_gaa": 2.242071,
+          "away_gaa": 3.197564,
+          "logit_contribution": 0.8621
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 4.086,
+          "home_ga_per_game": 2.8,
+          "away_gf_per_game": 3.471,
+          "away_ga_per_game": 3.088,
+          "logit_contribution": 0.4064
+        },
+        "home_away_records": {
+          "home_win_pct": 0.742857,
+          "away_win_pct": 0.558824,
+          "logit_contribution": 0.2024
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.9,
+          "away_recent_10_pts_pct": 0.4,
+          "logit_contribution": 0.375
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.90）；先發門將未確認，以出賽最多門將估算（主 SV% 0.913 vs 客 0.885），星度上限 2 顆；場均淨勝球差 +0.90；近 10 場走勢差 +0.500；相對去水市場機率具正向邊際 +7.7%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "missing_fields": [],
+      "recommendation": "謹慎參考（先發門將未確認）"
+    },
+    {
+      "game_id": "nhl-2026020568",
+      "game_date": "2026-12-19",
+      "away_team": "Flames",
+      "home_team": "Panthers",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Panthers",
+      "home_win_probability": 0.7321,
+      "away_win_probability": 0.2679,
+      "predicted_win_probability": 0.7321,
+      "expected_score_ref": {
+        "home_goals_ref": 3.65,
+        "away_goals_ref": 2.51,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.42,
+        "away_decimal_odds": 3.04,
+        "overround": 0.0332,
+        "fair_home_prob": 0.6816,
+        "fair_away_prob": 0.3184,
+        "model_edge": 0.0505
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Jacob Markstrom",
+          "away_goalie_name": "Dustin Wolf",
+          "home_sv_pct": 0.902804,
+          "away_sv_pct": 0.879865,
+          "home_gaa": 2.537583,
+          "away_gaa": 3.478924,
+          "logit_contribution": 0.7576
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.286,
+          "home_ga_per_game": 2.886,
+          "away_gf_per_game": 2.528,
+          "away_ga_per_game": 3.583,
+          "logit_contribution": 0.6548
+        },
+        "home_away_records": {
+          "home_win_pct": 0.571429,
+          "away_win_pct": 0.388889,
+          "logit_contribution": 0.2008
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.7,
+          "away_recent_10_pts_pct": 0.4,
+          "logit_contribution": 0.225
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 2.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.04
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.91）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.880），星度上限 2 顆；場均淨勝球差 +1.46；近 10 場走勢差 +0.300；相對去水市場機率具正向邊際 +5.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "missing_fields": [],
+      "recommendation": "謹慎參考（先發門將未確認）"
+    },
+    {
+      "game_id": "nhl-2026020569",
+      "game_date": "2026-12-19",
+      "away_team": "Mammoth",
+      "home_team": "Oilers",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Oilers",
+      "home_win_probability": 0.6634,
+      "away_win_probability": 0.3366,
+      "predicted_win_probability": 0.6634,
+      "expected_score_ref": {
+        "home_goals_ref": 3.57,
+        "away_goals_ref": 2.8,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.83,
+        "away_decimal_odds": 2.0,
+        "overround": 0.0464,
+        "fair_home_prob": 0.5222,
+        "fair_away_prob": 0.4778,
+        "model_edge": 0.1412
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Devon Levi",
+          "away_goalie_name": "Karel Vejmelka",
+          "home_sv_pct": 0.90493,
+          "away_sv_pct": 0.888525,
+          "home_gaa": 2.489908,
+          "away_gaa": 2.817604,
+          "logit_contribution": 0.4658
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.649,
+          "home_ga_per_game": 2.73,
+          "away_gf_per_game": 3.27,
+          "away_ga_per_game": 3.297,
+          "logit_contribution": 0.4257
+        },
+        "home_away_records": {
+          "home_win_pct": 0.675676,
+          "away_win_pct": 0.540541,
+          "logit_contribution": 0.1486
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.8,
+          "away_recent_10_pts_pct": 0.65,
+          "logit_contribution": 0.1125
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.905 vs 客 0.889），星度上限 2 顆；場均淨勝球差 +0.95；近 10 場走勢差 +0.150；相對去水市場機率具正向邊際 +14.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "missing_fields": [],
+      "recommendation": "謹慎參考（先發門將未確認）"
+    },
+    {
+      "game_id": "nhl-2026020570",
+      "game_date": "2026-12-19",
+      "away_team": "Lightning",
+      "home_team": "Maple Leafs",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "away",
+      "predicted_team": "Lightning",
+      "home_win_probability": 0.4145,
+      "away_win_probability": 0.5855,
+      "predicted_win_probability": 0.5855,
+      "expected_score_ref": {
+        "home_goals_ref": 3.01,
+        "away_goals_ref": 3.22,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 2.215,
+        "away_decimal_odds": 1.7,
+        "overround": 0.0397,
+        "fair_home_prob": 0.4342,
+        "fair_away_prob": 0.5658,
+        "model_edge": 0.0197
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Sergei Bobrovsky",
+          "away_goalie_name": "Andrei Vasilevskiy",
+          "home_sv_pct": 0.881453,
+          "away_sv_pct": 0.89673,
+          "home_gaa": 3.507687,
+          "away_gaa": 2.457981,
+          "logit_contribution": -0.5976
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 2.889,
+          "home_ga_per_game": 3.306,
+          "away_gf_per_game": 3.176,
+          "away_ga_per_game": 3.059,
+          "logit_contribution": -0.2403
+        },
+        "home_away_records": {
+          "home_win_pct": 0.333333,
+          "away_win_pct": 0.558824,
+          "logit_contribution": -0.248
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.45,
+          "away_recent_10_pts_pct": 0.5,
+          "logit_contribution": -0.0375
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.46）；先發門將未確認，以出賽最多門將估算（主 SV% 0.881 vs 客 0.897），星度上限 2 顆；場均淨勝球差 -0.53；近 10 場走勢差 -0.050",
+      "missing_fields": [],
+      "recommendation": "訊號偏弱，謹慎參考"
+    },
+    {
+      "game_id": "nhl-2026020571",
+      "game_date": "2026-12-19",
+      "away_team": "Blues",
+      "home_team": "Capitals",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "away",
+      "predicted_team": "Blues",
+      "home_win_probability": 0.4984,
+      "away_win_probability": 0.5016,
+      "predicted_win_probability": 0.5016,
+      "expected_score_ref": {
+        "home_goals_ref": 3.49,
+        "away_goals_ref": 3.18,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.575,
+        "away_decimal_odds": 2.47,
+        "overround": 0.0398,
+        "fair_home_prob": 0.6106,
+        "fair_away_prob": 0.3894,
+        "model_edge": 0.1122
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Logan Thompson",
+          "away_goalie_name": "Joel Hofer",
+          "home_sv_pct": 0.889803,
+          "away_sv_pct": 0.917647,
+          "home_gaa": 2.86488,
+          "away_gaa": 2.425331,
+          "logit_contribution": -0.765
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.625,
+          "home_ga_per_game": 3.344,
+          "away_gf_per_game": 3.278,
+          "away_ga_per_game": 3.306,
+          "logit_contribution": 0.1391
+        },
+        "home_away_records": {
+          "home_win_pct": 0.5625,
+          "away_win_pct": 0.5,
+          "logit_contribution": 0.0688
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.7,
+          "away_recent_10_pts_pct": 0.45,
+          "logit_contribution": 0.1875
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 1,
+      "stars_label": "★☆☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.33）；先發門將未確認，以出賽最多門將估算（主 SV% 0.890 vs 客 0.918），星度上限 2 顆；場均淨勝球差 +0.31；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +11.2%",
+      "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
+    },
+    {
+      "game_id": "nhl-2026020572",
+      "game_date": "2026-12-19",
+      "away_team": "Kings",
+      "home_team": "Blue Jackets",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Blue Jackets",
+      "home_win_probability": 0.5635,
+      "away_win_probability": 0.4365,
+      "predicted_win_probability": 0.5635,
+      "expected_score_ref": {
+        "home_goals_ref": 3.09,
+        "away_goals_ref": 2.92,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.9,
+        "away_decimal_odds": 1.93,
+        "overround": 0.0445,
+        "fair_home_prob": 0.5039,
+        "fair_away_prob": 0.4961,
+        "model_edge": 0.0596
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Cam Talbot",
+          "away_goalie_name": "Darcy Kuemper",
+          "home_sv_pct": 0.897751,
+          "away_sv_pct": 0.8879,
+          "home_gaa": 2.76171,
+          "away_gaa": 3.167907,
+          "logit_contribution": 0.3258
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 2.636,
+          "home_ga_per_game": 3.212,
+          "away_gf_per_game": 2.938,
+          "away_ga_per_game": 3.219,
+          "logit_contribution": -0.1328
+        },
+        "home_away_records": {
+          "home_win_pct": 0.454545,
+          "away_win_pct": 0.4375,
+          "logit_contribution": 0.0187
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.6,
+          "away_recent_10_pts_pct": 0.6,
+          "logit_contribution": 0.0
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 1.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.49）；先發門將未確認，以出賽最多門將估算（主 SV% 0.898 vs 客 0.888），星度上限 2 顆；場均淨勝球差 -0.30；近 10 場走勢差 +0.000；相對去水市場機率具正向邊際 +6.0%",
+      "missing_fields": [],
+      "recommendation": "訊號偏弱，謹慎參考"
+    },
+    {
+      "game_id": "nhl-2026020573",
+      "game_date": "2026-12-19",
+      "away_team": "Canadiens",
+      "home_team": "Wild",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "home",
+      "predicted_team": "Wild",
+      "home_win_probability": 0.6442,
+      "away_win_probability": 0.3558,
+      "predicted_win_probability": 0.6442,
+      "expected_score_ref": {
+        "home_goals_ref": 3.29,
+        "away_goals_ref": 2.47,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 1.675,
+        "away_decimal_odds": 2.275,
+        "overround": 0.0366,
+        "fair_home_prob": 0.5759,
+        "fair_away_prob": 0.4241,
+        "model_edge": 0.0683
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Jesper Wallstedt",
+          "away_goalie_name": "Jacob Fowler",
+          "home_sv_pct": 0.910172,
+          "away_sv_pct": 0.906736,
+          "home_gaa": 2.271504,
+          "away_gaa": 2.552823,
+          "logit_contribution": 0.1444
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.486,
+          "home_ga_per_game": 2.541,
+          "away_gf_per_game": 2.889,
+          "away_ga_per_game": 3.0,
+          "logit_contribution": 0.4752
+        },
+        "home_away_records": {
+          "home_win_pct": 0.648649,
+          "away_win_pct": 0.472222,
+          "logit_contribution": 0.1941
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.65,
+          "away_recent_10_pts_pct": 0.45,
+          "logit_contribution": 0.15
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 0.0,
+          "away_rest_days": 0.0,
+          "home_is_b2b": true,
+          "away_is_b2b": true,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.69）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.907），星度上限 2 顆；場均淨勝球差 +1.06；近 10 場走勢差 +0.200；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +6.8%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "missing_fields": [],
+      "recommendation": "謹慎參考（先發門將未確認）"
+    },
+    {
+      "game_id": "nhl-2026020574",
+      "game_date": "2026-12-19",
+      "away_team": "Stars",
+      "home_team": "Jets",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "away",
+      "predicted_team": "Stars",
+      "home_win_probability": 0.4292,
+      "away_win_probability": 0.5708,
+      "predicted_win_probability": 0.5708,
+      "expected_score_ref": {
+        "home_goals_ref": 2.85,
+        "away_goals_ref": 3.03,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 2.2,
+        "away_decimal_odds": 1.705,
+        "overround": 0.0411,
+        "fair_home_prob": 0.4366,
+        "fair_away_prob": 0.5634,
+        "model_edge": 0.0074
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Stuart Skinner",
+          "away_goalie_name": "Jake Oettinger",
+          "home_sv_pct": 0.891026,
+          "away_sv_pct": 0.908163,
+          "home_gaa": 3.122568,
+          "away_gaa": 2.130785,
+          "logit_contribution": -0.6295
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 3.083,
+          "home_ga_per_game": 3.167,
+          "away_gf_per_game": 3.061,
+          "away_ga_per_game": 2.667,
+          "logit_contribution": -0.2151
+        },
+        "home_away_records": {
+          "home_win_pct": 0.472222,
+          "away_win_pct": 0.606061,
+          "logit_contribution": -0.1472
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.45,
+          "away_recent_10_pts_pct": 0.5,
+          "logit_contribution": -0.0375
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 2.0,
+          "away_rest_days": 1.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.04
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.43）；先發門將未確認，以出賽最多門將估算（主 SV% 0.891 vs 客 0.908），星度上限 2 顆；場均淨勝球差 -0.48；近 10 場走勢差 -0.050",
+      "missing_fields": [],
+      "recommendation": "訊號偏弱，謹慎參考"
+    },
+    {
+      "game_id": "nhl-2026020575",
+      "game_date": "2026-12-19",
+      "away_team": "Sharks",
+      "home_team": "Canucks",
+      "primary_kpi": "winner_accuracy",
+      "predicted_winner": "away",
+      "predicted_team": "Sharks",
+      "home_win_probability": 0.3945,
+      "away_win_probability": 0.6055,
+      "predicted_win_probability": 0.6055,
+      "expected_score_ref": {
+        "home_goals_ref": 3.4,
+        "away_goals_ref": 3.66,
+        "is_primary_kpi": false,
+        "note": "比分僅供參考，主 KPI 為勝負準確率"
+      },
+      "market_reference": {
+        "home_decimal_odds": 2.4,
+        "away_decimal_odds": 1.615,
+        "overround": 0.0359,
+        "fair_home_prob": 0.4022,
+        "fair_away_prob": 0.5978,
+        "model_edge": 0.0077
+      },
+      "features": {
+        "starting_goalies": {
+          "goalie_confirmed": false,
+          "goalie_source": "most_started_fallback",
+          "home_goalie_name": "Leevi Meriläinen",
+          "away_goalie_name": "Yaroslav Askarov",
+          "home_sv_pct": 0.876259,
+          "away_sv_pct": 0.886612,
+          "home_gaa": 3.755732,
+          "away_gaa": 3.359304,
+          "logit_contribution": -0.3357
+        },
+        "team_offense_defense": {
+          "home_gf_per_game": 2.595,
+          "home_ga_per_game": 4.378,
+          "away_gf_per_game": 2.895,
+          "away_ga_per_game": 3.816,
+          "logit_contribution": -0.3879
+        },
+        "home_away_records": {
+          "home_win_pct": 0.189189,
+          "away_win_pct": 0.447368,
+          "logit_contribution": -0.284
+        },
+        "recent_form": {
+          "home_recent_10_pts_pct": 0.15,
+          "away_recent_10_pts_pct": 0.55,
+          "logit_contribution": -0.3
+        },
+        "rest_and_b2b": {
+          "home_rest_days": 2.0,
+          "away_rest_days": 2.0,
+          "home_is_b2b": false,
+          "away_is_b2b": false,
+          "logit_contribution": 0.0
+        }
+      },
+      "data_status": "ok",
+      "confidence_stars": 2,
+      "stars_label": "★★☆☆☆",
+      "confidence_reason": "欄位完整（基準強度 0.51）；先發門將未確認，以出賽最多門將估算（主 SV% 0.876 vs 客 0.887），星度上限 2 顆；場均淨勝球差 -0.86；近 10 場走勢差 -0.400",
+      "missing_fields": [],
+      "recommendation": "訊號偏弱，謹慎參考"
     }
   ]
 }
