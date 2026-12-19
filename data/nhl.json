@@ -3,8 +3,8 @@
   "target": "nhl",
   "league": "NHL",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-18T11:37:48+00:00",
-  "updated_at_taipei": "2026-12-18T19:37:48+08:00",
+  "updated_at_utc": "2026-12-19T01:07:38+00:00",
+  "updated_at_taipei": "2026-12-19T09:07:38+08:00",
   "target_date": "2026-12-18",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -43,24 +43,26 @@
     "odds_feed": {
       "enabled": true,
       "status": "ok",
-      "matched_events": 8,
-      "matched_games": 8
+      "matched_events": 16,
+      "matched_games": 7
     },
     "games_found": 8
   },
   "season_status": null,
-  "data_status": "ok",
+  "data_status": "partial",
   "confidence_stars": 1,
   "stars_label": "★☆☆☆☆",
-  "confidence_reason": "欄位完整（基準強度 0.30）；當日共 8 場賽事，所有關鍵與次要特徵齊全（平均星度 1.38）",
-  "missing_fields": [],
-  "recommendation": "訊號不足，建議跳過",
+  "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 8 場（完整 7 場、部分缺漏 1 場、資料不足 0 場）",
+  "missing_fields": [
+    "market_odds"
+  ],
+  "recommendation": "建議跳過或極度保守參考",
   "evaluation_summary": {
     "primary_kpi": "winner_accuracy",
-    "total_evaluated": 68,
+    "total_evaluated": 69,
     "correct_picks": 37,
-    "winner_accuracy": 0.5441,
-    "brier_score": 0.2564,
+    "winner_accuracy": 0.5362,
+    "brier_score": 0.2598,
     "by_confidence_stars": {
       "1": {
         "total": 12,
@@ -73,9 +75,9 @@
         "accuracy": 0.4565
       },
       "3": {
-        "total": 10,
+        "total": 11,
         "correct": 8,
-        "accuracy": 0.8
+        "accuracy": 0.7273
       }
     }
   },
@@ -88,51 +90,46 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Senators",
-      "home_win_probability": 0.8159,
-      "away_win_probability": 0.1841,
-      "predicted_win_probability": 0.8159,
+      "home_win_probability": 0.7007,
+      "away_win_probability": 0.2993,
+      "predicted_win_probability": 0.7007,
       "expected_score_ref": {
-        "home_goals_ref": 3.78,
-        "away_goals_ref": 2.22,
+        "home_goals_ref": 3.48,
+        "away_goals_ref": 2.3,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.29,
-        "away_decimal_odds": 3.8,
-        "overround": 0.0384,
-        "fair_home_prob": 0.7466,
-        "fair_away_prob": 0.2534,
-        "model_edge": 0.0693
+        "model_edge": null
       },
       "features": {
         "starting_goalies": {
-          "goalie_confirmed": false,
-          "goalie_source": "most_started_fallback",
+          "goalie_confirmed": true,
+          "goalie_source": "confirmed",
           "home_goalie_name": "Linus Ullmark",
-          "away_goalie_name": "Spencer Knight",
-          "home_sv_pct": 0.93159,
-          "away_sv_pct": 0.883941,
-          "home_gaa": 1.658919,
-          "away_gaa": 3.538407,
-          "logit_contribution": 1.5571
+          "away_goalie_name": "Drew Commesso",
+          "home_sv_pct": 0.927757,
+          "away_sv_pct": 0.916667,
+          "home_gaa": 1.768287,
+          "away_gaa": 2.27632,
+          "logit_contribution": 0.3779
         },
         "team_offense_defense": {
-          "home_gf_per_game": 3.222,
-          "home_ga_per_game": 2.694,
-          "away_gf_per_game": 2.441,
-          "away_ga_per_game": 3.882,
-          "logit_contribution": 0.8861
+          "home_gf_per_game": 3.162,
+          "home_ga_per_game": 2.757,
+          "away_gf_per_game": 2.514,
+          "away_ga_per_game": 3.8,
+          "logit_contribution": 0.7609
         },
         "home_away_records": {
-          "home_win_pct": 0.611111,
-          "away_win_pct": 0.352941,
-          "logit_contribution": 0.284
+          "home_win_pct": 0.594595,
+          "away_win_pct": 0.371429,
+          "logit_contribution": 0.2455
         },
         "recent_form": {
-          "home_recent_10_pts_pct": 0.7,
+          "home_recent_10_pts_pct": 0.6,
           "away_recent_10_pts_pct": 0.4,
-          "logit_contribution": 0.225
+          "logit_contribution": 0.15
         },
         "rest_and_b2b": {
           "home_rest_days": 2.0,
@@ -142,12 +139,19 @@
           "logit_contribution": 0.0
         }
       },
-      "data_status": "ok",
-      "confidence_stars": 2,
-      "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.932 vs 客 0.884），星度上限 2 顆；場均淨勝球差 +1.97；近 10 場走勢差 +0.300；相對去水市場機率具正向邊際 +6.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
-      "missing_fields": [],
-      "recommendation": "謹慎參考（先發門將未確認）"
+      "data_status": "partial",
+      "confidence_stars": 3,
+      "stars_label": "★★★☆☆",
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.38（主 SV% 0.928 vs 客 0.917）；場均淨勝球差 +1.69；近 10 場走勢差 +0.200",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "謹慎參考",
+      "actual_winner": "away",
+      "actual_winner_team": "Blackhawks",
+      "actual_home_score": 1,
+      "actual_away_score": 5,
+      "is_correct": false
     },
     {
       "game_id": "nhl-2026020561",
@@ -167,12 +171,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.93,
-        "away_decimal_odds": 1.91,
-        "overround": 0.0417,
-        "fair_home_prob": 0.4974,
-        "fair_away_prob": 0.5026,
-        "model_edge": 0.0133
+        "home_decimal_odds": 2.0,
+        "away_decimal_odds": 1.8,
+        "overround": 0.0556,
+        "fair_home_prob": 0.4737,
+        "fair_away_prob": 0.5263,
+        "model_edge": 0.037
       },
       "features": {
         "starting_goalies": {
@@ -214,7 +218,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.28）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.40；近 10 場走勢差 +0.050",
+      "confidence_reason": "欄位完整（基準強度 0.36）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.40；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +3.7%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -236,12 +240,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.61,
-        "away_decimal_odds": 2.4,
-        "overround": 0.0378,
-        "fair_home_prob": 0.5985,
-        "fair_away_prob": 0.4015,
-        "model_edge": 0.0653
+        "home_decimal_odds": 1.7,
+        "away_decimal_odds": 2.1,
+        "overround": 0.0644,
+        "fair_home_prob": 0.5526,
+        "fair_away_prob": 0.4474,
+        "model_edge": 0.1112
       },
       "features": {
         "starting_goalies": {
@@ -283,7 +287,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +6.5%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +11.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
       "recommendation": "謹慎參考（先發門將未確認）"
     },
@@ -305,12 +309,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.55,
-        "overround": 0.0415,
-        "fair_home_prob": 0.6235,
-        "fair_away_prob": 0.3765,
-        "model_edge": 0.1377
+        "home_decimal_odds": 1.3,
+        "away_decimal_odds": 3.4,
+        "overround": 0.0633,
+        "fair_home_prob": 0.7234,
+        "fair_away_prob": 0.2766,
+        "model_edge": 0.2376
       },
       "features": {
         "starting_goalies": {
@@ -352,7 +356,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.898），星度上限 2 顆；場均淨勝球差 -0.16；近 10 場走勢差 +0.150；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +13.8%",
+      "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.898），星度上限 2 顆；場均淨勝球差 -0.16；近 10 場走勢差 +0.150；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +23.8%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -375,11 +379,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 2.0,
-        "away_decimal_odds": 1.83,
-        "overround": 0.0464,
-        "fair_home_prob": 0.4778,
-        "fair_away_prob": 0.5222,
-        "model_edge": -0.0081
+        "away_decimal_odds": 1.8,
+        "overround": 0.0556,
+        "fair_home_prob": 0.4737,
+        "fair_away_prob": 0.5263,
+        "model_edge": -0.0122
       },
       "features": {
         "starting_goalies": {
@@ -443,12 +447,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.58,
-        "overround": 0.0369,
-        "fair_home_prob": 0.6262,
-        "fair_away_prob": 0.3738,
-        "model_edge": 0.159
+        "home_decimal_odds": 1.565,
+        "away_decimal_odds": 2.46,
+        "overround": 0.0455,
+        "fair_home_prob": 0.6112,
+        "fair_away_prob": 0.3888,
+        "model_edge": 0.174
       },
       "features": {
         "starting_goalies": {
@@ -490,7 +494,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.847），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +15.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.847），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +17.4%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
       "recommendation": "謹慎參考（先發門將未確認）"
     },
@@ -512,12 +516,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.05,
-        "away_decimal_odds": 1.81,
-        "overround": 0.0403,
-        "fair_home_prob": 0.4689,
-        "fair_away_prob": 0.5311,
-        "model_edge": 0.0017
+        "home_decimal_odds": 2.06,
+        "away_decimal_odds": 1.8,
+        "overround": 0.041,
+        "fair_home_prob": 0.4663,
+        "fair_away_prob": 0.5337,
+        "model_edge": -0.0009
       },
       "features": {
         "starting_goalies": {
@@ -581,12 +585,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.56,
-        "away_decimal_odds": 2.53,
-        "overround": 0.0363,
-        "fair_home_prob": 0.6186,
-        "fair_away_prob": 0.3814,
-        "model_edge": 0.1239
+        "home_decimal_odds": 1.57,
+        "away_decimal_odds": 2.48,
+        "overround": 0.0402,
+        "fair_home_prob": 0.6123,
+        "fair_away_prob": 0.3877,
+        "model_edge": 0.1176
       },
       "features": {
         "starting_goalies": {
@@ -628,7 +632,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.34）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +0.46；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +12.4%",
+      "confidence_reason": "欄位完整（基準強度 0.34）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +0.46；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +11.8%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     }
@@ -5983,11 +5987,11 @@
       },
       "market_reference": {
         "home_decimal_odds": 2.0,
-        "away_decimal_odds": 1.83,
-        "overround": 0.0464,
-        "fair_home_prob": 0.4778,
-        "fair_away_prob": 0.5222,
-        "model_edge": -0.0081
+        "away_decimal_odds": 1.8,
+        "overround": 0.0556,
+        "fair_home_prob": 0.4737,
+        "fair_away_prob": 0.5263,
+        "model_edge": -0.0122
       },
       "features": {
         "starting_goalies": {
@@ -6041,51 +6045,46 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Senators",
-      "home_win_probability": 0.8159,
-      "away_win_probability": 0.1841,
-      "predicted_win_probability": 0.8159,
+      "home_win_probability": 0.7007,
+      "away_win_probability": 0.2993,
+      "predicted_win_probability": 0.7007,
       "expected_score_ref": {
-        "home_goals_ref": 3.78,
-        "away_goals_ref": 2.22,
+        "home_goals_ref": 3.48,
+        "away_goals_ref": 2.3,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.29,
-        "away_decimal_odds": 3.8,
-        "overround": 0.0384,
-        "fair_home_prob": 0.7466,
-        "fair_away_prob": 0.2534,
-        "model_edge": 0.0693
+        "model_edge": null
       },
       "features": {
         "starting_goalies": {
-          "goalie_confirmed": false,
-          "goalie_source": "most_started_fallback",
+          "goalie_confirmed": true,
+          "goalie_source": "confirmed",
           "home_goalie_name": "Linus Ullmark",
-          "away_goalie_name": "Spencer Knight",
-          "home_sv_pct": 0.93159,
-          "away_sv_pct": 0.883941,
-          "home_gaa": 1.658919,
-          "away_gaa": 3.538407,
-          "logit_contribution": 1.5571
+          "away_goalie_name": "Drew Commesso",
+          "home_sv_pct": 0.927757,
+          "away_sv_pct": 0.916667,
+          "home_gaa": 1.768287,
+          "away_gaa": 2.27632,
+          "logit_contribution": 0.3779
         },
         "team_offense_defense": {
-          "home_gf_per_game": 3.222,
-          "home_ga_per_game": 2.694,
-          "away_gf_per_game": 2.441,
-          "away_ga_per_game": 3.882,
-          "logit_contribution": 0.8861
+          "home_gf_per_game": 3.162,
+          "home_ga_per_game": 2.757,
+          "away_gf_per_game": 2.514,
+          "away_ga_per_game": 3.8,
+          "logit_contribution": 0.7609
         },
         "home_away_records": {
-          "home_win_pct": 0.611111,
-          "away_win_pct": 0.352941,
-          "logit_contribution": 0.284
+          "home_win_pct": 0.594595,
+          "away_win_pct": 0.371429,
+          "logit_contribution": 0.2455
         },
         "recent_form": {
-          "home_recent_10_pts_pct": 0.7,
+          "home_recent_10_pts_pct": 0.6,
           "away_recent_10_pts_pct": 0.4,
-          "logit_contribution": 0.225
+          "logit_contribution": 0.15
         },
         "rest_and_b2b": {
           "home_rest_days": 2.0,
@@ -6095,12 +6094,19 @@
           "logit_contribution": 0.0
         }
       },
-      "data_status": "ok",
-      "confidence_stars": 2,
-      "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.932 vs 客 0.884），星度上限 2 顆；場均淨勝球差 +1.97；近 10 場走勢差 +0.300；相對去水市場機率具正向邊際 +6.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
-      "missing_fields": [],
-      "recommendation": "謹慎參考（先發門將未確認）"
+      "data_status": "partial",
+      "confidence_stars": 3,
+      "stars_label": "★★★☆☆",
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 +0.38（主 SV% 0.928 vs 客 0.917）；場均淨勝球差 +1.69；近 10 場走勢差 +0.200",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "謹慎參考",
+      "actual_winner": "away",
+      "actual_winner_team": "Blackhawks",
+      "actual_home_score": 1,
+      "actual_away_score": 5,
+      "is_correct": false
     },
     {
       "game_id": "nhl-2026020561",
@@ -6120,12 +6126,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.93,
-        "away_decimal_odds": 1.91,
-        "overround": 0.0417,
-        "fair_home_prob": 0.4974,
-        "fair_away_prob": 0.5026,
-        "model_edge": 0.0133
+        "home_decimal_odds": 2.0,
+        "away_decimal_odds": 1.8,
+        "overround": 0.0556,
+        "fair_home_prob": 0.4737,
+        "fair_away_prob": 0.5263,
+        "model_edge": 0.037
       },
       "features": {
         "starting_goalies": {
@@ -6167,7 +6173,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.28）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.40；近 10 場走勢差 +0.050",
+      "confidence_reason": "欄位完整（基準強度 0.36）；先發門將未確認，以出賽最多門將估算（主 SV% 0.903 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -0.40；近 10 場走勢差 +0.050；相對去水市場機率具正向邊際 +3.7%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -6189,12 +6195,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.61,
-        "away_decimal_odds": 2.4,
-        "overround": 0.0378,
-        "fair_home_prob": 0.5985,
-        "fair_away_prob": 0.4015,
-        "model_edge": 0.0653
+        "home_decimal_odds": 1.7,
+        "away_decimal_odds": 2.1,
+        "overround": 0.0644,
+        "fair_home_prob": 0.5526,
+        "fair_away_prob": 0.4474,
+        "model_edge": 0.1112
       },
       "features": {
         "starting_goalies": {
@@ -6236,7 +6242,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +6.5%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "confidence_reason": "欄位完整（基準強度 0.74）；先發門將未確認，以出賽最多門將估算（主 SV% 0.894 vs 客 0.861），星度上限 2 顆；場均淨勝球差 -0.06；近 10 場走勢差 +0.000；背靠背體能修正 +0.28（主 B2B=False vs 客 B2B=True）；相對去水市場機率具正向邊際 +11.1%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
       "recommendation": "謹慎參考（先發門將未確認）"
     },
@@ -6258,12 +6264,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.55,
-        "overround": 0.0415,
-        "fair_home_prob": 0.6235,
-        "fair_away_prob": 0.3765,
-        "model_edge": 0.1377
+        "home_decimal_odds": 1.3,
+        "away_decimal_odds": 3.4,
+        "overround": 0.0633,
+        "fair_home_prob": 0.7234,
+        "fair_away_prob": 0.2766,
+        "model_edge": 0.2376
       },
       "features": {
         "starting_goalies": {
@@ -6305,7 +6311,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.898），星度上限 2 顆；場均淨勝球差 -0.16；近 10 場走勢差 +0.150；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +13.8%",
+      "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.880 vs 客 0.898），星度上限 2 顆；場均淨勝球差 -0.16；近 10 場走勢差 +0.150；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +23.8%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -6327,12 +6333,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.58,
-        "overround": 0.0369,
-        "fair_home_prob": 0.6262,
-        "fair_away_prob": 0.3738,
-        "model_edge": 0.159
+        "home_decimal_odds": 1.565,
+        "away_decimal_odds": 2.46,
+        "overround": 0.0455,
+        "fair_home_prob": 0.6112,
+        "fair_away_prob": 0.3888,
+        "model_edge": 0.174
       },
       "features": {
         "starting_goalies": {
@@ -6374,7 +6380,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.847），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +15.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+      "confidence_reason": "欄位完整（基準強度 1.00）；先發門將未確認，以出賽最多門將估算（主 SV% 0.910 vs 客 0.847），星度上限 2 顆；場均淨勝球差 +0.97；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +17.4%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
       "missing_fields": [],
       "recommendation": "謹慎參考（先發門將未確認）"
     },
@@ -6396,12 +6402,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 2.05,
-        "away_decimal_odds": 1.81,
-        "overround": 0.0403,
-        "fair_home_prob": 0.4689,
-        "fair_away_prob": 0.5311,
-        "model_edge": 0.0017
+        "home_decimal_odds": 2.06,
+        "away_decimal_odds": 1.8,
+        "overround": 0.041,
+        "fair_home_prob": 0.4663,
+        "fair_away_prob": 0.5337,
+        "model_edge": -0.0009
       },
       "features": {
         "starting_goalies": {
@@ -6465,12 +6471,12 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.56,
-        "away_decimal_odds": 2.53,
-        "overround": 0.0363,
-        "fair_home_prob": 0.6186,
-        "fair_away_prob": 0.3814,
-        "model_edge": 0.1239
+        "home_decimal_odds": 1.57,
+        "away_decimal_odds": 2.48,
+        "overround": 0.0402,
+        "fair_home_prob": 0.6123,
+        "fair_away_prob": 0.3877,
+        "model_edge": 0.1176
       },
       "features": {
         "starting_goalies": {
@@ -6512,7 +6518,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.34）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +0.46；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +12.4%",
+      "confidence_reason": "欄位完整（基準強度 0.34）；先發門將未確認，以出賽最多門將估算（主 SV% 0.883 vs 客 0.917），星度上限 2 顆；場均淨勝球差 +0.46；近 10 場走勢差 +0.250；相對去水市場機率具正向邊際 +11.8%",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     }
