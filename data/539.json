@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "target": "539",
   "game_name": "今彩539",
-  "updated_at_utc": "2026-12-20T11:37:39+00:00",
-  "updated_at_taipei": "2026-12-20T19:37:39+08:00",
-  "target_date": "2026-12-20",
+  "updated_at_utc": "2026-12-21T01:07:24+00:00",
+  "updated_at_taipei": "2026-12-21T09:07:24+08:00",
+  "target_date": "2026-12-21",
   "fetch_status": {
     "mode": "live_fetch",
-    "target_date": "2026-12-20",
+    "target_date": "2026-12-21",
     "error": null,
     "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
     "fetched_count": 0,
@@ -3081,7 +3081,7 @@
     },
     "ledger_summary": {
       "settled_draws": 7,
-      "pending_draws": 0,
+      "pending_draws": 1,
       "cumulative_stake_twd": 1750,
       "cumulative_payout_twd": 200,
       "cumulative_net_twd": -1550,
@@ -4250,6 +4250,63 @@
       "stake_twd": 250,
       "payout_twd": 100,
       "net_twd": -150
+    },
+    {
+      "issued_date": "2026-12-21",
+      "base_latest_period": "115000306",
+      "tickets": [
+        {
+          "ticket_index": 1,
+          "numbers": [
+            2,
+            7,
+            20,
+            28,
+            39
+          ]
+        },
+        {
+          "ticket_index": 2,
+          "numbers": [
+            2,
+            15,
+            28,
+            30,
+            31
+          ]
+        },
+        {
+          "ticket_index": 3,
+          "numbers": [
+            2,
+            7,
+            30,
+            31,
+            39
+          ]
+        },
+        {
+          "ticket_index": 4,
+          "numbers": [
+            2,
+            15,
+            20,
+            30,
+            39
+          ]
+        },
+        {
+          "ticket_index": 5,
+          "numbers": [
+            2,
+            15,
+            28,
+            31,
+            39
+          ]
+        }
+      ],
+      "settled": false
     }
   ],
   "historical_draws": [
