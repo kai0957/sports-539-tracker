@@ -3,8 +3,8 @@
   "target": "nhl",
   "league": "NHL",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-24T11:37:43+00:00",
-  "updated_at_taipei": "2026-12-24T19:37:43+08:00",
+  "updated_at_utc": "2026-12-25T01:07:29+00:00",
+  "updated_at_taipei": "2026-12-25T09:07:29+08:00",
   "target_date": "2026-12-24",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
