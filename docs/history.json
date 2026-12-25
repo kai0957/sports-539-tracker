@@ -1,10 +1,10 @@
 {
   "schema_version": "1.1",
   "file_role": "reconciliation_history",
-  "generated_at_taipei": "2026-12-25T09:07:29+08:00",
+  "generated_at_taipei": "2026-12-25T19:37:45+08:00",
   "targets": {
     "539": {
-      "updated_at_taipei": "2026-12-25T09:07:28+08:00",
+      "updated_at_taipei": "2026-12-25T19:37:41+08:00",
       "live_reconciliation_summary": {
         "total_settled_draws": 13,
         "pending_draws": 1,
@@ -4781,7 +4781,7 @@
       }
     },
     "mlb": {
-      "updated_at_taipei": "2026-12-25T09:07:28+08:00",
+      "updated_at_taipei": "2026-12-25T19:37:41+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 0,
@@ -4814,7 +4814,7 @@
       "settled_games": []
     },
     "nba": {
-      "updated_at_taipei": "2026-12-25T09:07:29+08:00",
+      "updated_at_taipei": "2026-12-25T19:37:45+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 113,
@@ -5302,7 +5302,7 @@
       ]
     },
     "nhl": {
-      "updated_at_taipei": "2026-12-25T09:07:29+08:00",
+      "updated_at_taipei": "2026-12-25T19:37:45+08:00",
       "evaluation_summary": {
         "primary_kpi": "winner_accuracy",
         "total_evaluated": 110,
