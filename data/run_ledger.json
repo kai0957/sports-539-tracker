@@ -624,6 +624,30 @@
       "delivered_at": "2026-12-27T09:07:24+08:00",
       "data_generated_at": "2026-12-27T09:07:37+08:00",
       "reason": null
+    },
+    "2026-12-28-morning": {
+      "slot_id": "2026-12-28-morning",
+      "due_at": "2026-12-28T09:07:00+08:00",
+      "deadline_at": "2026-12-28T18:00:00+08:00",
+      "status": "delivered",
+      "late": false,
+      "attempts": [
+        {
+          "at": "2026-12-28T09:07:22+08:00",
+          "trigger": "workflow_dispatch",
+          "targets": {
+            "539": "ok",
+            "mlb": "insufficient_data",
+            "nba": "partial",
+            "nhl": "partial"
+          },
+          "error": "mlb: MLB 休季中（11–2 月無例行賽）",
+          "outcome": "delivered"
+        }
+      ],
+      "delivered_at": "2026-12-28T09:07:22+08:00",
+      "data_generated_at": "2026-12-28T09:07:37+08:00",
+      "reason": null
     }
   }
 }

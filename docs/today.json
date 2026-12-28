@@ -1,15 +1,15 @@
 {
   "schema_version": "1.1",
   "file_role": "today_predictions",
-  "generated_at_taipei": "2026-12-27T19:37:53+08:00",
-  "slot_id": "2026-12-27-evening",
-  "delivered_at_taipei": "2026-12-27T19:37:34+08:00",
+  "generated_at_taipei": "2026-12-28T09:07:37+08:00",
+  "slot_id": "2026-12-28-morning",
+  "delivered_at_taipei": "2026-12-28T09:07:22+08:00",
   "late": false,
   "missed_slots": [],
   "targets": {
     "539": {
-      "target_date": "2026-12-27",
-      "updated_at_taipei": "2026-12-27T19:37:40+08:00",
+      "target_date": "2026-12-28",
+      "updated_at_taipei": "2026-12-28T09:07:27+08:00",
       "data_status": "ok",
       "is_stale": false,
       "live_fetch_failed": false,
@@ -396,7 +396,7 @@
         },
         "ledger_summary": {
           "settled_draws": 13,
-          "pending_draws": 0,
+          "pending_draws": 1,
           "cumulative_stake_twd": 3250,
           "cumulative_payout_twd": 450,
           "cumulative_net_twd": -2800,
@@ -644,7 +644,7 @@
     },
     "mlb": {
       "target_date": "2026-12-27",
-      "updated_at_taipei": "2026-12-27T19:37:40+08:00",
+      "updated_at_taipei": "2026-12-28T09:07:28+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": "休季",
       "skipped_count": 0,
@@ -669,16 +669,18 @@
     },
     "nba": {
       "target_date": "2026-12-27",
-      "updated_at_taipei": "2026-12-27T19:37:49+08:00",
+      "updated_at_taipei": "2026-12-28T09:07:32+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
-      "data_status": "ok",
+      "data_status": "partial",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.52）；當日共 12 場賽事，所有關鍵與次要特徵齊全（平均星度 2.83）",
-      "missing_fields": [],
-      "recommendation": "訊號偏弱，謹慎參考",
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 12 場（完整 10 場、部分缺漏 2 場、資料不足 0 場）",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "建議跳過或極度保守參考",
       "carried_over": false,
       "carried_over_source_target_date": null,
       "carried_over_from_updated_at_taipei": null,
@@ -693,21 +695,23 @@
           "home_team_en": "Houston Rockets",
           "predicted_winner": "home",
           "predicted_team": "休士頓火箭",
-          "predicted_win_probability": 0.7731,
-          "model_edge": -0.1019,
+          "predicted_win_probability": 0.7611,
+          "model_edge": null,
           "expected_score_ref": {
-            "home_points_ref": 115.7,
-            "away_points_ref": 104.8,
+            "home_points_ref": 115.6,
+            "away_points_ref": 105.1,
             "projected_pace_ref": 99.1,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
-          "confidence_stars": 4,
-          "stars_label": "★★★★☆",
-          "confidence_reason": "欄位完整（基準強度 0.81）；攻防淨效率差 +6.7（平均節奏 99.1）；體能/背靠背修正 +0.16（主休 3 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +7.5 分；低於去水市場機率 -10.2%，已保守降權",
-          "missing_fields": [],
-          "recommendation": "基準訊號較明確，可列為優先參考"
+          "data_status": "partial",
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 +5.4（平均節奏 99.1）；體能/背靠背修正 +0.16（主休 3 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +8.0 分",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "謹慎參考"
         },
         {
           "game_id": "nba-401910196",
@@ -718,19 +722,19 @@
           "home_team_en": "Cleveland Cavaliers",
           "predicted_winner": "home",
           "predicted_team": "克里夫蘭騎士",
-          "predicted_win_probability": 0.724,
-          "model_edge": -0.0822,
+          "predicted_win_probability": 0.7278,
+          "model_edge": -0.2406,
           "expected_score_ref": {
             "home_points_ref": 114.0,
-            "away_points_ref": 104.8,
-            "projected_pace_ref": 100.3,
+            "away_points_ref": 104.6,
+            "projected_pace_ref": 100.4,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
           "confidence_stars": 3,
           "stars_label": "★★★☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.69）；攻防淨效率差 +4.2（平均節奏 100.3）；體能/背靠背修正 +0.46（主休 3 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +3.2 分；低於去水市場機率 -8.2%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.70）；攻防淨效率差 +4.2（平均節奏 100.4）；體能/背靠背修正 +0.46（主休 3 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +3.6 分；低於去水市場機率 -24.1%，已保守降權",
           "missing_fields": [],
           "recommendation": "基準訊號中等，可參考"
         },
@@ -743,19 +747,19 @@
           "home_team_en": "Miami Heat",
           "predicted_winner": "home",
           "predicted_team": "邁阿密熱火",
-          "predicted_win_probability": 0.733,
-          "model_edge": -0.0297,
+          "predicted_win_probability": 0.7731,
+          "model_edge": 0.7221,
           "expected_score_ref": {
             "home_points_ref": 114.5,
-            "away_points_ref": 105.1,
-            "projected_pace_ref": 100.1,
+            "away_points_ref": 102.5,
+            "projected_pace_ref": 100.0,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 4,
-          "stars_label": "★★★★☆",
-          "confidence_reason": "欄位完整（基準強度 0.83）；攻防淨效率差 +3.9（平均節奏 100.1）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +3.7 分",
+          "confidence_stars": 5,
+          "stars_label": "★★★★★",
+          "confidence_reason": "欄位完整（基準強度 1.00）；攻防淨效率差 +3.9（平均節奏 100.0）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +8.0 分；相對去水市場機率具正向邊際 +72.2%",
           "missing_fields": [],
           "recommendation": "基準訊號較明確，可列為優先參考"
         },
@@ -768,21 +772,21 @@
           "home_team_en": "New York Knicks",
           "predicted_winner": "home",
           "predicted_team": "紐約尼克",
-          "predicted_win_probability": 0.6585,
-          "model_edge": -0.1493,
+          "predicted_win_probability": 0.6828,
+          "model_edge": -0.2103,
           "expected_score_ref": {
-            "home_points_ref": 108.8,
+            "home_points_ref": 110.2,
             "away_points_ref": 103.3,
             "projected_pace_ref": 98.6,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.53）；攻防淨效率差 +6.0（平均節奏 98.6）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 -4.4 分；低於去水市場機率 -14.9%，已保守降權",
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.59）；攻防淨效率差 +6.0（平均節奏 98.6）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 -2.2 分；低於去水市場機率 -21.0%，已保守降權",
           "missing_fields": [],
-          "recommendation": "訊號偏弱，謹慎參考"
+          "recommendation": "基準訊號中等，可參考"
         },
         {
           "game_id": "nba-401910199",
@@ -793,8 +797,8 @@
           "home_team_en": "Orlando Magic",
           "predicted_winner": "home",
           "predicted_team": "奧蘭多魔術",
-          "predicted_win_probability": 0.7089,
-          "model_edge": -0.0084,
+          "predicted_win_probability": 0.7085,
+          "model_edge": null,
           "expected_score_ref": {
             "home_points_ref": 108.9,
             "away_points_ref": 102.5,
@@ -802,12 +806,14 @@
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
-          "confidence_stars": 4,
-          "stars_label": "★★★★☆",
-          "confidence_reason": "欄位完整（基準強度 0.77）；攻防淨效率差 +11.3（平均節奏 99.3）；體能/背靠背修正 -0.46（主休 0 天 B2B=True vs 客休 3 天 B2B=False）；傷兵影響淨差 +0.0 分",
-          "missing_fields": [],
-          "recommendation": "基準訊號較明確，可列為優先參考"
+          "data_status": "partial",
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；攻防淨效率差 +11.3（平均節奏 99.3）；體能/背靠背修正 -0.46（主休 0 天 B2B=True vs 客休 3 天 B2B=False）；傷兵影響淨差 +0.0 分",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "謹慎參考"
         },
         {
           "game_id": "nba-401910200",
@@ -818,21 +824,21 @@
           "home_team_en": "Sacramento Kings",
           "predicted_winner": "home",
           "predicted_team": "沙加緬度國王",
-          "predicted_win_probability": 0.5332,
-          "model_edge": 0.081,
+          "predicted_win_probability": 0.5395,
+          "model_edge": 0.0674,
           "expected_score_ref": {
             "home_points_ref": 109.6,
-            "away_points_ref": 107.4,
+            "away_points_ref": 107.1,
             "projected_pace_ref": 101.7,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.41）；攻防淨效率差 -6.0（平均節奏 101.7）；體能/背靠背修正 +0.46（主休 3 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +8.1%",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.43）；攻防淨效率差 -6.0（平均節奏 101.7）；體能/背靠背修正 +0.46（主休 3 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.5 分；相對去水市場機率具正向邊際 +6.7%",
           "missing_fields": [],
-          "recommendation": "訊號不足，建議跳過"
+          "recommendation": "訊號偏弱，謹慎參考"
         },
         {
           "game_id": "nba-401910201",
@@ -843,21 +849,21 @@
           "home_team_en": "Detroit Pistons",
           "predicted_winner": "home",
           "predicted_team": "底特律活塞",
-          "predicted_win_probability": 0.5877,
-          "model_edge": 0.0069,
+          "predicted_win_probability": 0.5937,
+          "model_edge": -0.3246,
           "expected_score_ref": {
-            "home_points_ref": 106.2,
-            "away_points_ref": 102.9,
-            "projected_pace_ref": 100.3,
+            "home_points_ref": 105.6,
+            "away_points_ref": 102.1,
+            "projected_pace_ref": 100.5,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.47）；攻防淨效率差 +1.1（平均節奏 100.3）；體能/背靠背修正 +0.00（主休 0 天 B2B=True vs 客休 0 天 B2B=True）；傷兵影響淨差 -0.5 分",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.36）；攻防淨效率差 +1.1（平均節奏 100.5）；體能/背靠背修正 +0.00（主休 0 天 B2B=True vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.0 分；低於去水市場機率 -32.5%，已保守降權",
           "missing_fields": [],
-          "recommendation": "訊號偏弱，謹慎參考"
+          "recommendation": "訊號不足，建議跳過"
         },
         {
           "game_id": "nba-401910202",
@@ -868,19 +874,19 @@
           "home_team_en": "San Antonio Spurs",
           "predicted_winner": "home",
           "predicted_team": "聖安東尼奧馬刺",
-          "predicted_win_probability": 0.7345,
-          "model_edge": 0.0671,
+          "predicted_win_probability": 0.7306,
+          "model_edge": -0.2357,
           "expected_score_ref": {
-            "home_points_ref": 110.1,
+            "home_points_ref": 109.9,
             "away_points_ref": 101.1,
-            "projected_pace_ref": 101.9,
+            "projected_pace_ref": 101.7,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 5,
-          "stars_label": "★★★★★",
-          "confidence_reason": "欄位完整（基準強度 0.92）；攻防淨效率差 +7.1（平均節奏 101.9）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.4 分；相對去水市場機率具正向邊際 +6.7%",
+          "confidence_stars": 4,
+          "stars_label": "★★★★☆",
+          "confidence_reason": "欄位完整（基準強度 0.71）；攻防淨效率差 +7.1（平均節奏 101.7）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.0 分；低於去水市場機率 -23.6%，已保守降權",
           "missing_fields": [],
           "recommendation": "基準訊號較明確，可列為優先參考"
         },
@@ -893,11 +899,11 @@
           "home_team_en": "Denver Nuggets",
           "predicted_winner": "home",
           "predicted_team": "丹佛金塊",
-          "predicted_win_probability": 0.6325,
-          "model_edge": -0.1396,
+          "predicted_win_probability": 0.6383,
+          "model_edge": -0.172,
           "expected_score_ref": {
-            "home_points_ref": 111.7,
-            "away_points_ref": 106.6,
+            "home_points_ref": 111.1,
+            "away_points_ref": 105.8,
             "projected_pace_ref": 100.8,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
@@ -905,7 +911,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.46）；攻防淨效率差 +0.3（平均節奏 100.8）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 -0.5 分；低於去水市場機率 -14.0%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.48）；攻防淨效率差 +0.3（平均節奏 100.8）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.0 分；低於去水市場機率 -17.2%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
         },
@@ -918,21 +924,21 @@
           "home_team_en": "Golden State Warriors",
           "predicted_winner": "away",
           "predicted_team": "明尼蘇達灰狼",
-          "predicted_win_probability": 0.5495,
-          "model_edge": 0.0196,
+          "predicted_win_probability": 0.5493,
+          "model_edge": 0.0519,
           "expected_score_ref": {
             "home_points_ref": 107.6,
             "away_points_ref": 108.2,
-            "projected_pace_ref": 100.8,
+            "projected_pace_ref": 100.9,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 1,
-          "stars_label": "★☆☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.37）；攻防淨效率差 -7.3（平均節奏 100.8）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分",
+          "confidence_stars": 2,
+          "stars_label": "★★☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.45）；攻防淨效率差 -7.3（平均節奏 100.9）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 +0.0 分；相對去水市場機率具正向邊際 +5.2%",
           "missing_fields": [],
-          "recommendation": "訊號不足，建議跳過"
+          "recommendation": "訊號偏弱，謹慎參考"
         },
         {
           "game_id": "nba-401910205",
@@ -943,11 +949,11 @@
           "home_team_en": "LA Clippers",
           "predicted_winner": "away",
           "predicted_team": "費城76人",
-          "predicted_win_probability": 0.6462,
-          "model_edge": -0.1004,
+          "predicted_win_probability": 0.6312,
+          "model_edge": -0.1577,
           "expected_score_ref": {
-            "home_points_ref": 105.2,
-            "away_points_ref": 109.2,
+            "home_points_ref": 104.6,
+            "away_points_ref": 107.9,
             "projected_pace_ref": 99.9,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
@@ -955,7 +961,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.50）；攻防淨效率差 -6.6（平均節奏 99.9）；體能/背靠背修正 -0.38（主休 0 天 B2B=True vs 客休 1 天 B2B=False）；傷兵影響淨差 -2.7 分；低於去水市場機率 -10.0%，已保守降權",
+          "confidence_reason": "欄位完整（基準強度 0.46）；攻防淨效率差 -6.6（平均節奏 99.9）；體能/背靠背修正 -0.38（主休 0 天 B2B=True vs 客休 1 天 B2B=False）；傷兵影響淨差 -1.4 分；低於去水市場機率 -15.8%，已保守降權",
           "missing_fields": [],
           "recommendation": "訊號偏弱，謹慎參考"
         },
@@ -968,36 +974,38 @@
           "home_team_en": "Los Angeles Lakers",
           "predicted_winner": "home",
           "predicted_team": "洛杉磯湖人",
-          "predicted_win_probability": 0.664,
-          "model_edge": 0.1136,
+          "predicted_win_probability": 0.6194,
+          "model_edge": 0.1416,
           "expected_score_ref": {
-            "home_points_ref": 113.5,
+            "home_points_ref": 111.2,
             "away_points_ref": 105.8,
             "projected_pace_ref": 100.4,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 4,
-          "stars_label": "★★★★☆",
-          "confidence_reason": "欄位完整（基準強度 0.74）；攻防淨效率差 -3.4（平均節奏 100.4）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +7.0 分；相對去水市場機率具正向邊際 +11.4%",
+          "confidence_stars": 3,
+          "stars_label": "★★★☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.63）；攻防淨效率差 -3.3（平均節奏 100.4）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +3.1 分；相對去水市場機率具正向邊際 +14.2%",
           "missing_fields": [],
-          "recommendation": "基準訊號較明確，可列為優先參考"
+          "recommendation": "基準訊號中等，可參考"
         }
       ]
     },
     "nhl": {
       "target_date": "2026-12-27",
-      "updated_at_taipei": "2026-12-27T19:37:53+08:00",
+      "updated_at_taipei": "2026-12-28T09:07:37+08:00",
       "primary_kpi": "winner_accuracy",
       "season_status": null,
       "skipped_count": 0,
-      "data_status": "ok",
+      "data_status": "partial",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.33）；當日共 7 場賽事，所有關鍵與次要特徵齊全（平均星度 2.00）",
-      "missing_fields": [],
-      "recommendation": "訊號不足，建議跳過",
+      "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；共 7 場（完整 5 場、部分缺漏 2 場、資料不足 0 場）",
+      "missing_fields": [
+        "market_odds"
+      ],
+      "recommendation": "建議跳過或極度保守參考",
       "carried_over": false,
       "carried_over_source_target_date": null,
       "carried_over_from_updated_at_taipei": null,
@@ -1012,20 +1020,22 @@
           "home_team_en": "Blackhawks",
           "predicted_winner": "away",
           "predicted_team": "費城飛人",
-          "predicted_win_probability": 0.5748,
-          "model_edge": -0.0075,
+          "predicted_win_probability": 0.5619,
+          "model_edge": null,
           "expected_score_ref": {
             "home_goals_ref": 2.95,
-            "away_goals_ref": 3.29,
+            "away_goals_ref": 3.21,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.44）；先發門將未確認，以出賽最多門將估算（主 SV% 0.884 vs 客 0.895），星度上限 2 顆；場均淨勝球差 -0.95；近 10 場走勢差 -0.250",
-          "missing_fields": [],
-          "recommendation": "訊號偏弱，謹慎參考"
+          "data_status": "partial",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將評分差 -0.36（主 SV% 0.886 vs 客 0.896）；場均淨勝球差 -0.82；近 10 場走勢差 -0.250",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "建議跳過或極度保守參考"
         },
         {
           "game_id": "nhl-2026020614",
@@ -1036,20 +1046,22 @@
           "home_team_en": "Blues",
           "predicted_winner": "home",
           "predicted_team": "聖路易藍調",
-          "predicted_win_probability": 0.639,
-          "model_edge": 0.0964,
+          "predicted_win_probability": 0.6134,
+          "model_edge": null,
           "expected_score_ref": {
-            "home_goals_ref": 3.34,
-            "away_goals_ref": 2.79,
+            "home_goals_ref": 3.31,
+            "away_goals_ref": 2.82,
             "is_primary_kpi": false,
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
-          "data_status": "ok",
+          "data_status": "partial",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.68）；先發門將未確認，以出賽最多門將估算（主 SV% 0.920 vs 客 0.901），星度上限 2 顆；場均淨勝球差 +0.47；近 10 場走勢差 +0.150；相對去水市場機率具正向邊際 +9.6%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
-          "missing_fields": [],
-          "recommendation": "謹慎參考（先發門將未確認）"
+          "confidence_reason": "資料不完整（上限壓低至 3 顆星）；缺漏欄位：market_odds；先發門將未確認，以出賽最多門將估算（主 SV% 0.918 vs 客 0.901），星度上限 2 顆；場均淨勝球差 +0.36；近 10 場走勢差 +0.000",
+          "missing_fields": [
+            "market_odds"
+          ],
+          "recommendation": "建議跳過或極度保守參考"
         },
         {
           "game_id": "nhl-2026020613",
@@ -1061,7 +1073,7 @@
           "predicted_winner": "away",
           "predicted_team": "艾德蒙頓油人",
           "predicted_win_probability": 0.6941,
-          "model_edge": 0.0891,
+          "model_edge": 0.1316,
           "expected_score_ref": {
             "home_goals_ref": 2.8,
             "away_goals_ref": 3.44,
@@ -1071,7 +1083,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.82）；先發門將未確認，以出賽最多門將估算（主 SV% 0.884 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -1.41；近 10 場走勢差 -0.300；背靠背體能修正 -0.32（主 B2B=True vs 客 B2B=False）；相對去水市場機率具正向邊際 +8.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.82）；先發門將未確認，以出賽最多門將估算（主 SV% 0.884 vs 客 0.907），星度上限 2 顆；場均淨勝球差 -1.41；近 10 場走勢差 -0.300；背靠背體能修正 -0.32（主 B2B=True vs 客 B2B=False）；相對去水市場機率具正向邊際 +13.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
@@ -1085,7 +1097,7 @@
           "predicted_winner": "away",
           "predicted_team": "達拉斯星辰",
           "predicted_win_probability": 0.5479,
-          "model_edge": 0.0374,
+          "model_edge": 0.0111,
           "expected_score_ref": {
             "home_goals_ref": 2.79,
             "away_goals_ref": 2.89,
@@ -1093,11 +1105,11 @@
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.45）；先發門將未確認，以出賽最多門將估算（主 SV% 0.907 vs 客 0.908），星度上限 2 顆；場均淨勝球差 -0.52；近 10 場走勢差 +0.050；背靠背體能修正 -0.32（主 B2B=True vs 客 B2B=False）；相對去水市場機率具正向邊際 +3.7%",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.37）；先發門將未確認，以出賽最多門將估算（主 SV% 0.907 vs 客 0.908），星度上限 2 顆；場均淨勝球差 -0.52；近 10 場走勢差 +0.050；背靠背體能修正 -0.32（主 B2B=True vs 客 B2B=False）",
           "missing_fields": [],
-          "recommendation": "訊號偏弱，謹慎參考"
+          "recommendation": "訊號不足，建議跳過"
         },
         {
           "game_id": "nhl-2026020616",
@@ -1109,7 +1121,7 @@
           "predicted_winner": "home",
           "predicted_team": "紐澤西魔鬼",
           "predicted_win_probability": 0.6984,
-          "model_edge": 0.0555,
+          "model_edge": 0.0923,
           "expected_score_ref": {
             "home_goals_ref": 3.73,
             "away_goals_ref": 2.9,
@@ -1119,7 +1131,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.83）；先發門將未確認，以出賽最多門將估算（主 SV% 0.905 vs 客 0.883），星度上限 2 顆；場均淨勝球差 +0.89；近 10 場走勢差 +0.300；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +5.5%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.83）；先發門將未確認，以出賽最多門將估算（主 SV% 0.905 vs 客 0.883），星度上限 2 顆；場均淨勝球差 +0.89；近 10 場走勢差 +0.300；背靠背體能修正 +0.00（主 B2B=True vs 客 B2B=True）；相對去水市場機率具正向邊際 +9.2%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         },
@@ -1133,7 +1145,7 @@
           "predicted_winner": "away",
           "predicted_team": "渥太華參議員",
           "predicted_win_probability": 0.5926,
-          "model_edge": -0.0435,
+          "model_edge": -0.1737,
           "expected_score_ref": {
             "home_goals_ref": 2.75,
             "away_goals_ref": 2.85,
@@ -1141,11 +1153,11 @@
             "note": "比分僅供參考，主 KPI 為勝負準確率"
           },
           "data_status": "ok",
-          "confidence_stars": 2,
-          "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.48）；先發門將未確認，以出賽最多門將估算（主 SV% 0.918 vs 客 0.928），星度上限 2 顆；場均淨勝球差 -0.45；近 10 場走勢差 -0.200；背靠背體能修正 -0.32（主 B2B=True vs 客 B2B=False）",
+          "confidence_stars": 1,
+          "stars_label": "★☆☆☆☆",
+          "confidence_reason": "欄位完整（基準強度 0.36）；先發門將未確認，以出賽最多門將估算（主 SV% 0.918 vs 客 0.928），星度上限 2 顆；場均淨勝球差 -0.45；近 10 場走勢差 -0.200；背靠背體能修正 -0.32（主 B2B=True vs 客 B2B=False）；低於去水市場機率 -17.4%，已保守降權",
           "missing_fields": [],
-          "recommendation": "訊號偏弱，謹慎參考"
+          "recommendation": "訊號不足，建議跳過"
         },
         {
           "game_id": "nhl-2026020618",
@@ -1157,7 +1169,7 @@
           "predicted_winner": "away",
           "predicted_team": "科羅拉多雪崩",
           "predicted_win_probability": 0.7152,
-          "model_edge": 0.0991,
+          "model_edge": 0.0855,
           "expected_score_ref": {
             "home_goals_ref": 3.24,
             "away_goals_ref": 3.81,
@@ -1167,7 +1179,7 @@
           "data_status": "ok",
           "confidence_stars": 2,
           "stars_label": "★★☆☆☆",
-          "confidence_reason": "欄位完整（基準強度 0.87）；先發門將未確認，以出賽最多門將估算（主 SV% 0.848 vs 客 0.906），星度上限 2 顆；場均淨勝球差 -1.05；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +9.9%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
+          "confidence_reason": "欄位完整（基準強度 0.87）；先發門將未確認，以出賽最多門將估算（主 SV% 0.848 vs 客 0.906），星度上限 2 顆；場均淨勝球差 -1.05；近 10 場走勢差 -0.050；相對去水市場機率具正向邊際 +8.6%；先發門將未確認，以出賽最多門將估算，星度上限 2 顆",
           "missing_fields": [],
           "recommendation": "謹慎參考（先發門將未確認）"
         }
