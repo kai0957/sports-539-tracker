@@ -3,8 +3,8 @@
   "target": "nba",
   "league": "NBA",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-28T11:37:40+00:00",
-  "updated_at_taipei": "2026-12-28T19:37:40+08:00",
+  "updated_at_utc": "2026-12-29T01:07:29+00:00",
+  "updated_at_taipei": "2026-12-29T09:07:29+08:00",
   "target_date": "2026-12-28",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
@@ -42,7 +42,7 @@
     "odds_feed": {
       "enabled": true,
       "status": "ok",
-      "matched_events": 4,
+      "matched_events": 10,
       "matched_games": 4
     },
     "games_found": 4
@@ -97,23 +97,23 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Toronto Raptors",
-      "home_win_probability": 0.5684,
-      "away_win_probability": 0.4316,
-      "predicted_win_probability": 0.5684,
+      "home_win_probability": 0.5745,
+      "away_win_probability": 0.4255,
+      "predicted_win_probability": 0.5745,
       "expected_score_ref": {
-        "home_points_ref": 111.6,
+        "home_points_ref": 111.9,
         "away_points_ref": 110.6,
         "projected_pace_ref": 101.3,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.55,
-        "overround": 0.0415,
-        "fair_home_prob": 0.6235,
-        "fair_away_prob": 0.3765,
-        "model_edge": -0.0551
+        "home_decimal_odds": 1.445,
+        "away_decimal_odds": 2.7,
+        "overround": 0.0624,
+        "fair_home_prob": 0.6514,
+        "fair_away_prob": 0.3486,
+        "model_edge": -0.0769
       },
       "features": {
         "off_def_pace_ratings": {
@@ -134,11 +134,11 @@
           "logit_contribution": 0.0
         },
         "injury_status": {
-          "home_injury_impact": -7.1,
+          "home_injury_impact": -6.6,
           "away_injury_impact": 0.0,
-          "home_injury_notes": "Jamison Battle (Day-To-Day), Trayce Jackson-Davis (Out), Scottie Barnes (Out), Kawhi Leonard (Out)",
+          "home_injury_notes": "Scottie Barnes (Out), Trayce Jackson-Davis (Out), Kawhi Leonard (Out)",
           "away_injury_notes": "無傷兵通報",
-          "logit_contribution": -0.71
+          "logit_contribution": -0.66
         },
         "home_away_records": {
           "home_win_pct": 0.38709676,
@@ -149,7 +149,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.30）；攻防淨效率差 +4.6（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.1 分；低於去水市場機率 -5.5%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.32）；攻防淨效率差 +4.6（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -6.6 分；低於去水市場機率 -7.7%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -161,9 +161,9 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Boston Celtics",
-      "home_win_probability": 0.8201,
-      "away_win_probability": 0.1799,
-      "predicted_win_probability": 0.8201,
+      "home_win_probability": 0.8202,
+      "away_win_probability": 0.1798,
+      "predicted_win_probability": 0.8202,
       "expected_score_ref": {
         "home_points_ref": 116.8,
         "away_points_ref": 103.3,
@@ -173,22 +173,22 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.25,
-        "away_decimal_odds": 4.15,
-        "overround": 0.041,
-        "fair_home_prob": 0.7685,
-        "fair_away_prob": 0.2315,
-        "model_edge": 0.0516
+        "away_decimal_odds": 4.11,
+        "overround": 0.0433,
+        "fair_home_prob": 0.7668,
+        "fair_away_prob": 0.2332,
+        "model_edge": 0.0534
       },
       "features": {
         "off_def_pace_ratings": {
           "home_off_rtg": 114.79,
           "home_def_rtg": 104.45,
-          "away_off_rtg": 114.58,
-          "away_def_rtg": 115.44,
+          "away_off_rtg": 114.55,
+          "away_def_rtg": 115.42,
           "home_pace": 99.45,
-          "away_pace": 100.86,
-          "net_rating_diff": 11.2,
-          "logit_contribution": 1.288
+          "away_pace": 100.88,
+          "net_rating_diff": 11.21,
+          "logit_contribution": 1.2892
         },
         "rest_and_b2b": {
           "home_rest_days": 2.0,
@@ -213,7 +213,7 @@
       "data_status": "ok",
       "confidence_stars": 5,
       "stars_label": "★★★★★",
-      "confidence_reason": "欄位完整（基準強度 1.00）；攻防淨效率差 +11.2（平均節奏 100.2）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +4.4 分；相對去水市場機率具正向邊際 +5.2%",
+      "confidence_reason": "欄位完整（基準強度 1.00）；攻防淨效率差 +11.2（平均節奏 100.2）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +4.4 分；相對去水市場機率具正向邊際 +5.3%",
       "missing_fields": [],
       "recommendation": "基準訊號較明確，可列為優先參考"
     },
@@ -236,21 +236,21 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.25,
-        "away_decimal_odds": 4.16,
-        "overround": 0.0404,
-        "fair_home_prob": 0.7689,
-        "fair_away_prob": 0.2311,
-        "model_edge": -0.1491
+        "home_decimal_odds": 1.3,
+        "away_decimal_odds": 3.71,
+        "overround": 0.0388,
+        "fair_home_prob": 0.7405,
+        "fair_away_prob": 0.2595,
+        "model_edge": -0.1207
       },
       "features": {
         "off_def_pace_ratings": {
           "home_off_rtg": 113.13,
           "home_def_rtg": 114.93,
-          "away_off_rtg": 112.26,
-          "away_def_rtg": 112.95,
+          "away_off_rtg": 112.28,
+          "away_def_rtg": 112.97,
           "home_pace": 98.94,
-          "away_pace": 100.49,
+          "away_pace": 100.47,
           "net_rating_diff": -1.11,
           "logit_contribution": -0.1277
         },
@@ -265,7 +265,7 @@
           "home_injury_impact": -6.6,
           "away_injury_impact": -8.0,
           "home_injury_notes": "Dillon Brooks (Out), Koa Peat (Out), Mark Williams (Out)",
-          "away_injury_notes": "Draymond Green (Out), De'Anthony Melton (Out), Al Horford (Out), Stephen Curry (Out), Moses Moody (Out)",
+          "away_injury_notes": "Stephen Curry (Out), Draymond Green (Out), De'Anthony Melton (Out), Al Horford (Out), Moses Moody (Out)",
           "logit_contribution": 0.14
         },
         "home_away_records": {
@@ -277,7 +277,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.43）；攻防淨效率差 -1.1（平均節奏 99.7）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +1.4 分；低於去水市場機率 -14.9%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.43）；攻防淨效率差 -1.1（平均節奏 99.7）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +1.4 分；低於去水市場機率 -12.1%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
@@ -289,32 +289,32 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Denver Nuggets",
-      "home_win_probability": 0.5111,
-      "away_win_probability": 0.4889,
-      "predicted_win_probability": 0.5111,
+      "home_win_probability": 0.5497,
+      "away_win_probability": 0.4503,
+      "predicted_win_probability": 0.5497,
       "expected_score_ref": {
-        "home_points_ref": 107.0,
+        "home_points_ref": 108.8,
         "away_points_ref": 106.1,
         "projected_pace_ref": 101.2,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.48,
-        "away_decimal_odds": 2.79,
-        "overround": 0.0341,
-        "fair_home_prob": 0.6534,
-        "fair_away_prob": 0.3466,
-        "model_edge": -0.1423
+        "home_decimal_odds": 1.41,
+        "away_decimal_odds": 3.0,
+        "overround": 0.0426,
+        "fair_home_prob": 0.6803,
+        "fair_away_prob": 0.3197,
+        "model_edge": -0.1306
       },
       "features": {
         "off_def_pace_ratings": {
-          "home_off_rtg": 115.25,
-          "home_def_rtg": 113.07,
-          "away_off_rtg": 113.44,
-          "away_def_rtg": 107.1,
-          "home_pace": 101.0,
-          "away_pace": 101.32,
+          "home_off_rtg": 115.21,
+          "home_def_rtg": 113.04,
+          "away_off_rtg": 113.33,
+          "away_def_rtg": 107.0,
+          "home_pace": 101.03,
+          "away_pace": 101.42,
           "net_rating_diff": -4.16,
           "logit_contribution": -0.4784
         },
@@ -326,11 +326,11 @@
           "logit_contribution": 0.0
         },
         "injury_status": {
-          "home_injury_impact": -8.0,
+          "home_injury_impact": -4.9,
           "away_injury_impact": -8.0,
-          "home_injury_notes": "Rui Hachimura (Out), Spencer Jones (Out), Trevon Brazile (Out), DeMar DeRozan (Out)",
-          "away_injury_notes": "Jonathan Kuminga (Day-To-Day), Terrence Shannon Jr. (Out), Bones Hyland (Out), Donte DiVincenzo (Out), Jaylen Clark (Out)",
-          "logit_contribution": 0.0
+          "home_injury_notes": "Trevon Brazile (Out), Spencer Jones (Out), Rui Hachimura (Day-To-Day)",
+          "away_injury_notes": "Jonathan Kuminga (Out), Joan Beringer (Out), Jaylen Clark (Out), Terrence Shannon Jr. (Out), Bones Hyland (Out)",
+          "logit_contribution": 0.31
         },
         "home_away_records": {
           "home_win_pct": 0.6,
@@ -341,7 +341,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -4.2（平均節奏 101.2）；體能/背靠背修正 +0.00（主休 0 天 B2B=True vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.0 分；低於去水市場機率 -14.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.25）；攻防淨效率差 -4.2（平均節奏 101.2）；體能/背靠背修正 +0.00（主休 0 天 B2B=True vs 客休 0 天 B2B=True）；傷兵影響淨差 +3.1 分；低於去水市場機率 -13.1%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     }
@@ -9805,23 +9805,23 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Toronto Raptors",
-      "home_win_probability": 0.5684,
-      "away_win_probability": 0.4316,
-      "predicted_win_probability": 0.5684,
+      "home_win_probability": 0.5745,
+      "away_win_probability": 0.4255,
+      "predicted_win_probability": 0.5745,
       "expected_score_ref": {
-        "home_points_ref": 111.6,
+        "home_points_ref": 111.9,
         "away_points_ref": 110.6,
         "projected_pace_ref": 101.3,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.54,
-        "away_decimal_odds": 2.55,
-        "overround": 0.0415,
-        "fair_home_prob": 0.6235,
-        "fair_away_prob": 0.3765,
-        "model_edge": -0.0551
+        "home_decimal_odds": 1.445,
+        "away_decimal_odds": 2.7,
+        "overround": 0.0624,
+        "fair_home_prob": 0.6514,
+        "fair_away_prob": 0.3486,
+        "model_edge": -0.0769
       },
       "features": {
         "off_def_pace_ratings": {
@@ -9842,11 +9842,11 @@
           "logit_contribution": 0.0
         },
         "injury_status": {
-          "home_injury_impact": -7.1,
+          "home_injury_impact": -6.6,
           "away_injury_impact": 0.0,
-          "home_injury_notes": "Jamison Battle (Day-To-Day), Trayce Jackson-Davis (Out), Scottie Barnes (Out), Kawhi Leonard (Out)",
+          "home_injury_notes": "Scottie Barnes (Out), Trayce Jackson-Davis (Out), Kawhi Leonard (Out)",
           "away_injury_notes": "無傷兵通報",
-          "logit_contribution": -0.71
+          "logit_contribution": -0.66
         },
         "home_away_records": {
           "home_win_pct": 0.38709676,
@@ -9857,7 +9857,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.30）；攻防淨效率差 +4.6（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -7.1 分；低於去水市場機率 -5.5%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.32）；攻防淨效率差 +4.6（平均節奏 101.3）；體能/背靠背修正 +0.00（主休 1 天 B2B=False vs 客休 1 天 B2B=False）；傷兵影響淨差 -6.6 分；低於去水市場機率 -7.7%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     },
@@ -9869,9 +9869,9 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Boston Celtics",
-      "home_win_probability": 0.8201,
-      "away_win_probability": 0.1799,
-      "predicted_win_probability": 0.8201,
+      "home_win_probability": 0.8202,
+      "away_win_probability": 0.1798,
+      "predicted_win_probability": 0.8202,
       "expected_score_ref": {
         "home_points_ref": 116.8,
         "away_points_ref": 103.3,
@@ -9881,22 +9881,22 @@
       },
       "market_reference": {
         "home_decimal_odds": 1.25,
-        "away_decimal_odds": 4.15,
-        "overround": 0.041,
-        "fair_home_prob": 0.7685,
-        "fair_away_prob": 0.2315,
-        "model_edge": 0.0516
+        "away_decimal_odds": 4.11,
+        "overround": 0.0433,
+        "fair_home_prob": 0.7668,
+        "fair_away_prob": 0.2332,
+        "model_edge": 0.0534
       },
       "features": {
         "off_def_pace_ratings": {
           "home_off_rtg": 114.79,
           "home_def_rtg": 104.45,
-          "away_off_rtg": 114.58,
-          "away_def_rtg": 115.44,
+          "away_off_rtg": 114.55,
+          "away_def_rtg": 115.42,
           "home_pace": 99.45,
-          "away_pace": 100.86,
-          "net_rating_diff": 11.2,
-          "logit_contribution": 1.288
+          "away_pace": 100.88,
+          "net_rating_diff": 11.21,
+          "logit_contribution": 1.2892
         },
         "rest_and_b2b": {
           "home_rest_days": 2.0,
@@ -9921,7 +9921,7 @@
       "data_status": "ok",
       "confidence_stars": 5,
       "stars_label": "★★★★★",
-      "confidence_reason": "欄位完整（基準強度 1.00）；攻防淨效率差 +11.2（平均節奏 100.2）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +4.4 分；相對去水市場機率具正向邊際 +5.2%",
+      "confidence_reason": "欄位完整（基準強度 1.00）；攻防淨效率差 +11.2（平均節奏 100.2）；體能/背靠背修正 +0.46（主休 2 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +4.4 分；相對去水市場機率具正向邊際 +5.3%",
       "missing_fields": [],
       "recommendation": "基準訊號較明確，可列為優先參考"
     },
@@ -9944,21 +9944,21 @@
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.25,
-        "away_decimal_odds": 4.16,
-        "overround": 0.0404,
-        "fair_home_prob": 0.7689,
-        "fair_away_prob": 0.2311,
-        "model_edge": -0.1491
+        "home_decimal_odds": 1.3,
+        "away_decimal_odds": 3.71,
+        "overround": 0.0388,
+        "fair_home_prob": 0.7405,
+        "fair_away_prob": 0.2595,
+        "model_edge": -0.1207
       },
       "features": {
         "off_def_pace_ratings": {
           "home_off_rtg": 113.13,
           "home_def_rtg": 114.93,
-          "away_off_rtg": 112.26,
-          "away_def_rtg": 112.95,
+          "away_off_rtg": 112.28,
+          "away_def_rtg": 112.97,
           "home_pace": 98.94,
-          "away_pace": 100.49,
+          "away_pace": 100.47,
           "net_rating_diff": -1.11,
           "logit_contribution": -0.1277
         },
@@ -9973,7 +9973,7 @@
           "home_injury_impact": -6.6,
           "away_injury_impact": -8.0,
           "home_injury_notes": "Dillon Brooks (Out), Koa Peat (Out), Mark Williams (Out)",
-          "away_injury_notes": "Draymond Green (Out), De'Anthony Melton (Out), Al Horford (Out), Stephen Curry (Out), Moses Moody (Out)",
+          "away_injury_notes": "Stephen Curry (Out), Draymond Green (Out), De'Anthony Melton (Out), Al Horford (Out), Moses Moody (Out)",
           "logit_contribution": 0.14
         },
         "home_away_records": {
@@ -9985,7 +9985,7 @@
       "data_status": "ok",
       "confidence_stars": 2,
       "stars_label": "★★☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.43）；攻防淨效率差 -1.1（平均節奏 99.7）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +1.4 分；低於去水市場機率 -14.9%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.43）；攻防淨效率差 -1.1（平均節奏 99.7）；體能/背靠背修正 +0.38（主休 1 天 B2B=False vs 客休 0 天 B2B=True）；傷兵影響淨差 +1.4 分；低於去水市場機率 -12.1%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號偏弱，謹慎參考"
     },
@@ -9997,32 +9997,32 @@
       "primary_kpi": "winner_accuracy",
       "predicted_winner": "home",
       "predicted_team": "Denver Nuggets",
-      "home_win_probability": 0.5111,
-      "away_win_probability": 0.4889,
-      "predicted_win_probability": 0.5111,
+      "home_win_probability": 0.5497,
+      "away_win_probability": 0.4503,
+      "predicted_win_probability": 0.5497,
       "expected_score_ref": {
-        "home_points_ref": 107.0,
+        "home_points_ref": 108.8,
         "away_points_ref": 106.1,
         "projected_pace_ref": 101.2,
         "is_primary_kpi": false,
         "note": "比分僅供參考，主 KPI 為勝負準確率"
       },
       "market_reference": {
-        "home_decimal_odds": 1.48,
-        "away_decimal_odds": 2.79,
-        "overround": 0.0341,
-        "fair_home_prob": 0.6534,
-        "fair_away_prob": 0.3466,
-        "model_edge": -0.1423
+        "home_decimal_odds": 1.41,
+        "away_decimal_odds": 3.0,
+        "overround": 0.0426,
+        "fair_home_prob": 0.6803,
+        "fair_away_prob": 0.3197,
+        "model_edge": -0.1306
       },
       "features": {
         "off_def_pace_ratings": {
-          "home_off_rtg": 115.25,
-          "home_def_rtg": 113.07,
-          "away_off_rtg": 113.44,
-          "away_def_rtg": 107.1,
-          "home_pace": 101.0,
-          "away_pace": 101.32,
+          "home_off_rtg": 115.21,
+          "home_def_rtg": 113.04,
+          "away_off_rtg": 113.33,
+          "away_def_rtg": 107.0,
+          "home_pace": 101.03,
+          "away_pace": 101.42,
           "net_rating_diff": -4.16,
           "logit_contribution": -0.4784
         },
@@ -10034,11 +10034,11 @@
           "logit_contribution": 0.0
         },
         "injury_status": {
-          "home_injury_impact": -8.0,
+          "home_injury_impact": -4.9,
           "away_injury_impact": -8.0,
-          "home_injury_notes": "Rui Hachimura (Out), Spencer Jones (Out), Trevon Brazile (Out), DeMar DeRozan (Out)",
-          "away_injury_notes": "Jonathan Kuminga (Day-To-Day), Terrence Shannon Jr. (Out), Bones Hyland (Out), Donte DiVincenzo (Out), Jaylen Clark (Out)",
-          "logit_contribution": 0.0
+          "home_injury_notes": "Trevon Brazile (Out), Spencer Jones (Out), Rui Hachimura (Day-To-Day)",
+          "away_injury_notes": "Jonathan Kuminga (Out), Joan Beringer (Out), Jaylen Clark (Out), Terrence Shannon Jr. (Out), Bones Hyland (Out)",
+          "logit_contribution": 0.31
         },
         "home_away_records": {
           "home_win_pct": 0.6,
@@ -10049,7 +10049,7 @@
       "data_status": "ok",
       "confidence_stars": 1,
       "stars_label": "★☆☆☆☆",
-      "confidence_reason": "欄位完整（基準強度 0.20）；攻防淨效率差 -4.2（平均節奏 101.2）；體能/背靠背修正 +0.00（主休 0 天 B2B=True vs 客休 0 天 B2B=True）；傷兵影響淨差 +0.0 分；低於去水市場機率 -14.2%，已保守降權",
+      "confidence_reason": "欄位完整（基準強度 0.25）；攻防淨效率差 -4.2（平均節奏 101.2）；體能/背靠背修正 +0.00（主休 0 天 B2B=True vs 客休 0 天 B2B=True）；傷兵影響淨差 +3.1 分；低於去水市場機率 -13.1%，已保守降權",
       "missing_fields": [],
       "recommendation": "訊號不足，建議跳過"
     }

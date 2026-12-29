@@ -3,8 +3,8 @@
   "target": "mlb",
   "league": "MLB",
   "primary_kpi": "winner_accuracy",
-  "updated_at_utc": "2026-12-28T11:37:38+00:00",
-  "updated_at_taipei": "2026-12-28T19:37:38+08:00",
+  "updated_at_utc": "2026-12-29T01:07:27+00:00",
+  "updated_at_taipei": "2026-12-29T09:07:27+08:00",
   "target_date": "2026-12-28",
   "model_design": {
     "type": "lightweight_pure_data_baseline",
