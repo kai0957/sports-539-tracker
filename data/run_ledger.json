@@ -865,6 +865,30 @@
       "data_generated_at": "2027-01-01T09:07:31+08:00",
       "reason": null
     },
+    "2027-01-02-evening": {
+      "slot_id": "2027-01-02-evening",
+      "due_at": "2027-01-02T19:37:00+08:00",
+      "deadline_at": "2027-01-02T20:20:00+08:00",
+      "status": "delivered",
+      "late": false,
+      "attempts": [
+        {
+          "at": "2027-01-02T19:37:29+08:00",
+          "trigger": "workflow_dispatch",
+          "targets": {
+            "539": "partial",
+            "mlb": "insufficient_data",
+            "nba": "ok",
+            "nhl": "ok"
+          },
+          "error": "539: 2027-01: HTTP 403: Forbidden; 2026-12: HTTP 403: Forbidden; 2026-11: HTTP 403: Forbidden; 2026-10: HTTP 403: Forbidden; 2026-09: HTTP 403: Forbidden; 115000317: HTTP 404: Not Found; mlb: MLB 休季中（11–2 月無例行賽）",
+          "outcome": "delivered"
+        }
+      ],
+      "delivered_at": "2027-01-02T19:37:29+08:00",
+      "data_generated_at": "2027-01-02T19:37:45+08:00",
+      "reason": null
+    },
     "2027-01-02-morning": {
       "slot_id": "2027-01-02-morning",
       "due_at": "2027-01-02T09:07:00+08:00",
